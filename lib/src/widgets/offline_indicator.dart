@@ -34,7 +34,10 @@ class OfflineIndicator extends ConsumerWidget {
               // `tooltip` is the semantics label too, which is the whole
               // reason the explanation lives here rather than in a comment.
               tooltip: l10n.offlineBanner,
-              icon: const Icon(Icons.cloud_off_outlined, color: patraDanger),
+              icon: Icon(
+                Icons.cloud_off_outlined,
+                color: context.colors.danger,
+              ),
               onPressed: () {
                 final messenger = ScaffoldMessenger.of(context);
                 // Tapping twice should re-state it, not queue a second one.

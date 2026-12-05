@@ -156,7 +156,7 @@ void main() {
                   .decoration!
               as BoxDecoration)
           .color,
-      patraOffline,
+      PatraColors.night.offline,
     );
   });
 

@@ -34,13 +34,13 @@ class ReadRail extends StatelessWidget {
       children: [
         child,
         if (read)
-          const PositionedDirectional(
+          PositionedDirectional(
             start: 0,
             top: 0,
             bottom: 0,
             child: SizedBox(
               width: readRailWidth,
-              child: ColoredBox(color: patraAccent),
+              child: ColoredBox(color: context.colors.accent),
             ),
           ),
       ],
@@ -80,13 +80,13 @@ class PageCountLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final base = PatraText.metadata(size: size);
+    final base = context.styles.metadata(size: size);
     return Text.rich(
       TextSpan(
         children: [
           TextSpan(
             text: read ? l10n.readPageCount(pages) : l10n.pageCount(pages),
-            style: read ? base.copyWith(color: patraAccent) : null,
+            style: read ? base.copyWith(color: context.colors.accent) : null,
           ),
           if (trailing != null) TextSpan(text: ' · $trailing'),
         ],

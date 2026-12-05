@@ -161,7 +161,9 @@ class HomeScreen extends ConsumerWidget {
                     child: Text(
                       l10n.homeEmpty,
                       textAlign: TextAlign.center,
-                      style: PatraText.body(color: patraTextMuted),
+                      style: context.styles.body(
+                        color: context.colors.textMuted,
+                      ),
                     ),
                   ),
                 if (nothingCameBack && offline) const _OfflineHome(),
@@ -190,7 +192,7 @@ class HomeScreen extends ConsumerWidget {
 /// What Home says when the server is out of reach and there is nothing to
 /// draw.
 ///
-/// The way out is drawn in `patraOffline`, because that is what the token
+/// The way out is drawn in `PatraColors.offline`, because that is what the token
 /// means in this app: downloads and offline. Never the accent, which is
 /// reading progress and identity.
 ///
@@ -224,7 +226,7 @@ class _OfflineHome extends ConsumerWidget {
             Text(
               saved ? l10n.homeOfflineWithSaved : l10n.homeOfflineNothingSaved,
               textAlign: TextAlign.center,
-              style: PatraText.body(color: patraTextMuted),
+              style: context.styles.body(color: context.colors.textMuted),
             ),
             if (saved) ...[
               const SizedBox(height: 20),
@@ -240,9 +242,9 @@ class _OfflineHome extends ConsumerWidget {
                     icon: const Icon(Icons.download_outlined, size: 18),
                     label: Text(l10n.seeDownloads),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: patraOffline,
+                      foregroundColor: context.colors.offline,
                       side: BorderSide(
-                        color: patraOffline.withValues(alpha: .45),
+                        color: context.colors.offline.withValues(alpha: .45),
                       ),
                     ),
                   ),
@@ -542,7 +544,7 @@ class _LibraryCard extends StatelessWidget {
     return SizedBox(
       width: width,
       child: Material(
-        color: patraSurface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(radiusCard),
         child: InkWell(
           onTap: onTap,
@@ -552,18 +554,22 @@ class _LibraryCard extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(radiusCard),
-              border: Border.all(color: patraBorder),
+              border: Border.all(color: context.colors.border),
             ),
             child: Row(
               children: [
-                Icon(_libraryIcon(library.type), size: 18, color: patraAccent),
+                Icon(
+                  _libraryIcon(library.type),
+                  size: 18,
+                  color: context.colors.accent,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     library.name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: PatraText.rowTitle(),
+                    style: context.styles.rowTitle(),
                   ),
                 ),
               ],

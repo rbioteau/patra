@@ -96,7 +96,10 @@ void main() {
       tester,
     ) async {
       await pumpRow(tester, read: true);
-      expect(tester.widget<ColoredBox>(railFinder()).color, patraAccent);
+      expect(
+        tester.widget<ColoredBox>(railFinder()).color,
+        PatraColors.night.accent,
+      );
       expect(
         tester.getSize(railFinder()),
         const Size(readRailWidth, 66 + 11 * 2),

@@ -131,8 +131,8 @@ class CoverTile extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: serifTitle
-                ? PatraText.serifTitle(size: 14)
-                : PatraText.rowTitle(),
+                ? context.styles.serifTitle(size: 14)
+                : context.styles.rowTitle(),
           ),
         ],
       ),

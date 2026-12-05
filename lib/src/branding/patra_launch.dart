@@ -161,7 +161,7 @@ class _PatraLaunchState extends State<PatraLaunch>
                   opacity: 1 - fade,
                   child: ColoredBox(
                     key: patraLaunchSplashKey,
-                    color: patraBg,
+                    color: context.colors.bg,
                     child: ClipRect(
                       child: Semantics(
                         label: 'Patra',
@@ -172,7 +172,9 @@ class _PatraLaunchState extends State<PatraLaunch>
                             child: SizedBox(
                               width: PatraLogoPaths.markWidth,
                               height: 181.4,
-                              child: CustomPaint(painter: _LaunchPainter(ms)),
+                              child: CustomPaint(
+                                painter: _LaunchPainter(ms, context.colors),
+                              ),
                             ),
                           ),
                         ),
@@ -193,15 +195,16 @@ double _interval(double ms, double start, double duration) =>
     ((ms - start) / duration).clamp(0.0, 1.0).toDouble();
 
 class _LaunchPainter extends CustomPainter {
-  const _LaunchPainter(this.ms);
+  const _LaunchPainter(this.ms, this.colors);
 
   final double ms;
+  final PatraColors colors;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (ms >= 2950) {
       // One coordinate system for both outlines: exact final top-line join.
-      final paint = Paint()..color = patraAccent;
+      final paint = Paint()..color = colors.accent;
       canvas.drawPath(PatraLogoPaths.leaf1, paint);
       canvas.drawPath(PatraLogoPaths.leaf2, paint);
     } else {
@@ -237,7 +240,7 @@ class _LaunchPainter extends CustomPainter {
         (PatraLogoPaths.markWidth - signatureWidth) / 2,
         145 + 7 * (1 - t),
       );
-      paintSignatureRaw(canvas, dotScale: dot, opacity: t);
+      paintSignatureRaw(canvas, colors: colors, dotScale: dot, opacity: t);
       canvas.restore();
     }
   }
@@ -275,12 +278,12 @@ class _LaunchPainter extends CustomPainter {
     canvas.translate(-origin.dx, -origin.dy);
     canvas.drawPath(
       path,
-      Paint()..color = patraAccent.withValues(alpha: opacity),
+      Paint()..color = colors.accent.withValues(alpha: opacity),
     );
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _LaunchPainter oldDelegate) =>
-      oldDelegate.ms != ms;
+      oldDelegate.ms != ms || oldDelegate.colors != colors;
 }

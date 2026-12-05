@@ -18,12 +18,12 @@ cd "$(dirname "$0")/.."
 OUT=store/demo
 FONT=assets/fonts/SpaceGrotesk-Variable.ttf
 SERIF=assets/fonts/Literata-Variable.ttf
-BG='#111722'        # patraBg
-SURFACE='#1C293E'   # patraSurface
+BG='#111722'        # PatraColors.bg
+SURFACE='#1C293E'   # PatraColors.surface
 SURFACE_HI='#26354B'
-ACCENT='#D7B976'    # patraAccent — identity, never decoration
-INK='#F3EEE3'       # patraText
-MUTED='#AFB8C7'     # patraTextMuted
+ACCENT='#D7B976'    # PatraColors.accent — identity, never decoration
+INK='#F3EEE3'       # PatraColors.text
+MUTED='#AFB8C7'     # PatraColors.textMuted
 
 command -v convert >/dev/null || { echo "ImageMagick (convert) is required" >&2; exit 1; }
 [ -f "$FONT" ] || { echo "$FONT is missing — the pictures are drawn in the app's own face" >&2; exit 1; }

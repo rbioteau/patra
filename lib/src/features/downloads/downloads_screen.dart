@@ -33,11 +33,11 @@ class DownloadsScreen extends ConsumerWidget {
             .watch(downloadsProvider)
             .when(
               loading: () =>
-                  const Center(child: PatraSpinner(color: patraOffline)),
+                  Center(child: PatraSpinner(color: context.colors.offline)),
               error: (error, _) => Center(
                 child: Text(
                   '$error',
-                  style: PatraText.body(color: patraTextMuted),
+                  style: context.styles.body(color: context.colors.textMuted),
                 ),
               ),
               data: (state) {
@@ -50,16 +50,18 @@ class DownloadsScreen extends ConsumerWidget {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.download_outlined,
-                            color: patraOffline,
+                            color: context.colors.offline,
                             size: 28,
                           ),
                           const SizedBox(height: 14),
                           Text(
                             l10n.emptyDownloads,
                             textAlign: TextAlign.center,
-                            style: PatraText.body(color: patraTextMuted),
+                            style: context.styles.body(
+                              color: context.colors.textMuted,
+                            ),
                           ),
                         ],
                       ),
@@ -148,9 +150,9 @@ class _StorageMeter extends StatelessWidget {
       margin: const EdgeInsets.fromLTRB(gutter, gutter, gutter, 8),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       decoration: BoxDecoration(
-        color: patraSurface,
+        color: context.colors.surface,
         borderRadius: BorderRadius.circular(radiusCard),
-        border: Border.all(color: patraBorder),
+        border: Border.all(color: context.colors.border),
       ),
       child: Row(
         children: [
@@ -159,12 +161,12 @@ class _StorageMeter extends StatelessWidget {
             height: 38,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: patraOffline.withValues(alpha: .14),
+              color: context.colors.offline.withValues(alpha: .14),
               borderRadius: BorderRadius.circular(radiusThumb),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.sd_storage_outlined,
-              color: patraOffline,
+              color: context.colors.offline,
               size: 19,
             ),
           ),
@@ -175,12 +177,12 @@ class _StorageMeter extends StatelessWidget {
               children: [
                 Text(
                   l10n.storageUsed(formatBytes(l10n, bytes)),
-                  style: PatraText.rowTitle(color: patraOffline),
+                  style: context.styles.rowTitle(color: context.colors.offline),
                 ),
                 const SizedBox(height: 3),
                 Text(
                   l10n.downloadedChapters(chapters),
-                  style: PatraText.metadata(),
+                  style: context.styles.metadata(),
                 ),
               ],
             ),
@@ -213,7 +215,7 @@ class _QueueSection extends ConsumerWidget {
     final summary = ref.watch(batchSummaryProvider);
     return _section(
       heading: l10n.downloadsQueueSection,
-      color: patraOffline,
+      color: context.colors.offline,
       trailing: summary == null
           ? null
           : Text(
@@ -222,7 +224,7 @@ class _QueueSection extends ConsumerWidget {
                 summary.total,
                 (summary.progress * 100).round(),
               ),
-              style: PatraText.metadata(color: patraOffline),
+              style: context.styles.metadata(color: context.colors.offline),
             ),
       rows: [
         for (final chapterId in membership.inFlight)
@@ -260,6 +262,7 @@ class _CopyRow extends ConsumerWidget {
         downloadRecordProvider(chapterId).select((record) => record?.status),
       ),
       l10n,
+      context.colors,
       failure: ref.watch(
         downloadRecordProvider(chapterId).select((record) => record?.failure),
       ),
@@ -287,7 +290,7 @@ class _CopyRow extends ConsumerWidget {
                   request.seriesName.isEmpty ? title : request.seriesName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: PatraText.rowTitle(size: tablet ? 15 : 13.5),
+                  style: context.styles.rowTitle(size: tablet ? 15 : 13.5),
                 ),
                 if (title.isNotEmpty) ...[
                   const SizedBox(height: 3),
@@ -295,7 +298,7 @@ class _CopyRow extends ConsumerWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: PatraText.metadata(size: tablet ? 12 : 11),
+                    style: context.styles.metadata(size: tablet ? 12 : 11),
                   ),
                 ],
                 // Which stop this was, in the colour that state wears: the
@@ -305,7 +308,7 @@ class _CopyRow extends ConsumerWidget {
                   const SizedBox(height: 3),
                   Text(
                     stop.state,
-                    style: PatraText.metadata(
+                    style: context.styles.metadata(
                       size: tablet ? 12 : 11,
                       color: stop.color,
                     ),
@@ -325,7 +328,7 @@ class _CopyRow extends ConsumerWidget {
           IconButton(
             tooltip: l10n.removeDownload,
             icon: const Icon(Icons.delete_outline, size: 20),
-            color: patraTextMuted,
+            color: context.colors.textMuted,
             onPressed: () =>
                 ref.read(downloadsProvider.notifier).remove(chapterId),
           ),
@@ -413,7 +416,7 @@ class _PausedSection extends ConsumerWidget {
     final membership = ref.watch(downloadMembershipProvider);
     return _section(
       heading: AppLocalizations.of(context).downloadsPausedSection,
-      color: patraOffline,
+      color: context.colors.offline,
       rows: [
         for (final chapterId in membership.paused)
           _CopyRow(chapterId: chapterId),
@@ -438,7 +441,7 @@ class _PendingSection extends ConsumerWidget {
     final membership = ref.watch(downloadMembershipProvider);
     return _section(
       heading: AppLocalizations.of(context).downloadsPendingSection,
-      color: patraDanger,
+      color: context.colors.danger,
       rows: [
         for (final chapterId in membership.pending)
           _CopyRow(chapterId: chapterId),
@@ -506,7 +509,7 @@ class _SavedRow extends ConsumerWidget {
                           : chapter.seriesName,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: PatraText.rowTitle(size: tablet ? 15 : 13.5),
+                      style: context.styles.rowTitle(size: tablet ? 15 : 13.5),
                     ),
                     if (chapter.seriesName.isNotEmpty &&
                         chapter.title.isNotEmpty) ...[
@@ -515,7 +518,7 @@ class _SavedRow extends ConsumerWidget {
                         chapter.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: PatraText.metadata(size: tablet ? 12 : 11),
+                        style: context.styles.metadata(size: tablet ? 12 : 11),
                       ),
                     ],
                     const SizedBox(height: 3),
@@ -540,9 +543,9 @@ class _SavedRow extends ConsumerWidget {
                       const SizedBox(height: 6),
                       Text(
                         l10n.copyOutOfDate(recounted),
-                        style: PatraText.metadata(
+                        style: context.styles.metadata(
                           size: tablet ? 12 : 11,
-                          color: patraDanger,
+                          color: context.colors.danger,
                         ),
                       ),
                       // Only where it can be answered: storing a copy again is
@@ -556,7 +559,7 @@ class _SavedRow extends ConsumerWidget {
                       const SizedBox(height: 7),
                       _CopyProgress(
                         value: chapter.progress,
-                        color: patraAccent,
+                        color: context.colors.accent,
                         width: 180,
                       ),
                     ],
@@ -567,7 +570,7 @@ class _SavedRow extends ConsumerWidget {
               IconButton(
                 tooltip: l10n.removeDownload,
                 icon: const Icon(Icons.delete_outline, size: 20),
-                color: patraTextMuted,
+                color: context.colors.textMuted,
                 onPressed: () async {
                   if (await _confirmRemove(context, l10n, chapter.label)) {
                     await ref
@@ -594,8 +597,11 @@ class _SavedRow extends ConsumerWidget {
       context: context,
       animationStyle: overlayAnimation(context),
       builder: (dialogContext) => AlertDialog(
-        backgroundColor: patraSurface,
-        title: Text(l10n.removeDownloadConfirm(title), style: PatraText.body()),
+        backgroundColor: context.colors.surface,
+        title: Text(
+          l10n.removeDownloadConfirm(title),
+          style: context.styles.body(),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -605,7 +611,7 @@ class _SavedRow extends ConsumerWidget {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.removeDownload,
-              style: PatraText.body(color: patraDanger),
+              style: context.styles.body(color: context.colors.danger),
             ),
           ),
         ],
@@ -619,7 +625,7 @@ class _SavedRow extends ConsumerWidget {
 /// with the pages the server counts now.
 ///
 /// Worded rather than a glyph, and of a width of its own — a control that
-/// grew with the row would stop reading as a control. `patraOffline`, which
+/// grew with the row would stop reading as a control. `PatraColors.offline`, which
 /// is the token for downloads: making a copy again is one.
 class _RefreshCopy extends ConsumerWidget {
   const _RefreshCopy({required this.chapter});
@@ -647,14 +653,14 @@ class _RefreshCopy extends ConsumerWidget {
             height: 12,
             child: PatraSpinner(
               strokeWidth: 1.5,
-              color: patraOffline,
+              color: context.colors.offline,
               value: stored == 0 ? null : stored,
             ),
           ),
           const SizedBox(width: 8),
           Text(
             l10n.refreshingCopy,
-            style: PatraText.metadata(color: patraOffline),
+            style: context.styles.metadata(color: context.colors.offline),
           ),
         ],
       );
@@ -672,17 +678,17 @@ class _RefreshCopy extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: patraOffline.withValues(alpha: .14),
+          color: context.colors.offline.withValues(alpha: .14),
           borderRadius: BorderRadius.circular(radiusPill),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.refresh, size: 14, color: patraOffline),
+            Icon(Icons.refresh, size: 14, color: context.colors.offline),
             const SizedBox(width: 7),
             Text(
               l10n.refreshCopy,
-              style: PatraText.metadata(color: patraOffline),
+              style: context.styles.metadata(color: context.colors.offline),
             ),
           ],
         ),
@@ -700,7 +706,7 @@ class _LocalThumb extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final directory = dir;
-    if (directory == null) return const ColoredBox(color: patraSurface);
+    if (directory == null) return ColoredBox(color: context.colors.surface);
     // A book is stored as the pages the server laid its words out into, so
     // its first stored page is a page of HTML and not a picture to show: the
     // copy keeps the chapter's cover beside it instead (#129). A copy saved
@@ -709,14 +715,18 @@ class _LocalThumb extends StatelessWidget {
       '${directory.path}/'
       '${chapter.content == ChapterContent.reflowable ? DownloadsService.coverFileName : DownloadsService.pageFileName(0)}',
     );
-    if (!file.existsSync()) return _noPicture;
+    if (!file.existsSync()) return _noPicture(context);
     return Image.file(file, fit: BoxFit.cover, cacheWidth: 138);
   }
 
   /// What stands in for a cover this device has no picture of.
-  Widget get _noPicture => ColoredBox(
-    color: patraSurface,
-    child: Icon(Icons.menu_book_outlined, size: 18, color: patraTextMuted),
+  Widget _noPicture(BuildContext context) => ColoredBox(
+    color: context.colors.surface,
+    child: Icon(
+      Icons.menu_book_outlined,
+      size: 18,
+      color: context.colors.textMuted,
+    ),
   );
 }
 
@@ -748,7 +758,7 @@ class _CopyProgress extends StatelessWidget {
         child: LinearProgressIndicator(
           value: value,
           minHeight: radiusTrack,
-          backgroundColor: patraTrack,
+          backgroundColor: context.colors.track,
           valueColor: AlwaysStoppedAnimation(color),
         ),
       ),

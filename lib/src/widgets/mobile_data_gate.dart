@@ -50,13 +50,13 @@ class _MobileDataDialogState extends State<_MobileDataDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return AlertDialog(
-      backgroundColor: patraSurface,
-      title: Text(l10n.mobileDataTitle, style: PatraText.body()),
+      backgroundColor: context.colors.surface,
+      title: Text(l10n.mobileDataTitle, style: context.styles.body()),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.mobileDataBody, style: PatraText.metadata()),
+          Text(l10n.mobileDataBody, style: context.styles.metadata()),
           const SizedBox(height: 8),
           // The whole line is the control, as a settings row is.
           InkWell(
@@ -65,12 +65,15 @@ class _MobileDataDialogState extends State<_MobileDataDialog> {
               children: [
                 Checkbox(
                   value: _dontAskAgain,
-                  activeColor: patraOffline,
+                  activeColor: context.colors.offline,
                   onChanged: (value) =>
                       setState(() => _dontAskAgain = value ?? false),
                 ),
                 Expanded(
-                  child: Text(l10n.mobileDataDontAsk, style: PatraText.body()),
+                  child: Text(
+                    l10n.mobileDataDontAsk,
+                    style: context.styles.body(),
+                  ),
                 ),
               ],
             ),
@@ -87,7 +90,7 @@ class _MobileDataDialogState extends State<_MobileDataDialog> {
               Navigator.of(context).pop<_Answer>((dontAskAgain: _dontAskAgain)),
           child: Text(
             l10n.mobileDataDownload,
-            style: PatraText.body(color: patraOffline),
+            style: context.styles.body(color: context.colors.offline),
           ),
         ),
       ],

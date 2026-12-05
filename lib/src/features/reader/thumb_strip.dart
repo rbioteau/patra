@@ -692,10 +692,12 @@ class _Thumb extends StatelessWidget {
       onTap: onTap,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: Colors.white10,
+          color: context.colors.canvasWell,
           borderRadius: BorderRadius.circular(radiusThumb),
           border: Border.all(
-            color: selected ? patraAccent : Colors.white24,
+            color: selected
+                ? context.colors.accent
+                : context.colors.onCanvasFaint,
             width: selected ? 2 : 1,
           ),
         ),

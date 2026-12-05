@@ -64,11 +64,11 @@ class CoverPlaceholder extends StatelessWidget {
                   // an astral character would otherwise be cut in half and
                   // drawn as a replacement glyph.
                   initial.characters.first.toUpperCase(),
-                  style: PatraText.serifTitle(
+                  style: context.styles.serifTitle(
                     size: constraints.biggest.shortestSide * _initialShare,
-                    // Muted, and the token for it: [patraTextMuted] is tuned
+                    // Muted, and the token for it: [PatraColors.textMuted] is tuned
                     // against a flat dark panel, which is what the hatch is.
-                    color: patraTextMuted,
+                    color: context.colors.textMuted,
                   ),
                 ),
               ),
@@ -98,7 +98,7 @@ class CoverPlaceholder extends StatelessWidget {
 /// beats three hundred they cannot, and it is why a library of sixty series
 /// draws each tone two or three times rather than each series its own.
 ///
-/// Nothing it returns can be read as [patraAccent] or [patraOffline], both
+/// Nothing it returns can be read as [PatraColors.accent] or [PatraColors.offline], both
 /// of which are spoken for: at a tenth of full saturation these are shades
 /// of near-black that happen to lean, not colours.
 ({Color light, Color dark}) coverPlaceholderTones(int seriesId) {

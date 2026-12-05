@@ -833,7 +833,7 @@ void main() {
       await pumpBook(tester, webEngine: true);
       await settle(tester);
 
-      expect(engine.pageShowing(0)!.background, patraBookCanvas);
+      expect(engine.pageShowing(0)!.background, PatraColors.night.bookCanvas);
       expect(
         tester
             .widget<Scaffold>(
@@ -843,7 +843,7 @@ void main() {
               ),
             )
             .backgroundColor,
-        patraBookCanvas,
+        PatraColors.night.bookCanvas,
       );
 
       // The bars over it are the app's chrome, solid, and never a scrim of
@@ -866,8 +866,8 @@ void main() {
           .where((color) => color.a > .5)
           .map((color) => color.withValues(alpha: 1))
           .toSet();
-      expect(fills, contains(patraChrome));
-      expect(fills, isNot(contains(patraReaderCanvas)));
+      expect(fills, contains(PatraColors.night.chrome));
+      expect(fills, isNot(contains(PatraColors.night.readerCanvas)));
     });
 
     testWidgets('a book is justified and hyphenated in its own language, '

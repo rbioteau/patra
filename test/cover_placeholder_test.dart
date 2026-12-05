@@ -159,12 +159,12 @@ void main() {
         pair.dark.computeLuminance(),
         lessThan(pair.light.computeLuminance()),
       );
-      // patraAccent is reading progress and identity, patraOffline is
+      // PatraColors.accent is reading progress and identity, PatraColors.offline is
       // downloads. Neither is available to a cover with no picture.
-      expect(pair.light, isNot(patraAccent));
-      expect(pair.light, isNot(patraOffline));
-      expect(pair.dark, isNot(patraAccent));
-      expect(pair.dark, isNot(patraOffline));
+      expect(pair.light, isNot(PatraColors.night.accent));
+      expect(pair.light, isNot(PatraColors.night.offline));
+      expect(pair.dark, isNot(PatraColors.night.accent));
+      expect(pair.dark, isNot(PatraColors.night.offline));
     }
   });
 }

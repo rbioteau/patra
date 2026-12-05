@@ -70,19 +70,20 @@ double heightFor(double size) => signatureBounds.height * size / _em;
 /// which composes the signature in the mark's coordinate space.
 void paintSignatureRaw(
   Canvas canvas, {
+  required PatraColors colors,
   required double dotScale,
   required double opacity,
 }) {
-  // Draw the word in patraText.
-  final wordPaint = Paint()..color = patraText.withValues(alpha: opacity);
+  // Draw the word in PatraColors.text.
+  final wordPaint = Paint()..color = colors.text.withValues(alpha: opacity);
   canvas.drawPath(PatraLogoPaths.wordmark, wordPaint);
 
-  // Draw the period in patraAccent.
+  // Draw the period in PatraColors.accent.
   if (dotScale > 0) {
     canvas.save();
     canvas.translate(_dotCentre.dx, _dotCentre.dy);
     canvas.scale(dotScale);
-    final dotPaint = Paint()..color = patraAccent.withValues(alpha: opacity);
+    final dotPaint = Paint()..color = colors.accent.withValues(alpha: opacity);
     canvas.drawCircle(Offset.zero, _dotRadius, dotPaint);
     canvas.restore();
   }
@@ -94,11 +95,13 @@ class _SignaturePainter extends CustomPainter {
     required this.size,
     this.dotScale = 1.0,
     this.opacity = 1.0,
+    required this.colors,
   });
 
   final double size;
   final double dotScale;
   final double opacity;
+  final PatraColors colors;
 
   @override
   void paint(Canvas canvas, Size sz) {
@@ -106,14 +109,20 @@ class _SignaturePainter extends CustomPainter {
     // The widget's box is the signature's ink, and the outlines are drawn in
     // the kit's own coordinates — so the ink is put at the box's corner.
     canvas.translate(-signatureBounds.left, -signatureBounds.top);
-    paintSignatureRaw(canvas, dotScale: dotScale, opacity: opacity);
+    paintSignatureRaw(
+      canvas,
+      colors: colors,
+      dotScale: dotScale,
+      opacity: opacity,
+    );
   }
 
   @override
   bool shouldRepaint(covariant _SignaturePainter oldDelegate) =>
       oldDelegate.size != size ||
       oldDelegate.dotScale != dotScale ||
-      oldDelegate.opacity != opacity;
+      oldDelegate.opacity != opacity ||
+      oldDelegate.colors != colors;
 }
 
 /// A widget that draws the signature from outlines.
@@ -153,6 +162,7 @@ class PatraSignature extends StatelessWidget {
             size: size,
             dotScale: dotScale,
             opacity: opacity,
+            colors: context.colors,
           ),
         ),
       ),

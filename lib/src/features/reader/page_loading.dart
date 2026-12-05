@@ -58,7 +58,9 @@ class _PageLoadingState extends State<PageLoading> {
               height: 22,
               child: PatraSpinner(
                 strokeWidth: 2,
-                color: _explaining ? patraAccent : Colors.white24,
+                color: _explaining
+                    ? context.colors.accent
+                    : context.colors.onCanvasFaint,
               ),
             ),
             AnimatedSize(
@@ -72,7 +74,7 @@ class _PageLoadingState extends State<PageLoading> {
                         Text(
                           l10n.pdfPreparing,
                           textAlign: TextAlign.center,
-                          style: PatraText.rowTitle(),
+                          style: context.styles.rowTitle(),
                         ),
                         const SizedBox(height: 6),
                         ConstrainedBox(
@@ -80,7 +82,7 @@ class _PageLoadingState extends State<PageLoading> {
                           child: Text(
                             l10n.pdfPreparingBody,
                             textAlign: TextAlign.center,
-                            style: PatraText.metadata(),
+                            style: context.styles.metadata(),
                           ),
                         ),
                       ],
@@ -141,8 +143,9 @@ class _PageImageState extends State<PageImage> {
       alignment: widget.alignment,
       // The old picture, held until the new one has decoded.
       gaplessPlayback: true,
-      errorBuilder: (_, _, _) =>
-          const Center(child: Icon(Icons.broken_image, color: Colors.white24)),
+      errorBuilder: (_, _, _) => Center(
+        child: Icon(Icons.broken_image, color: context.colors.onCanvasFaint),
+      ),
       frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
         if (frame != null || wasSynchronouslyLoaded) _painted = true;
         return _painted ? child : PageLoading(explain: widget.explain);

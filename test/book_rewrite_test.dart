@@ -31,6 +31,7 @@ String _rewrite(
   html,
   language: language,
   setting: setting,
+  colors: PatraColors.night,
   localFile: localFile ?? (src) => _onDevice[src],
   faceFiles: faceFiles,
 );

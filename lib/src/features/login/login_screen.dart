@@ -254,8 +254,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 child: Text(
                   l10n.loginFooter,
                   textAlign: TextAlign.center,
-                  style: PatraText.metadata(
-                    color: patraText.withValues(alpha: .35),
+                  style: context.styles.metadata(
+                    color: context.colors.text.withValues(alpha: .35),
                   ),
                 ),
               ),
@@ -371,16 +371,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           ),
           const SizedBox(height: gutter),
           if (_error != null) ...[
-            Text(_error!, style: PatraText.metadata(color: patraDanger)),
+            Text(
+              _error!,
+              style: context.styles.metadata(color: context.colors.danger),
+            ),
             const SizedBox(height: 12),
           ],
           FilledButton(
             onPressed: _busy ? null : _submit,
             child: _busy
-                ? const SizedBox(
+                ? SizedBox(
                     height: 20,
                     width: 20,
-                    child: PatraSpinner(strokeWidth: 2, color: Colors.white),
+                    child: PatraSpinner(
+                      strokeWidth: 2,
+                      color: context.colors.busyInk,
+                    ),
                   )
                 : Text(l10n.signIn),
           ),
@@ -395,7 +401,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             Center(
               child: TextButton(
                 onPressed: _askForServer,
-                style: TextButton.styleFrom(foregroundColor: patraTextMuted),
+                style: TextButton.styleFrom(
+                  foregroundColor: context.colors.textMuted,
+                ),
                 child: Text(l10n.useAnotherServer),
               ),
             ),
@@ -409,7 +417,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 onPressed: () => context.canPop()
                     ? context.pop()
                     : context.go(profilesLocation),
-                style: TextButton.styleFrom(foregroundColor: patraTextMuted),
+                style: TextButton.styleFrom(
+                  foregroundColor: context.colors.textMuted,
+                ),
                 icon: const Icon(Icons.chevron_left, size: 18),
                 label: Text(l10n.backToProfiles),
               ),

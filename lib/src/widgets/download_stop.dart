@@ -38,7 +38,8 @@ class DownloadStop {
   /// was kept, since that is what says whether the retry is worth the tap.
   static DownloadStop? of(
     DownloadQueueStatus? status,
-    AppLocalizations l10n, {
+    AppLocalizations l10n,
+    PatraColors colors, {
     DownloadFailureCause? failure,
   }) => switch (status) {
     DownloadQueueStatus.paused ||
@@ -46,7 +47,7 @@ class DownloadStop {
       state: l10n.downloadsPaused,
       action: l10n.resumeDownload,
       icon: Icons.play_arrow,
-      color: patraOffline,
+      color: colors.offline,
     ),
     DownloadQueueStatus.failed => DownloadStop(
       state: switch (failure) {
@@ -58,13 +59,13 @@ class DownloadStop {
       },
       action: l10n.retry,
       icon: Icons.refresh,
-      color: patraDanger,
+      color: colors.danger,
     ),
     DownloadQueueStatus.interrupted => DownloadStop(
       state: l10n.downloadsStoppedShort,
       action: l10n.retry,
       icon: Icons.refresh,
-      color: patraDanger,
+      color: colors.danger,
     ),
     _ => null,
   };

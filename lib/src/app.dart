@@ -213,7 +213,7 @@ class _PatraShellState extends ConsumerState<_PatraShell> {
   bool _labelsFit(BuildContext context, List<String> labels) {
     final cell = MediaQuery.sizeOf(context).width / labels.length;
     final scaler = MediaQuery.textScalerOf(context);
-    final style = PatraText.navLabel(selected: true);
+    final style = context.styles.navLabel(selected: true);
     for (final label in labels) {
       final painter = TextPainter(
         text: TextSpan(text: label, style: style),
@@ -242,7 +242,7 @@ class _PatraShellState extends ConsumerState<_PatraShell> {
       body: widget.shell,
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: patraBorder)),
+          border: Border(top: BorderSide(color: context.colors.border)),
         ),
         child: NavigationBar(
           selectedIndex: widget.shell.currentIndex,

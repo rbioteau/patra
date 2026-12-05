@@ -27,6 +27,7 @@ import 'package:path_provider/path_provider.dart';
 import '../../downloads/downloads_provider.dart';
 
 import '../../settings/reading_settings.dart';
+import '../../theme.dart';
 import 'book_markup.dart';
 import 'book_rewrite.dart';
 
@@ -123,6 +124,7 @@ Future<File> writeBookDocument(
   String html, {
   required String? language,
   required BookSetting setting,
+  required PatraColors colors,
   required BookPageFiles files,
   FaceFiles? faceFiles,
 }) async {
@@ -132,6 +134,7 @@ Future<File> writeBookDocument(
       html,
       language: language,
       setting: setting,
+      colors: colors,
       localFile: (src) => files[src],
       faceFiles: faceFiles,
     ),

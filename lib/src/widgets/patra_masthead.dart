@@ -40,7 +40,7 @@ class PatraMasthead extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             l10n.appTagline,
-            style: PatraText.metadata(size: 13).copyWith(height: 1.5),
+            style: context.styles.metadata(size: 13).copyWith(height: 1.5),
           ),
         ],
       ],

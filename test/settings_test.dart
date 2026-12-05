@@ -217,11 +217,11 @@ void main() {
     expect(sub, findsOneWidget);
     expect(
       tester.widget<Text>(sub).style?.letterSpacing,
-      isNot(PatraText.sectionLabel().letterSpacing),
+      isNot(PatraText(PatraColors.night).sectionLabel().letterSpacing),
     );
     expect(
       tester.widget<Text>(sub).style?.fontSize,
-      PatraText.rowTitle().fontSize,
+      PatraText(PatraColors.night).rowTitle().fontSize,
     );
   });
 

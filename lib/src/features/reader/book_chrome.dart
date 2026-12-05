@@ -10,14 +10,15 @@ import '../../theme.dart';
 ///
 /// A book's chrome is its own rather than the picture reader's: a page of
 /// words is set on the app's night blue and is read a line at a time, so the
-/// bars are solid `patraChrome` with a hairline rather than scrims fading
+/// bars are solid `PatraColors.chrome` with a hairline rather than scrims fading
 /// over a scan, and the seek bar is the book's only way to move far — it has
 /// no strip of pages to scrub.
 ///
 /// On a tablet the bars are a step up: taller, and the bottom one a single
 /// row with the seek bar between the chapter and the numeral.
 
-final _rule = BorderSide(color: patraBookBarRule);
+BorderSide _rule(BuildContext context) =>
+    BorderSide(color: context.colors.bookBarRule);
 
 class BookTopBar extends StatelessWidget {
   const BookTopBar({
@@ -50,8 +51,8 @@ class BookTopBar extends StatelessWidget {
       right: 0,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: patraBookBar,
-          border: Border(bottom: _rule),
+          color: context.colors.bookBar,
+          border: Border(bottom: _rule(context)),
         ),
         child: SafeArea(
           bottom: false,
@@ -67,7 +68,7 @@ class BookTopBar extends StatelessWidget {
               child: Row(
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.arrow_back, color: patraText),
+                    icon: Icon(Icons.arrow_back, color: context.colors.text),
                     tooltip: MaterialLocalizations.of(context)
                         .backButtonTooltip,
                     onPressed: () => Navigator.of(context).maybePop(),
@@ -78,15 +79,15 @@ class BookTopBar extends StatelessWidget {
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: PatraText.rowTitle(size: tablet ? 16 : 15),
+                      style: context.styles.rowTitle(size: tablet ? 16 : 15),
                     ),
                   ),
                   if (contents != null)
                     IconButton(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.toc,
                         size: 22,
-                        color: patraTextMuted,
+                        color: context.colors.textMuted,
                       ),
                       tooltip: l10n.bookContents,
                       onPressed: contents,
@@ -115,14 +116,16 @@ class AaButton extends StatelessWidget {
   Widget build(BuildContext context) => Tooltip(
     message: tooltip,
     child: Material(
-      color: patraOnPageFill,
-      shape: CircleBorder(side: BorderSide(color: patraOnPageOutline)),
+      color: context.colors.onPageFill,
+      shape: CircleBorder(
+        side: BorderSide(color: context.colors.onPageOutline),
+      ),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: onTap,
-        child: const SizedBox.square(
+        child: SizedBox.square(
           dimension: minHitTarget,
-          child: Icon(Icons.text_fields, size: 22, color: patraText),
+          child: Icon(Icons.text_fields, size: 22, color: context.colors.text),
         ),
       ),
     ),
@@ -174,11 +177,12 @@ class _BookBottomBarState extends State<BookBottomBar> {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       softWrap: false,
-      style: PatraText.metadata(size: tablet ? 13 : 12),
+      style: context.styles.metadata(size: tablet ? 13 : 12),
     );
     final numeral = Text(
       counter,
-      style: PatraText.pageNumeral(color: patraText)
+      style: context.styles
+          .pageNumeral(color: context.colors.text)
           .copyWith(fontSize: tablet ? 14 : null),
     );
     final seek = pages > 1
@@ -187,9 +191,9 @@ class _BookBottomBarState extends State<BookBottomBar> {
             child: SliderTheme(
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 4,
-                activeTrackColor: patraAccent,
-                inactiveTrackColor: patraTrack,
-                thumbColor: patraAccent,
+                activeTrackColor: context.colors.accent,
+                inactiveTrackColor: context.colors.track,
+                thumbColor: context.colors.accent,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
                 // A book is hundreds of pages: a tick for each is a dotted
                 // line, not a track.
@@ -217,8 +221,8 @@ class _BookBottomBarState extends State<BookBottomBar> {
       bottom: 0,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: patraBookBar,
-          border: Border(top: _rule),
+          color: context.colors.bookBar,
+          border: Border(top: _rule(context)),
         ),
         child: SafeArea(
           top: false,
@@ -290,7 +294,7 @@ class BookPageNumeral extends StatelessWidget {
           child: Text(
             counter,
             textAlign: TextAlign.center,
-            style: PatraText.pageNumeral(color: patraTextMuted),
+            style: context.styles.pageNumeral(color: context.colors.textMuted),
           ),
         ),
       ),
