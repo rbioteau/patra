@@ -1,16 +1,16 @@
 # Graph Report - patra-eink  (2026-12-05)
 
 ## Corpus Check
-- 260 files · ~549,172 words
+- 262 files · ~550,860 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 5794 nodes · 8149 edges · 215 communities (185 shown, 24 thin omitted)
+- 5836 nodes · 8225 edges · 220 communities (186 shown, 28 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 85 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9a775ed7`
+- Built from commit: `72350baf`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -34,7 +34,7 @@
 - series_detail_screen.dart
 - _
 - home_screen.dart
-- auth_test.dart
+- client_identity_test.dart
 - profile_preferences.dart
 - test_support.dart
 - client_identity.dart
@@ -49,7 +49,7 @@
 - Continuous vertical reader: zoom and navigation research
 - magnify_gesture.dart
 - book_markup.dart
-- kavitaClientProvider
+- auth_test.dart
 - analyze job (pub get, analyze, test)
 - series_sections_test.dart
 - my_application.cc
@@ -58,22 +58,22 @@
 - downloads_provider.dart
 - Profile lock (lib/src/lock/profile_lock.dart)
 - page_rail.dart
-- ExternalLinks
+- external_links.dart
 - reader_settings_sheet.dart
-- launch_animation_test.dart
+- package:flutter_riverpod/flutter_riverpod.dart
 - image_cache_store.dart
-- ../theme.dart
+- saved_chapters_per_profile_test.dart
 - catalogue_store.dart
 - AppDelegate
 - session_scope.dart
 - strip_geometry.dart
 - main.dart
 - settings_screen.dart
-- package:patra/src/api/kavita_client.dart
+- test_support.dart
 - patra_logo_paths.dart
 - dart:io
 - book_reader_harness.dart
-- profile_picker_test.dart
+- direction_icon.dart
 - cover.dart
 - reading_settings.dart
 - strip_width.dart
@@ -109,10 +109,10 @@
 - page_backdrop.dart
 - Patra palm frond mark (app icon rendering)
 - Patra palm frond mark (rasterised launcher artwork)
-- dart:convert
+- return
 - ADR-0008 — Kavita paginates a book; the app parses no EPUB
 - Patra Frond Mark (five-blade master, 1024px)
-- catalogue_write_path_test.dart
+- package:patra/src/api/kavita_client.dart
 - ADR-0001 — A one-finger drag magnifies the page, and the border wins
 - offlineProvider
 - ProfilePreferencesStore (profile_preferences.dart)
@@ -128,7 +128,7 @@
 - book_web_page.dart
 - MainActivity.kt
 - page_shape_test.dart
-- series_offline_test.dart
+- page_loading_test.dart
 - book_rewrite.dart
 - The graphify union merge driver (two halves)
 - Issue tracker agent skill (GitHub issues via gh)
@@ -137,7 +137,7 @@
 - package:flutter/foundation.dart
 - gen-l10n configuration (non-nullable getter)
 - bool?
-- package:patra/src/api/models.dart
+- deep_link_test.dart
 - profile_files.dart
 - Where a page stops being a page: the vertical threshold
 - @visibleForTesting
@@ -145,12 +145,12 @@
 - development_book_page.dart
 - catalogue_overlay.dart
 - reading_direction.dart
-- kavita_client_test.dart
+- HttpClientAdapter
 - Patra brand
 - book_golden_test.dart
-- DownloadsService
+- eink_mode.dart
 - The Kavita API client
-- routes.dart
+- ../auth/session.dart
 - The catalogue
 - book-hyphenation.md
 - Preferences
@@ -170,10 +170,10 @@
 - ADR-0009 — A saved copy keeps the pagination it was made with
 - catalogue_provider.dart
 - Patra components
-- reading_session_test.dart
+- package:flutter_test/flutter_test.dart
 - ADR-0010 — A book's page is drawn by the app, not handed to a web view
 - Map
-- HttpClientAdapter
+- catalogue_overlay_test.dart
 - package.json
 - _StillPageTransitions
 - gen_app_icons.sh
@@ -185,44 +185,49 @@
 - design-sync notes
 - Directory
 - series_hero.dart
-- connection_failure_test.dart
-- package:flutter_riverpod/flutter_riverpod.dart
+- profile_preferences_test.dart
+- settings_storage_test.dart
 - The three routes, judged
 - graphify_merge_driver_test.dart
 - ../api/models.dart
 - AsyncValue.isResolvedFailure
-- locale_settings.dart
+- static const
 - downloads_resume_strip_test.dart
 - BookWords
-- authProvider
-- package:flutter_test/flutter_test.dart
+- AuthNotifier
+- CustomPainter
+- offline_reading_test.dart
 - What the two store listings take
 - ADR-0012 — A book is set in the face the book asks for
 - store_screenshots.sh
-- package:dio/dio.dart
+- dart:convert
 - openapi_contract_test.dart
 - ADR-0013 — A book's page is rendered by a web view, sanitised first
 - gen_demo_library.sh
 - screens.md
-- static const
-- return
-- book_rewrite_test.dart
-- List
+- typedef
+- patra_wordmark.dart
+- reader_settings_sheet_test.dart
+- SignInExpired
+- ../../../l10n/generated/app_localizations.dart
 - entity_naming_test.dart
-- device_hints.dart
-- download_pill.dart
+- Keychain
+- ../theme.dart
 - The device golden
+- _AppLocalizationsDelegate
+- _FakeNavigation
 - device_golden.sh
 - book_reader_chrome_test.dart
 - gen_golden_book.sh
-- _StorageRows
+- _FakeWebPage
 - Credential
 - String?
 - @immutable
 - _ThumbStripState
 - StripWidthController
 - biometrics.dart
-- _StripState
+- _FakeWebView
+- _FakeWebEngine
 - package:flutter/widgets.dart
 
 ## God Nodes (most connected - your core abstractions)
@@ -234,37 +239,37 @@
 6. `sessionProvider` - 19 edges
 7. `_ReaderScreenState` - 19 edges
 8. `savedChapterProvider` - 17 edges
-9. `authProvider` - 15 edges
-10. `DownloadsNotifier` - 15 edges
+9. `build` - 16 edges
+10. `authProvider` - 15 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Server version` --semantically_similar_to--> `pubspec version is only a local fallback`  [INFERRED] [semantically similar]
   CONTEXT.md → pubspec.yaml
+- `pumpWidget` --references--> `offlineProvider`  [EXTRACTED]
+  test/offline_indicator_test.dart → lib/src/auth/session.dart
 - `Dependabot pub ecosystem (weekly)` --references--> `patra package manifest`  [INFERRED]
   .github/dependabot.yml → pubspec.yaml
 - `Registered device` --conceptually_related_to--> `patra package manifest`  [INFERRED]
   CONTEXT.md → pubspec.yaml
 - `analyze job (pub get, analyze, test)` --conceptually_related_to--> `flutter_lints config with platform dirs excluded`  [INFERRED]
   .github/workflows/build.yml → analysis_options.yaml
-- `pumpWidget` --references--> `offlineProvider`  [EXTRACTED]
-  test/home_offline_test.dart → lib/src/auth/session.dart
 
 ## Import Cycles
 - None detected.
 
-## Communities (215 total, 24 thin omitted)
+## Communities (220 total, 28 thin omitted)
 
 ### Community 0 - "app_localizations.dart"
 Cohesion: 0.01
-Nodes (236): app_localizations_en.dart, app_localizations_fr.dart, aboutSectionLabel, aboutVersion, addProfile, appLanguage, appLanguageSystem, appTagline (+228 more)
+Nodes (238): app_localizations_en.dart, app_localizations_fr.dart, aboutSectionLabel, aboutVersion, addProfile, appLanguage, appLanguageSystem, appTagline (+230 more)
 
 ### Community 1 - "app_localizations_fr.dart"
 Cohesion: 0.01
-Nodes (224): app_localizations.dart, aboutSectionLabel, aboutVersion, addProfile, appLanguage, appLanguageSystem, appTagline, askServerToScan (+216 more)
+Nodes (226): app_localizations.dart, aboutSectionLabel, aboutVersion, addProfile, appLanguage, appLanguageSystem, appTagline, askServerToScan (+218 more)
 
 ### Community 2 - "app_localizations_en.dart"
 Cohesion: 0.01
-Nodes (224): aboutSectionLabel, aboutVersion, addProfile, appLanguage, appLanguageSystem, appTagline, askServerToScan, backToProfiles (+216 more)
+Nodes (226): aboutSectionLabel, aboutVersion, addProfile, appLanguage, appLanguageSystem, appTagline, askServerToScan, backToProfiles (+218 more)
 
 ### Community 3 - "thumb_strip.dart"
 Cohesion: 0.02
@@ -280,7 +285,7 @@ Nodes (93): ChapterContent get, adminRole, ageRestricted, and, apiKey, aspectRat
 
 ### Community 6 - "session.dart"
 Cohesion: 0.04
-Nodes (63): ../api/account_id.dart, ../api/client_device.dart, AuthState get, accountId, activeId, _activeKey, ageRestricted, apiKey (+55 more)
+Nodes (54): ../api/account_id.dart, ../api/client_device.dart, AuthState get, accountId, activeId, _activeKey, ageRestricted, apiKey (+46 more)
 
 ### Community 7 - "theme.dart"
 Cohesion: 0.03
@@ -303,12 +308,12 @@ Cohesion: 0.03
 Nodes (58): Dio, Dio get, allSeriesForLibrary, apiKey, authKey, _bareDio, bareHttpClient, baseUrl (+50 more)
 
 ### Community 12 - "page_loading.dart"
-Cohesion: 0.09
-Nodes (24): AlignmentGeometry, BoxFit, ImageProvider, alignment, build, createState, dispose, explain (+16 more)
+Cohesion: 0.10
+Nodes (21): AlignmentGeometry, BoxFit, alignment, build, createState, dispose, explain, explainAfter (+13 more)
 
 ### Community 13 - "app.dart"
-Cohesion: 0.07
-Nodes (34): features/downloads/downloads_screen.dart, features/home/home_screen.dart, features/library/library_screen.dart, features/login/login_screen.dart, features/profiles/profile_picker_screen.dart, features/reader/reader_screen.dart, features/series/series_detail_screen.dart, features/settings/settings_screen.dart (+26 more)
+Cohesion: 0.06
+Nodes (36): ConsumerState, ConsumerStatefulWidget, features/downloads/downloads_screen.dart, features/home/home_screen.dart, features/library/library_screen.dart, features/login/login_screen.dart, features/profiles/profile_picker_screen.dart, features/reader/reader_screen.dart (+28 more)
 
 ### Community 14 - "measure_page_shapes.dart"
 Cohesion: 0.04
@@ -320,23 +325,23 @@ Nodes (34): LibraryType, LibraryTypeNaming, NavigatorState, _backdrop, _chapter,
 
 ### Community 16 - "series_detail_screen.dart"
 Cohesion: 0.03
-Nodes (75): Chapter get, ../../entity_naming.dart, boxInset, _Buckets, chapter, ChapterSort, child, children (+67 more)
+Nodes (77): Chapter get, ../../entity_naming.dart, boxInset, _Buckets, chapter, ChapterSort, child, children (+69 more)
 
 ### Community 17 - "_"
 Cohesion: 0.06
-Nodes (42): _, alreadyRunning, animation, any, asked, _askForScan, available, build (+34 more)
+Nodes (43): _, alreadyRunning, animation, any, asked, _askForScan, available, build (+35 more)
 
 ### Community 18 - "home_screen.dart"
-Cohesion: 0.06
-Nodes (36): ../catalogue/catalogue_reads.dart, continue_hero.dart, ../downloads/resume_strip.dart, Library, best, date, featuredSeries, incumbent (+28 more)
-
-### Community 19 - "auth_test.dart"
 Cohesion: 0.05
-Nodes (42): DioException get, Exception, SignInExpired, package:patra/src/api/client_device.dart, package:patra/src/keychain.dart, accountId, apiKey, call (+34 more)
+Nodes (41): ../catalogue/catalogue_reads.dart, continue_hero.dart, ../downloads/resume_strip.dart, Library, best, date, featuredSeries, incumbent (+33 more)
+
+### Community 19 - "client_identity_test.dart"
+Cohesion: 0.09
+Nodes (21): package:patra/src/api/client_device.dart, _android, client, _clientWith, close, delete, _device, _DeviceAdapter (+13 more)
 
 ### Community 20 - "profile_preferences.dart"
 Cohesion: 0.03
-Nodes (63): abstract class, bookLineHeight, bookLineHeightFor, bookReadingFace, bookReadingFaceFor, bookTextSize, bookTextSizeFor, build (+55 more)
+Nodes (61): abstract class, bookLineHeight, bookLineHeightFor, bookReadingFace, bookReadingFaceFor, bookTextSize, bookTextSizeFor, build (+53 more)
 
 ### Community 21 - "test_support.dart"
 Cohesion: 0.03
@@ -352,13 +357,13 @@ Cohesion: 0.05
 Nodes (40): package:patra/src/auth/session.dart, package:patra/src/external_links.dart, package:patra/src/lock/biometrics.dart, package:patra/src/lock/profile_lock.dart, package:patra/src/widgets/profile_avatar.dart, lea, main, _profile (+32 more)
 
 ### Community 24 - "series_list_views_test.dart"
-Cohesion: 0.05
-Nodes (36): MemoryKeychain? keychain,
-  bool, package:patra/src/downloads/downloads_provider.dart, package:patra/src/features/series/series_selection.dart, package:patra/src/widgets/download_badge.dart, above, cacheDir, _chapter, client (+28 more)
+Cohesion: 0.06
+Nodes (33): ColoredBox, FractionallySizedBox, MemoryKeychain? keychain,
+  bool, package:patra/src/widgets/download_badge.dart, package:patra/src/widgets/read_mark.dart, main, above, cacheDir (+25 more)
 
 ### Community 25 - "profile_lock_sheet.dart"
 Cohesion: 0.07
-Nodes (27): askProfilePin, _backspace, _biometrics, build, child, chooseProfilePin, choosing, createState (+19 more)
+Nodes (31): biometricsProvider, askProfilePin, _backspace, _biometrics, build, child, chooseProfilePin, choosing (+23 more)
 
 ### Community 26 - "downloads_service.dart"
 Cohesion: 0.02
@@ -369,12 +374,12 @@ Cohesion: 0.07
 Nodes (28): AnimationController, build, child, _controller, createState, didChangeDependencies, didUpdateWidget, dispose (+20 more)
 
 ### Community 28 - "profile_lock.dart"
-Cohesion: 0.07
-Nodes (26): SeriesSelectionNotifier, accepts, build, clear, _digest, _flush, forPin, fromJson (+18 more)
+Cohesion: 0.08
+Nodes (24): accepts, build, clear, _digest, _flush, forPin, fromJson, hash (+16 more)
 
 ### Community 29 - "ConsumerWidget"
-Cohesion: 0.10
-Nodes (34): ConsumerWidget, didUpdateWidget, downloadRecordProvider, downloadsProvider, _CopyRow, DownloadsScreen, _RefreshCopy, _StorageMeterCard (+26 more)
+Cohesion: 0.06
+Nodes (66): catalogue, ConsumerWidget, didUpdateWidget, kavitaClientProvider, offlineProvider, batchSummaryProvider, chapterDirProvider, downloadMembershipProvider (+58 more)
 
 ### Community 30 - "reader_test.dart"
 Cohesion: 0.04
@@ -399,9 +404,9 @@ Nodes (28): anchor, _band, contain, content, _degenerate, drawnContent, fromLTWH
 Cohesion: 0.06
 Nodes (34): dart:typed_data, at, _attribute, _attributeMatch, attributes, _attributeValue, BookAttribute, bookAttributes (+26 more)
 
-### Community 34 - "kavitaClientProvider"
-Cohesion: 0.09
-Nodes (37): catalogue, kavitaClientProvider, offlineProvider, chapterDirProvider, _run, savedChapterProvider, syncPendingProgress, _CopyCover (+29 more)
+### Community 34 - "auth_test.dart"
+Cohesion: 0.10
+Nodes (19): DioException get, package:patra/src/keychain.dart, accountId, apiKey, call, calls, color, _container (+11 more)
 
 ### Community 35 - "analyze job (pub get, analyze, test)"
 Cohesion: 0.09
@@ -436,25 +441,25 @@ Nodes (13): ADR-0003 (a server is an address, a profile is a person), ADR-0004 (
 Cohesion: 0.06
 Nodes (31): bottomGap, build, controller, createState, dispose, _documentAt, _dragging, _dragPage (+23 more)
 
-### Community 43 - "ExternalLinks"
-Cohesion: 0.67
-Nodes (3): ExternalLinks, SystemLinks, MemoryLinks
+### Community 43 - "external_links.dart"
+Cohesion: 0.22
+Nodes (9): copyright, ExternalLinks, legalese, open, privacy, source, SystemLinks, package:url_launcher/url_launcher.dart (+1 more)
 
 ### Community 44 - "reader_settings_sheet.dart"
 Cohesion: 0.03
-Nodes (79): direction_icon.dart, ../features/reader/book_layout.dart, ../features/reader/reading_direction.dart, ../features/reader/strip_geometry.dart, _BottomChrome, _ReaderError, _SettingsCog, _SpineShadow (+71 more)
+Nodes (82): direction_icon.dart, ../features/reader/book_layout.dart, ../features/reader/reading_direction.dart, ../features/reader/strip_geometry.dart, _BottomChrome, _ReaderError, _SettingsCog, _SpineShadow (+74 more)
 
-### Community 45 - "launch_animation_test.dart"
-Cohesion: 0.14
-Nodes (14): package:patra/src/branding/patra_launch.dart, package:patra/src/features/launch/launch_animation.dart, static int, _app, build, createState, _Home, _HomeState (+6 more)
+### Community 45 - "package:flutter_riverpod/flutter_riverpod.dart"
+Cohesion: 0.05
+Nodes (45): CircularProgressIndicator, MaterialPageRoute, package:flutter_riverpod/flutter_riverpod.dart, package:patra/src/app.dart, package:patra/src/branding/patra_launch.dart, package:patra/src/features/launch/launch_animation.dart, package:patra/src/motion.dart, package:patra/src/settings/eink_mode.dart (+37 more)
 
 ### Community 46 - "image_cache_store.dart"
 Cohesion: 0.11
 Nodes (18): dart:isolate, DateTime?, _cacheKey, clear, dir, entries, _lastTrim, _measure (+10 more)
 
-### Community 47 - "../theme.dart"
-Cohesion: 0.09
-Nodes (20): ../api/kavita_client.dart, ../auth/session.dart, ../branding/patra_lockup.dart, build, build, _gateGapEm, PatraMasthead, showTagline (+12 more)
+### Community 47 - "saved_chapters_per_profile_test.dart"
+Cohesion: 0.10
+Nodes (19): Locale, _Adapter, _catalogueRoot, client, close, fetch, _lea, locale (+11 more)
 
 ### Community 48 - "catalogue_store.dart"
 Cohesion: 0.05
@@ -474,24 +479,24 @@ Nodes (30): double get, IndexedWidgetBuilder, anchorAt, build, childCount, decod
 
 ### Community 52 - "main.dart"
 Cohesion: 0.07
-Nodes (26): auth, cacheLimit, catalogue, identity, imageCache, keychain, launchingInto, load (+18 more)
+Nodes (28): auth, cacheLimit, catalogue, einkMode, identity, imageCache, keychain, launchingInto (+20 more)
 
 ### Community 53 - "settings_screen.dart"
-Cohesion: 0.05
-Nodes (41): ../../api/client_identity.dart, ../../downloads/image_cache_store.dart, ../../external_links.dart, _avatarSize, cacheBytes, caption, _captionStyle, child (+33 more)
+Cohesion: 0.04
+Nodes (59): ../../api/client_identity.dart, ../../downloads/image_cache_store.dart, ../../external_links.dart, didChangeAppLifecycleState, serverReachableProvider, serverVersionProvider, imageCacheSizeProvider, imageCacheStoreProvider (+51 more)
 
-### Community 54 - "package:patra/src/api/kavita_client.dart"
-Cohesion: 0.05
-Nodes (41): CachedNetworkImage, LibraryType? libraryType,
-  Locale, package:cached_network_image/cached_network_image.dart, package:patra/src/api/kavita_client.dart, package:patra/src/resume_point.dart, package:patra/src/widgets/cover.dart, package:patra/src/widgets/cover_placeholder.dart, _channelGap (+33 more)
+### Community 54 - "test_support.dart"
+Cohesion: 0.04
+Nodes (50): CachedNetworkImage, Container, CustomPaint, LoginResult, LibraryType? libraryType,
+  Locale, package:cached_network_image/cached_network_image.dart, package:patra/src/branding/patra_mark.dart, package:patra/src/features/profiles/profile_picker_screen.dart (+42 more)
 
 ### Community 55 - "patra_logo_paths.dart"
 Cohesion: 0.17
 Nodes (11): dart:ui, leaf1, leaf2, markHeight, markWidth, PatraLogoPaths, splitX, wordmark (+3 more)
 
 ### Community 56 - "dart:io"
-Cohesion: 0.04
-Nodes (56): dart:io, Locale, package:integration_test/integration_test_driver_extended.dart, package:patra/src/catalogue/catalogue_provider.dart, package:patra/src/catalogue/catalogue_store.dart, package:patra/src/features/home/continue_hero.dart, package:patra/src/widgets/offline_indicator.dart, _chapter (+48 more)
+Cohesion: 0.03
+Nodes (76): dart:io, FilledButton, InkWell, package:integration_test/integration_test_driver_extended.dart, package:patra/src/catalogue/catalogue_provider.dart, package:patra/src/catalogue/catalogue_reads.dart, package:patra/src/catalogue/catalogue_store.dart, package:patra/src/downloads/downloads_service.dart (+68 more)
 
 ### Community 57 - "book_reader_harness.dart"
 Cohesion: 0.04
@@ -501,13 +506,13 @@ Nodes (46): Locale? locale,
   Size, String? html,
   int, adapter, addressedPicture, _answer, askedPages, bookPages, BookPost (+38 more)
 
-### Community 58 - "profile_picker_test.dart"
-Cohesion: 0.06
-Nodes (31): Container, CustomPaint, dart:async, LoginResult, NavigationBar, package:patra/src/branding/patra_mark.dart, package:patra/src/features/profiles/profile_picker_screen.dart, package:patra/src/features/reader/thumb_strip.dart (+23 more)
+### Community 58 - "direction_icon.dart"
+Cohesion: 0.11
+Nodes (16): BookSpacing, chapterAt, found, height, of, steppedTextSize, walk, ReadingDirection (+8 more)
 
 ### Community 59 - "cover.dart"
-Cohesion: 0.13
-Nodes (14): cover_placeholder.dart, build, CoverImage, CoverTile, headers, memCacheWidth, onTap, progress (+6 more)
+Cohesion: 0.07
+Nodes (27): ../api/kavita_client.dart, cover_placeholder.dart, Profile, Session, build, CoverImage, CoverTile, headers (+19 more)
 
 ### Community 60 - "reading_settings.dart"
 Cohesion: 0.07
@@ -524,7 +529,7 @@ Nodes (50): Drag?, _anchor, build, _capture, child, _clampedBy, clampWidthFactor
 
 ### Community 62 - "downloads_screen.dart"
 Cohesion: 0.08
-Nodes (30): ../../format.dart, batchSummaryProvider, downloadMembershipProvider, savedChapterIdsProvider, build, bytes, chapter, chapterId (+22 more)
+Nodes (23): ../../format.dart, savedChapterIdsProvider, bytes, chapter, chapterId, chapters, color, _confirmRemove (+15 more)
 
 ### Community 63 - "_"
 Cohesion: 0.11
@@ -561,7 +566,7 @@ Nodes (10): build, isVertical, measuredPagesNeeded, _median, middle, of, PageSha
 
 ### Community 71 - "resume_point.dart"
 Cohesion: 0.12
-Nodes (17): bool get, bySortOrder, entries, entryCoverUrl, entryPictured, entryUnderWay, inVolumes, isWholeVolume (+9 more)
+Nodes (16): bySortOrder, entries, entryCoverUrl, entryPictured, entryUnderWay, inVolumes, isWholeVolume, loose (+8 more)
 
 ### Community 72 - "downloads_provider_test.dart"
 Cohesion: 0.04
@@ -570,7 +575,7 @@ Nodes (53): package:patra/src/lifecycle.dart, Profile? session,
 
 ### Community 73 - "store_screenshots_test.dart"
 Cohesion: 0.05
-Nodes (36): Duration, back, bar, _beat, binding, centre, cover, _deadline (+28 more)
+Nodes (36): back, bar, _beat, binding, centre, cover, _deadline, drag (+28 more)
 
 ### Community 74 - "int get"
 Cohesion: 0.20
@@ -594,7 +599,7 @@ Nodes (51): _arg, _body, _Chapter, chapterById, chapterInfoJson, chapterJson, ch
 
 ### Community 79 - "saved_copies_test.dart"
 Cohesion: 0.05
-Nodes (45): DownloadsNotifier, DownloadsState, package:patra/src/features/downloads/downloads_screen.dart, package:patra/src/widgets/download_pill.dart, _answer, build, chapter, _chapterId (+37 more)
+Nodes (46): DownloadsNotifier, DownloadsState, package:patra/src/features/downloads/downloads_screen.dart, package:patra/src/widgets/download_pill.dart, RichText, _answer, build, chapter (+38 more)
 
 ### Community 80 - "ADR-0002 — One rule decides where reading resumes, and it is ours"
 Cohesion: 0.18
@@ -613,28 +618,28 @@ Cohesion: 0.19
 Nodes (13): Accent-coloured centre blade and stem, 72px master-selection rule for icon rasterisation, Compact three-blade frond variant (icons at or under 72px), Five-blade fan frond variant (icons above 72px), iOS App Icon 40x40@1x (40px, iPad notification/spotlight), iOS App Icon 40x40@2x (80px, iPhone/iPad spotlight), iOS App Icon 40x40@3x (120px, iPhone spotlight), iOS App Icon 50x50@1x (50px, legacy iPad spotlight) (+5 more)
 
 ### Community 84 - "mobile_data_gate.dart"
-Cohesion: 0.14
-Nodes (14): ../downloads/network_kind.dart, onMobileDataProvider, mobileDataDownloadsProvider, allowed, answer, build, createState, _dontAskAgain (+6 more)
+Cohesion: 0.18
+Nodes (11): ../downloads/network_kind.dart, allowed, answer, build, createState, _dontAskAgain, _MobileDataDialog, _MobileDataDialogState (+3 more)
 
 ### Community 85 - "72px threshold: small icons render from the compact master"
 Cohesion: 0.20
 Nodes (12): Accent-purple centre blade and stem carry identity, iOS Marketing Icon 1024px (five-blade frond), App icons are opaque RGB with no alpha channel, Patra palm frond mark (five capsule blades on ink), 72px threshold: small icons render from the compact master, iOS Notification Icon 20px (compact frond), iOS Notification Icon 40px (compact frond), iOS Notification Icon 60px (compact frond) (+4 more)
 
 ### Community 86 - "package:material_ui/material_ui.dart"
-Cohesion: 0.03
-Nodes (71): ColoredBox, Finder get, FractionallySizedBox, generated/app_localizations.dart, IconButton, ImageInfo, patraLocalizationsDelegates, package:material_ui/material_ui.dart (+63 more)
+Cohesion: 0.04
+Nodes (61): Finder get, generated/app_localizations.dart, IconButton, patraLocalizationsDelegates, package:material_ui/material_ui.dart, package:patra/l10n/generated/app_localizations.dart, package:patra/l10n/localization_delegates.dart, package:patra/src/features/home/home_screen.dart (+53 more)
 
 ### Community 87 - "A profile is exactly one Kavita account"
 Cohesion: 0.22
 Nodes (11): accountIdFrom(token) — the key is derivable offline, Local profiles / personas (rejected), The lock belongs on unrestricted profiles, There is no kids mode to build, A profile is exactly one Kavita account, ProgressDto has no user field, Server-side access gating (MemberDto.libraries, AgeRestrictionDto), An auth key is a whole account (+3 more)
 
 ### Community 88 - "book_reader_test.dart"
-Cohesion: 0.04
-Nodes (45): BoxDecoration, DecoratedBox, JavaScriptMode?, NavigationRequestCallback?, package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart, PageEventCallback?, PlatformNavigationDelegate, PlatformWebViewController (+37 more)
+Cohesion: 0.05
+Nodes (38): BoxDecoration, DecoratedBox, JavaScriptMode?, NavigationRequestCallback?, package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart, PageEventCallback?, Scaffold, ScrollableState (+30 more)
 
 ### Community 89 - "patra_mark.dart"
-Cohesion: 0.12
-Nodes (16): CustomPainter, _LaunchPainter, build, color, height, _MarkPainter, paint, PatraMark (+8 more)
+Cohesion: 0.20
+Nodes (9): build, color, height, paint, PatraMark, shouldRepaint, _wordBounds, patra_logo_paths.dart (+1 more)
 
 ### Community 90 - "page_rail_test.dart"
 Cohesion: 0.08
@@ -652,9 +657,9 @@ Nodes (10): iOS App Icon 60x60@2x (120px) — five-blade frond, iOS App Icon 60x
 Cohesion: 0.31
 Nodes (9): Compact-master size rule at 72px, Legacy Android launcher icon, hdpi (72px), Platform 22.7% corner baked into the bitmap, Legacy Android launcher icon, mdpi (48px), Patra palm frond mark (rasterised launcher artwork), Legacy Android launcher icon, xhdpi (96px), Legacy Android launcher icon, xxhdpi (144px), Accent centre blade on the ink ground (+1 more)
 
-### Community 94 - "dart:convert"
-Cohesion: 0.04
-Nodes (44): Completer, dart:convert, DioException, accountIdFrom, _padded, segments, package:patra/src/api/account_id.dart, PopupMenuItem (+36 more)
+### Community 94 - "return"
+Cohesion: 0.06
+Nodes (32): client_identity.dart, kavita_client.dart, announceDevice, identity, null, renameTarget, models.dart, package:dio/dio.dart (+24 more)
 
 ### Community 95 - "ADR-0008 — Kavita paginates a book; the app parses no EPUB"
 Cohesion: 0.25
@@ -664,9 +669,11 @@ Nodes (7): ADR-0008 — Kavita paginates a book; the app parses no EPUB, Consequ
 Cohesion: 0.40
 Nodes (5): Accent centre blade and stem, Five-blade fan geometry, Parchment alpha ladder on the outer blades, Patra Frond Mark (five-blade master, 1024px), Patra ink ground (#16141C full-bleed)
 
-### Community 97 - "catalogue_write_path_test.dart"
+### Community 97 - "package:patra/src/api/kavita_client.dart"
 Cohesion: 0.04
-Nodes (49): CircularProgressIndicator, MaterialPageRoute, package:patra/src/app.dart, package:patra/src/catalogue/catalogue_reads.dart, package:patra/src/motion.dart, package:patra/src/session_scope.dart, package:patra/src/widgets/patra_spinner.dart, _Adapter (+41 more)
+Nodes (47): package:patra/src/api/client_identity.dart, package:patra/src/api/kavita_client.dart, package:patra/src/features/login/login_screen.dart, package:patra/src/features/reader/reading_direction.dart, package:patra/src/resume_point.dart, package:patra/src/session_scope.dart, Profile? active,
+  Map, required Credential credential,
+  ClientIdentity (+39 more)
 
 ### Community 98 - "ADR-0001 — A one-finger drag magnifies the page, and the border wins"
 Cohesion: 0.25
@@ -701,8 +708,8 @@ Cohesion: 0.29
 Nodes (6): Architecture, Development, Install, Patra, Roadmap, Status
 
 ### Community 106 - "profile_picker_screen.dart"
-Cohesion: 0.08
-Nodes (23): ../../api/connection_failure.dart, Profile, Session, _AddFace, _avatarSize, busy, createState, _entering (+15 more)
+Cohesion: 0.06
+Nodes (39): ../../api/connection_failure.dart, authProvider, profileCatalogueProvider, profileDownloadsProvider, _ProfileFace, LibraryScanNotifier, scan, build (+31 more)
 
 ### Community 107 - "ADR-0004 — The auth key is the only secret a profile keeps"
 Cohesion: 0.33
@@ -713,20 +720,20 @@ Cohesion: 0.33
 Nodes (5): Before exploring, read these, Domain Docs, File structure, Flag ADR conflicts, Use the glossary's vocabulary
 
 ### Community 109 - "patra_spinner.dart"
-Cohesion: 0.18
-Nodes (13): double?, AppLocalizations, _AppLocalizationsDelegate, AppLocalizationsEn, AppLocalizationsFr, of, backgroundColor, build (+5 more)
+Cohesion: 0.21
+Nodes (11): double?, AppLocalizations, AppLocalizationsEn, AppLocalizationsFr, of, backgroundColor, build, color (+3 more)
 
 ### Community 110 - "book_web_page.dart"
 Cohesion: 0.05
 Nodes (41): book_document.dart, FaceFiles, anchor, bookBridge, BookWebPage, _BookWebPageState, _bridge, build (+33 more)
 
 ### Community 112 - "page_shape_test.dart"
-Cohesion: 0.08
-Nodes (25): MangaFormat, package:patra/src/features/reader/book_face.dart, package:patra/src/features/reader/page_shape.dart, package:patra/src/settings/reading_settings.dart, main, catalogue, _chapter, container (+17 more)
+Cohesion: 0.07
+Nodes (27): MangaFormat, SeriesSelectionNotifier, package:patra/src/features/reader/book_face.dart, package:patra/src/features/reader/page_shape.dart, package:patra/src/settings/reading_settings.dart, Set, main, catalogue (+19 more)
 
-### Community 113 - "series_offline_test.dart"
-Cohesion: 0.11
-Nodes (18): FilledButton, InkWell, _chapter, _fillAll, main, _metadata, _profileId, pumpAndSettle (+10 more)
+### Community 113 - "page_loading_test.dart"
+Cohesion: 0.19
+Nodes (12): Image, ImageInfo, ImageProvider, package:patra/src/features/reader/page_loading.dart, _Arrives, _drawn, loadImage, main (+4 more)
 
 ### Community 114 - "book_rewrite.dart"
 Cohesion: 0.02
@@ -736,11 +743,10 @@ Nodes (89): addressDepth, _addressFunction, _asBrowserReadsIt, _asciiEntities, _
 Cohesion: 0.33
 Nodes (5): _families, _registered, registerPatraFontLicenses, package:flutter/foundation.dart, package:flutter/services.dart
 
-### Community 126 - "package:patra/src/api/models.dart"
-Cohesion: 0.05
-Nodes (35): package:patra/src/api/models.dart, package:patra/src/features/login/login_screen.dart, package:patra/src/features/reader/book_layout.dart, package:patra/src/features/reader/reader_screen.dart, package:patra/src/features/series/series_detail_screen.dart, package:patra/src/routes.dart, required Credential credential,
-  ClientIdentity, required Directory downloadsRoot,
-  bool (+27 more)
+### Community 126 - "deep_link_test.dart"
+Cohesion: 0.11
+Nodes (18): package:patra/src/features/reader/reader_screen.dart, package:patra/src/features/series/series_detail_screen.dart, package:patra/src/routes.dart, required Directory downloadsRoot,
+  bool, _app, client, close, fetch (+10 more)
 
 ### Community 128 - "Where a page stops being a page: the vertical threshold"
 Cohesion: 0.17
@@ -756,19 +762,19 @@ Nodes (14): A direction per library, shipped (#65), ADR-0007 — A reading direc
 
 ### Community 131 - "development_book_page.dart"
 Cohesion: 0.06
-Nodes (32): BookPage, class, EdgeInsets, anchor, _carried, chapterId, _copy, createState (+24 more)
+Nodes (34): BookPage, class, EdgeInsets, anchor, _carried, chapterId, _copy, createState (+26 more)
 
 ### Community 132 - "catalogue_overlay.dart"
 Cohesion: 0.11
 Nodes (19): catalogue_provider.dart, fetch, held, heldSpine, librariesRevisionProvider, live, onDeckOverlay, _onDeckReadProvider (+11 more)
 
 ### Community 133 - "reading_direction.dart"
-Cohesion: 0.07
-Nodes (29): build, canPromoteToLibrary, ChapterDirection, ChapterDirectionKey, declaredDirectionsProvider, detected, detectedDirectionProvider, direction (+21 more)
-
-### Community 134 - "kavita_client_test.dart"
 Cohesion: 0.10
-Nodes (19): apiKey, authenticatedStatus, client, close, _ContentsAdapter, contentType, _FakeKavitaAdapter, fetch (+11 more)
+Nodes (20): build, canPromoteToLibrary, ChapterDirection, ChapterDirectionKey, declaredDirectionsProvider, detected, detectedDirectionProvider, direction (+12 more)
+
+### Community 134 - "HttpClientAdapter"
+Cohesion: 0.04
+Nodes (48): DioExceptionType?, HttpClientAdapter, Object?, package:patra/src/api/connection_failure.dart, BookAdapter, _AnswersThenHangs, _Adapter, body (+40 more)
 
 ### Community 135 - "Patra brand"
 Cohesion: 0.20
@@ -776,15 +782,19 @@ Nodes (9): Iconography, Identity, Layout, Patra brand, Progress, downloads and s
 
 ### Community 136 - "book_golden_test.dart"
 Cohesion: 0.05
-Nodes (36): _ask, back, bar, _beat, client, _composed, _control, cover (+28 more)
+Nodes (37): Duration, _ask, back, bar, _beat, client, _composed, _control (+29 more)
+
+### Community 137 - "eink_mode.dart"
+Cohesion: 0.18
+Nodes (11): bool get, build, choose, _chosen, EinkMode, EinkModeStore, einkModeStoreProvider, isOn (+3 more)
 
 ### Community 138 - "The Kavita API client"
 Cohesion: 0.50
 Nodes (3): Kavita API client — deliberately hand-written, Reaching the server: cleartext, and saying what went wrong, The Kavita API client
 
-### Community 139 - "routes.dart"
-Cohesion: 0.13
-Nodes (14): _held, linksToContent, loginLocation, only, PendingLink, profiles, profilesLocation, query (+6 more)
+### Community 139 - "../auth/session.dart"
+Cohesion: 0.12
+Nodes (15): ../auth/session.dart, _held, linksToContent, loginLocation, only, PendingLink, profiles, profilesLocation (+7 more)
 
 ### Community 141 - "book-hyphenation.md"
 Cohesion: 0.29
@@ -796,11 +806,11 @@ Nodes (16): catalogue_overlay.dart, catalogue_read.dart, SeriesMetadata, heldLib
 
 ### Community 146 - "login_screen.dart"
 Cohesion: 0.07
-Nodes (26): FormState, _askForServer, _buildForm, _busy, child, createState, didChangeDependencies, dispose (+18 more)
+Nodes (27): FormState, _askForServer, _buildForm, _busy, child, createState, didChangeDependencies, dispose (+19 more)
 
 ### Community 147 - "State"
-Cohesion: 0.15
-Nodes (20): PatraLaunch, _PatraLaunchState, BookBottomBar, _BookBottomBarState, DevelopmentBookPage, _DevelopmentBookPageState, _BookView, _BookViewState (+12 more)
+Cohesion: 0.13
+Nodes (22): PatraLaunch, _PatraLaunchState, BookBottomBar, _BookBottomBarState, _BookView, _BookViewState, _MagnifyPage, _MagnifyPageState (+14 more)
 
 ### Community 151 - "The profile picker (/profiles)"
 Cohesion: 0.17
@@ -834,10 +844,9 @@ Nodes (19): catalogue_store.dart, Future, _storeOrNull, CataloguePrefetch, catal
 Cohesion: 0.22
 Nodes (8): BatchCard, Button, ChapterRow, DownloadPill, Patra components, SectionLabel, SeriesHero, SettingSwitch
 
-### Community 159 - "reading_session_test.dart"
-Cohesion: 0.07
-Nodes (27): package:patra/src/features/reader/reading_session.dart, package:patra/src/features/reader/spread_layout.dart, SavedChapter? copy,
-  bool, _answered, _chapterContainer, _chapterId, client, close (+19 more)
+### Community 159 - "package:flutter_test/flutter_test.dart"
+Cohesion: 0.04
+Nodes (54): Completer, NavigationBar, package:flutter_test/flutter_test.dart, package:patra/src/api/models.dart, package:patra/src/downloads/downloads_provider.dart, package:patra/src/features/reader/book_layout.dart, package:patra/src/features/reader/book_page.dart, package:patra/src/features/reader/reading_session.dart (+46 more)
 
 ### Community 160 - "ADR-0010 — A book's page is drawn by the app, not handed to a web view"
 Cohesion: 0.33
@@ -847,9 +856,9 @@ Nodes (6): ADR-0010 — A book's page is drawn by the app, not handed to a web v
 Cohesion: 0.16
 Nodes (25): OfflineNotifier, sessionProvider, _resumePaused, BookFontsCache, PageShapesNotifier, DeclaredDirectionsNotifier, ReadOverridesNotifier, ProfileLocksNotifier (+17 more)
 
-### Community 162 - "HttpClientAdapter"
-Cohesion: 0.06
-Nodes (36): AsyncData, HttpClientAdapter, package:patra/src/catalogue/catalogue_overlay.dart, BookAdapter, adapter, _AnswersThenFails, _AnswersThenHangs, calls (+28 more)
+### Community 162 - "catalogue_overlay_test.dart"
+Cohesion: 0.05
+Nodes (38): AsyncData, dart:async, DioException, package:patra/src/catalogue/catalogue_overlay.dart, package:patra/src/features/reader/thumb_strip.dart, adapter, _AnswersThenFails, calls (+30 more)
 
 ### Community 163 - "package.json"
 Cohesion: 0.29
@@ -868,33 +877,33 @@ Cohesion: 0.18
 Nodes (13): build, bytes, defaultLimit, ImageCacheLimit, ImageCacheLimitNotifier, imageCacheSettingsProvider, ImageCacheSettingsStore, initialImageCacheLimitProvider (+5 more)
 
 ### Community 168 - "downloads_service_test.dart"
-Cohesion: 0.07
-Nodes (27): _book, _bookId, _bookPageHtml, _bookWithFontPageHtml, _chapter, client, close, _cover (+19 more)
+Cohesion: 0.05
+Nodes (41): DownloadsService, BookSetting, package:patra/src/features/reader/book_markup.dart, package:patra/src/features/reader/book_rewrite.dart, R, _body, language, _lowered (+33 more)
 
 ### Community 169 - "How to design with Patra"
 Cohesion: 0.33
 Nodes (5): Example: a chapter row, How to design with Patra, Setup, Styling idiom: CSS custom properties and a few classes, Where the truth lives
 
 ### Community 170 - "reading_session.dart"
-Cohesion: 0.07
-Nodes (27): book_page.dart, ChapterInfo, _fromPlatform, OnMobileData, anchorFor, _anchors, arrived, _chapter (+19 more)
+Cohesion: 0.08
+Nodes (27): book_page.dart, ChapterInfo, anchorFor, _anchors, arrived, build, _chapter, _chapterId (+19 more)
 
 ### Community 172 - "Directory"
-Cohesion: 0.15
-Nodes (11): Directory, ImageCacheStore, package:patra/src/downloads/image_cache_store.dart, package:patra/src/features/reader/book_document.dart, main, root, dir, main (+3 more)
+Cohesion: 0.14
+Nodes (12): Directory, ImageCacheStore, package:patra/src/downloads/image_cache_store.dart, package:patra/src/features/reader/book_document.dart, main, root, _Cache, dir (+4 more)
 
 ### Community 173 - "series_hero.dart"
 Cohesion: 0.06
-Nodes (31): AsyncValue, cover.dart, ../downloads/downloads_provider.dart, ResolvedFailure, build, child, DownloadsResumeStrip, build (+23 more)
+Nodes (32): AsyncValue, cover.dart, ../downloads/downloads_provider.dart, ResolvedFailure, build, child, DownloadsResumeStrip, _Strip (+24 more)
 
-### Community 174 - "connection_failure_test.dart"
-Cohesion: 0.13
-Nodes (14): DioExceptionType?, Object?, package:patra/src/api/connection_failure.dart, _Adapter, body, close, contentType, _failureOf (+6 more)
+### Community 174 - "profile_preferences_test.dart"
+Cohesion: 0.17
+Nodes (11): ProfilePreferencesStore, package:patra/src/settings/cache_settings.dart, package:patra/src/settings/profile_preferences.dart, container, _CountingStore, _lea, main, of (+3 more)
 
-### Community 175 - "package:flutter_riverpod/flutter_riverpod.dart"
-Cohesion: 0.05
-Nodes (41): AnimatedContainer, copyright, legalese, open, privacy, source, MemoryKeychain? keychain,
-  Locale, package:flutter_riverpod/flutter_riverpod.dart (+33 more)
+### Community 175 - "settings_storage_test.dart"
+Cohesion: 0.06
+Nodes (34): AnimatedContainer, List, MemoryKeychain? keychain,
+  Locale, package:patra/src/settings/mobile_data.dart, package:patra/src/widgets/mobile_data_gate.dart, answers, build, locale (+26 more)
 
 ### Community 176 - "The three routes, judged"
 Cohesion: 0.50
@@ -912,25 +921,29 @@ Nodes (9): ../api/models.dart, chaptersTitle, chapterTitle, numberedChapterLabel
 Cohesion: 0.21
 Nodes (12): AuthState.atLaunch, DashedBorderPainter (the mark for a place to fill), An empty library is a state, not a blank screen, isLaunchProvider, AsyncValue.isResolvedFailure, kavitaClientProvider, _OfflineHome (an empty state, not the banner returning), OfflineIndicator (a status in the app bar, not a banner) (+4 more)
 
-### Community 180 - "locale_settings.dart"
+### Community 180 - "static const"
 Cohesion: 0.10
-Nodes (19): delete, Keychain, read, readAll, SecureKeychain, _storage, write, _key (+11 more)
+Nodes (18): ../keychain.dart, build, gapEm, PatraLockup, size, _key, _keychain, languageEndonym (+10 more)
 
 ### Community 181 - "downloads_resume_strip_test.dart"
 Cohesion: 0.12
-Nodes (16): package:patra/src/downloads/downloads_service.dart, package:patra/src/features/downloads/resume_strip.dart, _chapter, client, close, container, fetch, _interruptedRoom (+8 more)
+Nodes (15): package:patra/src/features/downloads/resume_strip.dart, _chapter, client, close, container, fetch, _interruptedRoom, main (+7 more)
 
 ### Community 182 - "BookWords"
 Cohesion: 0.50
 Nodes (5): BookBlock, BookPicture, BookWords, endBlock, parseBookPage
 
-### Community 184 - "authProvider"
-Cohesion: 0.07
-Nodes (39): ConsumerState, ConsumerStatefulWidget, didChangeAppLifecycleState, PatraApp, authProvider, serverReachableProvider, serverVersionProvider, profileCatalogueProvider (+31 more)
+### Community 183 - "AuthNotifier"
+Cohesion: 0.25
+Nodes (9): AuthNotifier, AuthState, clientIdentityProvider, _commit, initialAuthStateProvider, resume, sessionStorageProvider, signInProvider (+1 more)
 
-### Community 185 - "package:flutter_test/flutter_test.dart"
-Cohesion: 0.05
-Nodes (37): CachedNetworkImageProvider, FileImage, Image, MemoryImage, package:flutter/rendering.dart, package:flutter_slidable/flutter_slidable.dart, package:flutter_test/flutter_test.dart, package:patra/src/features/reader/book_page.dart (+29 more)
+### Community 184 - "CustomPainter"
+Cohesion: 0.29
+Nodes (7): CustomPainter, _LaunchPainter, _MarkPainter, _SignaturePainter, _Hatch, DashedBorderPainter, _DirectionPainter
+
+### Community 185 - "offline_reading_test.dart"
+Cohesion: 0.06
+Nodes (32): CachedNetworkImageProvider, FileImage, MemoryImage, package:flutter/rendering.dart, package:patra/src/features/reader/development/development_book_page.dart, package:patra/src/theme.dart, RenderParagraph, _everyBlock (+24 more)
 
 ### Community 186 - "What the two store listings take"
 Cohesion: 0.40
@@ -940,9 +953,9 @@ Nodes (4): The check a run has to pass, What the two store listings take, Where 
 Cohesion: 0.29
 Nodes (6): ADR-0012 — A book is set in the face the book asks for, Consequence, Context, Cost, accepted, Decision, Why
 
-### Community 189 - "package:dio/dio.dart"
-Cohesion: 0.06
-Nodes (34): client_identity.dart, kavita_client.dart, announceDevice, identity, null, renameTarget, models.dart, package:dio/dio.dart (+26 more)
+### Community 189 - "dart:convert"
+Cohesion: 0.05
+Nodes (34): dart:convert, accountIdFrom, _padded, segments, package:patra/src/api/account_id.dart, package:patra/src/branding/patra_font_licenses.dart, package:patra/src/features/settings/settings_screen.dart, _Adapter (+26 more)
 
 ### Community 190 - "openapi_contract_test.dart"
 Cohesion: 0.25
@@ -952,35 +965,34 @@ Nodes (7): File, main, resolve, schema, schemas, spec, specName
 Cohesion: 0.33
 Nodes (6): ADR-0013 — A book's page is rendered by a web view, sanitised first, Consequence, Context, Cost, accepted, Decision, Why
 
-### Community 195 - "static const"
-Cohesion: 0.13
-Nodes (13): ../branding/patra_signature.dart, build, gapEm, PatraLockup, size, build, dotScale, markEm (+5 more)
+### Community 194 - "typedef"
+Cohesion: 0.40
+Nodes (4): _fromPlatform, OnMobileData, package:connectivity_plus/connectivity_plus.dart, typedef
 
-### Community 196 - "return"
-Cohesion: 0.05
-Nodes (38): ChapterDirection? direction,
-  String, Opacity, package:patra/src/api/client_identity.dart, package:patra/src/features/reader/reading_direction.dart, package:patra/src/settings/cache_settings.dart, package:patra/src/settings/locale_settings.dart, package:patra/src/settings/profile_preferences.dart, Profile? active,
-  Map (+30 more)
+### Community 195 - "patra_wordmark.dart"
+Cohesion: 0.29
+Nodes (6): ../branding/patra_signature.dart, build, dotScale, markEm, PatraWordmark, size
 
-### Community 198 - "book_rewrite_test.dart"
-Cohesion: 0.15
-Nodes (12): BookSetting, package:patra/src/features/reader/book_markup.dart, package:patra/src/features/reader/book_rewrite.dart, R, _body, language, _lowered, main (+4 more)
+### Community 196 - "reader_settings_sheet_test.dart"
+Cohesion: 0.14
+Nodes (13): ChapterDirection? direction,
+  String, Opacity, Semantics, _builtIn, libraryName, main, _openBookSheet, _openSheet (+5 more)
 
-### Community 200 - "List"
-Cohesion: 0.17
-Nodes (11): BookContentsEntry, build, _contentsIndent, _ContentsList, depth, entries, entry, _EntryRow (+3 more)
+### Community 200 - "../../../l10n/generated/app_localizations.dart"
+Cohesion: 0.08
+Nodes (21): ../branding/patra_lockup.dart, ../../../l10n/generated/app_localizations.dart, BookContentsEntry, build, _contentsIndent, _ContentsList, depth, entries (+13 more)
 
 ### Community 201 - "entity_naming_test.dart"
 Cohesion: 0.25
 Nodes (7): package:patra/l10n/generated/app_localizations_en.dart, package:patra/l10n/generated/app_localizations_fr.dart, package:patra/src/entity_naming.dart, chapter, en, fr, main
 
-### Community 202 - "device_hints.dart"
-Cohesion: 0.15
-Nodes (15): AsyncNotifier, ../keychain.dart, keychainProvider, build, DeviceHint, dismiss, _key, _keychain (+7 more)
+### Community 202 - "Keychain"
+Cohesion: 0.09
+Nodes (24): AsyncNotifier, delete, Keychain, keychainProvider, read, readAll, SecureKeychain, _storage (+16 more)
 
-### Community 203 - "download_pill.dart"
-Cohesion: 0.04
-Nodes (46): Color?, download_stop.dart, ../downloads/downloads_service.dart, IconData, ../../../l10n/generated/app_localizations.dart, SavedChapter, formatBytes, gb (+38 more)
+### Community 203 - "../theme.dart"
+Cohesion: 0.05
+Nodes (42): Color?, download_stop.dart, ../downloads/downloads_service.dart, IconData, SavedChapter, color, paint, radius (+34 more)
 
 ### Community 204 - "The device golden"
 Cohesion: 0.33
@@ -994,17 +1006,13 @@ Nodes (4): compare_pair(), describe_device(), device_golden.sh script, usage()
 Cohesion: 0.29
 Nodes (6): book_reader_harness.dart, package:patra/src/features/reader/book_chrome.dart, package:patra/src/widgets/reader_settings_sheet.dart, main, _tabletLandscape, _tabletPortrait
 
-### Community 210 - "_StorageRows"
-Cohesion: 0.40
-Nodes (6): imageCacheSizeProvider, imageCacheStoreProvider, _clearCache, _pickLimit, _StorageRows, imageCacheLimitProvider
-
 ### Community 211 - "Credential"
 Cohesion: 0.67
 Nodes (3): AuthKeyCredential, Credential, PasswordCredential
 
 ### Community 212 - "String?"
-Cohesion: 0.06
-Nodes (30): ../../branding/patra_launch.dart, EdgeInsetsGeometry, child, createState, play, BookSpacing, chapterAt, found (+22 more)
+Cohesion: 0.08
+Nodes (27): ../../branding/patra_launch.dart, EdgeInsetsGeometry, build, child, createState, isLaunchProvider, LaunchAnimation, _LaunchAnimationState (+19 more)
 
 ### Community 213 - "@immutable"
 Cohesion: 0.40
@@ -1015,8 +1023,8 @@ Cohesion: 0.67
 Nodes (3): ThumbStrip, _ThumbStripState, TickerProviderStateMixin
 
 ### Community 216 - "biometrics.dart"
-Cohesion: 0.24
-Nodes (9): available, Biometrics, biometricsProvider, DeviceBiometrics, NoBiometrics, prompt, _offerBiometrics, package:local_auth/local_auth.dart (+1 more)
+Cohesion: 0.32
+Nodes (7): available, Biometrics, DeviceBiometrics, NoBiometrics, prompt, package:local_auth/local_auth.dart, FakeBiometrics
 
 ### Community 221 - "package:flutter/widgets.dart"
 Cohesion: 0.33
@@ -1027,9 +1035,9 @@ Nodes (5): AppLifecycleState, AppLifecycleNotifier, build, report, package:flutt
   .github/dependabot.yml · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **4242 isolated node(s):** `name`, `version`, `private`, `description`, `main` (+4237 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4566 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **24 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **4273 isolated node(s):** `name`, `version`, `private`, `description`, `main` (+4268 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4598 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **28 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
@@ -1037,14 +1045,14 @@ _Questions this graph is uniquely positioned to answer:_
 - **What is the exact relationship between `Dependabot github-actions ecosystem (weekly)` and `Upload to the internal test track`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **Why does `Profile lock (lib/src/lock/profile_lock.dart)` connect `Profile lock (lib/src/lock/profile_lock.dart)` to `ProfilePreferencesStore (profile_preferences.dart)`, `patraAccent = progress/identity, patraOffline = downloads/offline`, `AsyncValue.isResolvedFailure`, `The profile picker (/profiles)`, `profile_lock_sheet.dart`?**
-  _High betweenness centrality (0.046) - this node is a cross-community bridge._
-- **Why does `_` connect `_` to `kavitaClientProvider`, `static const`, `book_chrome.dart`, `List`, `profile_picker_screen.dart`, `download_pill.dart`, `page_loading.dart`, `../theme.dart`, `package:flutter_riverpod/flutter_riverpod.dart`, `../api/models.dart`, `home_screen.dart`, `String?`, `package:material_ui/material_ui.dart`, `authProvider`, `profile_picker_test.dart`, `page_backdrop.dart`, `downloads_screen.dart`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+  _High betweenness centrality (0.064) - this node is a cross-community bridge._
+- **Why does `_` connect `_` to `catalogue_overlay_test.dart`, `book_chrome.dart`, `../../../l10n/generated/app_localizations.dart`, `profile_picker_screen.dart`, `../auth/session.dart`, `../theme.dart`, `package:flutter_riverpod/flutter_riverpod.dart`, `page_loading.dart`, `settings_storage_test.dart`, `../api/models.dart`, `home_screen.dart`, `static const`, `String?`, `package:material_ui/material_ui.dart`, `page_backdrop.dart`, `ConsumerWidget`, `downloads_screen.dart`?**
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 - **Why does `suggestsLock (the suggestion goes to the unrestricted profile)` connect `Profile lock (lib/src/lock/profile_lock.dart)` to `UserDto.isAdmin (role read from the login response)`?**
-  _High betweenness centrality (0.016) - this node is a cross-community bridge._
+  _High betweenness centrality (0.018) - this node is a cross-community bridge._
 - **What connects `name`, `version`, `private` to the rest of the system?**
-  _4242 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _4273 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `app_localizations.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.008438818565400843 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.008368200836820083 - nodes in this community are weakly interconnected._
 - **Should `app_localizations_fr.dart` be split into smaller, more focused modules?**
-  _Cohesion score 0.008888888888888889 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.00881057268722467 - nodes in this community are weakly interconnected._
