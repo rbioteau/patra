@@ -343,7 +343,14 @@ class _PatraAppState extends ConsumerState<PatraApp>
       theme: theme,
       darkTheme: theme,
       themeMode: ThemeMode.dark,
-      themeAnimationStyle: reduceMotion ? AnimationStyle.noAnimation : null,
+      // A zero duration and never `AnimationStyle.noAnimation`, though both
+      // cut the cross-fade: `noAnimation` swaps the `AnimatedTheme` over the
+      // whole app for a plain `Theme`, and a wrapper changing type builds
+      // everything under it again — the launch animation included, which
+      // played itself a second time when the e-ink mode was switched off.
+      themeAnimationStyle: reduceMotion
+          ? const AnimationStyle(duration: Duration.zero)
+          : null,
       routerConfig: ref.watch(_routerProvider),
       // The launch animation wraps the whole app rather than being a route of
       // its own: its last beat fades the assembled word into the screen
