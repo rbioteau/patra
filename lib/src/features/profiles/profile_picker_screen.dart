@@ -12,6 +12,7 @@ import '../../widgets/dashed_border.dart';
 import '../../widgets/patra_masthead.dart';
 import '../../widgets/profile_avatar.dart';
 import '../../widgets/profile_lock_sheet.dart';
+import '../../widgets/patra_spinner.dart';
 
 /// Who is reading, asked once, on the way in.
 ///
@@ -260,7 +261,7 @@ class _Face extends StatelessWidget {
                         const Center(
                           child: SizedBox.square(
                             dimension: 22,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: PatraSpinner(strokeWidth: 2),
                           ),
                         )
                       // Not while a sign-in is in flight: the spinner is

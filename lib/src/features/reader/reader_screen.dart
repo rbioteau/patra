@@ -42,6 +42,7 @@ import 'spread_layout.dart';
 import 'strip_geometry.dart';
 import 'strip_width.dart';
 import 'thumb_strip.dart';
+import '../../widgets/patra_spinner.dart';
 
 final chapterInfoProvider = FutureProvider.autoDispose.family<ChapterInfo, int>(
   retry: serverRetry,
@@ -532,9 +533,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       body: switch ((chapter, resolved)) {
         (final ChapterInfo chapter, _) => _buildReader(context, chapter),
         (null, AsyncError()) => const _ReaderError(),
-        (null, _) => const Center(
-          child: CircularProgressIndicator(color: patraAccent),
-        ),
+        (null, _) => const Center(child: PatraSpinner(color: patraAccent)),
       },
     );
   }
@@ -1213,6 +1212,14 @@ class _MagnifyPageState extends State<_MagnifyPage>
     duration: _releaseDuration,
   )..addListener(_onReleaseTick);
 
+  /// Zero where motion is reduced: letting go puts the whole page back at
+  /// once, which on an e-ink panel is one refresh rather than a dozen.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _release.duration = motion(context, _releaseDuration);
+  }
+
   MagnifyGesture? _gesture;
   MagnifyTransform? _shown;
 
@@ -1776,7 +1783,7 @@ class _BookPage extends ConsumerWidget {
         anchor: anchor,
         onScroll: onScroll,
       ),
-      _ => const Center(child: CircularProgressIndicator(color: patraAccent)),
+      _ => const Center(child: PatraSpinner(color: patraAccent)),
     };
   }
 }
@@ -1914,7 +1921,7 @@ class _WebBookPage extends ConsumerWidget {
     // it and set again when they land, which keeps the page and the reader's
     // place in it rather than swapping both for a spinner.
     if (rootDir == null || pageFiles == null) {
-      return const Center(child: CircularProgressIndicator(color: patraAccent));
+      return const Center(child: PatraSpinner(color: patraAccent));
     }
     return BookWebPage(
       file: File('${rootDir.path}/${pageKey.chapterId}-${pageKey.page}.html'),

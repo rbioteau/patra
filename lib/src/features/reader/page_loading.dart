@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../theme.dart';
+import '../../widgets/patra_spinner.dart';
 
 /// A page that has not arrived yet.
 ///
@@ -55,13 +56,13 @@ class _PageLoadingState extends State<PageLoading> {
             SizedBox(
               width: 22,
               height: 22,
-              child: CircularProgressIndicator(
+              child: PatraSpinner(
                 strokeWidth: 2,
                 color: _explaining ? patraAccent : Colors.white24,
               ),
             ),
             AnimatedSize(
-              duration: const Duration(milliseconds: 220),
+              duration: motion(context, const Duration(milliseconds: 220)),
               curve: Curves.easeOut,
               child: _explaining
                   ? Column(

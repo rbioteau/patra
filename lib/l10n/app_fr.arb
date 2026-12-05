@@ -239,5 +239,6 @@
   "spacingNormal": "Normal",
   "spacingLoose": "Aéré",
   "readingFaceBookShort": "Livre",
-  "readingFaceSansShort": "Sans"
+  "readingFaceSansShort": "Sans",
+  "loading": "Chargement"
 }

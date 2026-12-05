@@ -23,6 +23,7 @@ Future<bool> mayDownload(BuildContext context, WidgetRef ref) async {
   if (!context.mounted) return false;
   final answer = await showDialog<_Answer>(
     context: context,
+    animationStyle: overlayAnimation(context),
     builder: (_) => const _MobileDataDialog(),
   );
   if (answer == null) return false;

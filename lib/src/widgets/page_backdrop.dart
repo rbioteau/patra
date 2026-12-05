@@ -73,11 +73,12 @@ class PageBackdrop extends ConsumerWidget {
     // lookup made during layout enrols this widget as a dependent from inside
     // that layout, which is the hazard the reader documents at length.
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
+    final fadeOut = motion(context, placeholderFadeOut);
     return Stack(
       fit: StackFit.expand,
       children: [
         const ColoredBox(color: patraBg),
-        _artwork(client, pixelRatio),
+        _artwork(client, pixelRatio, fadeOut),
         DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -92,7 +93,11 @@ class PageBackdrop extends ConsumerWidget {
     );
   }
 
-  Widget _artwork(KavitaClient client, double pixelRatio) => LayoutBuilder(
+  Widget _artwork(
+    KavitaClient client,
+    double pixelRatio,
+    Duration fadeOut,
+  ) => LayoutBuilder(
     builder: (context, constraints) {
       final url = chapterId == null
           ? client.seriesCoverUrl(seriesId)
@@ -129,6 +134,7 @@ class PageBackdrop extends ConsumerWidget {
               // decode-width rule exists to avoid.
               memCacheWidth: (width * pixelRatio).round(),
               fadeInDuration: Duration.zero,
+              fadeOutDuration: fadeOut,
               placeholder: (_, _) => _CoverBackdrop(seriesId: seriesId),
               errorWidget: (_, _, _) => _CoverBackdrop(seriesId: seriesId),
             ),
@@ -156,6 +162,7 @@ class _CoverBackdrop extends ConsumerWidget {
       httpHeaders: client.imageHeaders,
       fit: BoxFit.cover,
       fadeInDuration: Duration.zero,
+      fadeOutDuration: motion(context, placeholderFadeOut),
       placeholder: (_, _) => const ColoredBox(color: patraSurface),
       errorWidget: (_, _, _) => const ColoredBox(color: patraSurface),
     );

@@ -15,6 +15,7 @@ import '../../widgets/cover.dart';
 import '../../widgets/dashed_border.dart';
 import '../../widgets/offline_indicator.dart';
 import '../downloads/resume_strip.dart';
+import '../../widgets/patra_spinner.dart';
 
 /// Which library the Library tab is showing. Null means "the first one",
 /// resolved once the library list arrives.
@@ -167,6 +168,7 @@ Future<void> _askForScan(
 }) async {
   final l10n = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
+  final animation = overlayAnimation(context);
   final host = ref.read(sessionProvider)?.host ?? '';
 
   final outcome = await ref
@@ -187,6 +189,7 @@ Future<void> _askForScan(
           failure == null ? l10n.scanRequested : failure.message(l10n, host),
         ),
       ),
+      snackBarAnimationStyle: animation,
     );
 
   // Last, because it can take the widget that asked out of the tree.
@@ -624,10 +627,7 @@ class _EmptyLibrary extends ConsumerWidget {
                   ? const SizedBox(
                       width: 16,
                       height: 16,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: patraAccent,
-                      ),
+                      child: PatraSpinner(strokeWidth: 2, color: patraAccent),
                     )
                   : const Icon(Icons.refresh, size: 18),
               label: Text(_scanLabel(l10n, scanning: scanning)),

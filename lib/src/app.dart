@@ -16,6 +16,7 @@ import 'features/reader/reader_screen.dart';
 import 'features/series/series_detail_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'lifecycle.dart';
+import 'motion.dart';
 import 'routes.dart';
 import 'settings/profile_preferences.dart';
 import 'theme.dart';
@@ -316,6 +317,14 @@ class _PatraAppState extends ConsumerState<PatraApp>
 
   @override
   Widget build(BuildContext context) {
+    // The one place motion is decided (#163): the platform's reason, which
+    // the view has already put in the tree, or the app's own. Everything
+    // under here asks `MediaQuery.disableAnimationsOf` and nothing else, and
+    // what Material animates on its own is taken out through the theme.
+    final reduceMotion =
+        ref.watch(reduceMotionProvider) ||
+        MediaQuery.disableAnimationsOf(context);
+    final theme = patraTheme(reduceMotion: reduceMotion);
     return MaterialApp.router(
       title: 'Patra',
       // Off because the top-right corner is not free: that is where an app
@@ -331,17 +340,25 @@ class _PatraAppState extends ConsumerState<PatraApp>
       // Null is not "unset": it is what MaterialApp takes to mean "resolve
       // against the device", which is the setting's own default option.
       locale: ref.watch(localeProvider),
-      theme: patraTheme(),
-      darkTheme: patraTheme(),
+      theme: theme,
+      darkTheme: theme,
       themeMode: ThemeMode.dark,
+      themeAnimationStyle: reduceMotion ? AnimationStyle.noAnimation : null,
       routerConfig: ref.watch(_routerProvider),
       // The launch animation wraps the whole app rather than being a route of
       // its own: its last beat fades the assembled word into the screen
       // underneath, which has to be laid out while the splash is still playing.
-      builder: (_, child) => LaunchAnimation(
-        // A handover builds the whole app again, and that is not a launch.
-        play: ref.watch(isLaunchProvider),
-        child: child ?? const SizedBox.shrink(),
+      //
+      // The answer to "is motion reduced" is set *above* it: the animation
+      // decides whether to play before its first build, so a flag set below
+      // it would let one frame of ink through first.
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),
+        child: LaunchAnimation(
+          // A handover builds the whole app again, and that is not a launch.
+          play: ref.watch(isLaunchProvider),
+          child: child ?? const SizedBox.shrink(),
+        ),
       ),
     );
   }

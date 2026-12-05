@@ -16,6 +16,7 @@ import '../../widgets/download_pill.dart';
 import '../../widgets/download_stop.dart';
 import '../../widgets/read_mark.dart';
 import '../../widgets/mobile_data_gate.dart';
+import '../../widgets/patra_spinner.dart';
 
 class DownloadsScreen extends ConsumerWidget {
   const DownloadsScreen({super.key});
@@ -31,9 +32,8 @@ class DownloadsScreen extends ConsumerWidget {
         child: ref
             .watch(downloadsProvider)
             .when(
-              loading: () => const Center(
-                child: CircularProgressIndicator(color: patraOffline),
-              ),
+              loading: () =>
+                  const Center(child: PatraSpinner(color: patraOffline)),
               error: (error, _) => Center(
                 child: Text(
                   '$error',
@@ -592,6 +592,7 @@ class _SavedRow extends ConsumerWidget {
   ) async {
     final confirmed = await showDialog<bool>(
       context: context,
+      animationStyle: overlayAnimation(context),
       builder: (dialogContext) => AlertDialog(
         backgroundColor: patraSurface,
         title: Text(l10n.removeDownloadConfirm(title), style: PatraText.body()),
@@ -644,7 +645,7 @@ class _RefreshCopy extends ConsumerWidget {
           SizedBox(
             width: 12,
             height: 12,
-            child: CircularProgressIndicator(
+            child: PatraSpinner(
               strokeWidth: 1.5,
               color: patraOffline,
               value: stored == 0 ? null : stored,

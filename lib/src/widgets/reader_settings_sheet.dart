@@ -69,6 +69,7 @@ Future<ReaderSettingsOutcome?> showReaderSettingsSheet(
 }) async {
   final outcome = await showModalBottomSheet<ReaderSettingsOutcome>(
     context: context,
+    sheetAnimationStyle: overlayAnimation(context),
     backgroundColor: patraSurface,
     // Everything the sheet draws is read off [sheetContext], the context of
     // the sheet's own route — never off [context], which belongs to the cog
@@ -498,6 +499,7 @@ Future<ReaderSettingsOutcome?> showBookSettingsSheet(
   String? bookFamily,
 }) => showModalBottomSheet<ReaderSettingsOutcome>(
   context: context,
+  sheetAnimationStyle: overlayAnimation(context),
   backgroundColor: patraSurface,
   // Lighter than a sheet's usual scrim: the page behind reflows with every
   // change made here, and is the preview of it.

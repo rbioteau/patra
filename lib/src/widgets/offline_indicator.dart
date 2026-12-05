@@ -28,7 +28,7 @@ class OfflineIndicator extends ConsumerWidget {
     return AnimatedSwitcher(
       // Long enough not to pop, short enough not to be a thing that animates
       // in a bar; the same 150ms a cover fades in with.
-      duration: const Duration(milliseconds: 150),
+      duration: motion(context, const Duration(milliseconds: 150)),
       child: offline
           ? IconButton(
               // `tooltip` is the semantics label too, which is the whole
@@ -41,6 +41,7 @@ class OfflineIndicator extends ConsumerWidget {
                 messenger.hideCurrentSnackBar();
                 messenger.showSnackBar(
                   SnackBar(content: Text(l10n.offlineBanner)),
+                  snackBarAnimationStyle: overlayAnimation(context),
                 );
               },
             )
