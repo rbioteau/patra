@@ -768,6 +768,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Without asking first. When off, the app asks before each download away from Wi-Fi.';
 
   @override
+  String get einkSetting => 'E-ink screen';
+
+  @override
+  String get einkSettingCaption =>
+      'Nothing moves, so the screen refreshes only when something changes. For this device, whoever is reading.';
+
+  @override
   String selectionCount(int count) {
     return '$count selected';
   }

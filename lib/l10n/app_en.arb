@@ -799,6 +799,11 @@
   "mobileDataDownload": "Download",
   "mobileDataSetting": "Download on mobile data",
   "mobileDataSettingCaption": "Without asking first. When off, the app asks before each download away from Wi-Fi.",
+  "einkSetting": "E-ink screen",
+  "@einkSetting": {
+    "description": "Settings > General: a switch for a device whose screen is e-ink (electronic paper). Belongs to the device, not to a profile."
+  },
+  "einkSettingCaption": "Nothing moves, so the screen refreshes only when something changes. For this device, whoever is reading.",
   "selectionCount": "{count} selected",
   "@selectionCount": {
     "description": "Title of the series screen's selection bar, and first line of the bar under the list while volumes are being selected for a download",
