@@ -6,6 +6,7 @@ import '../downloads/downloads_provider.dart';
 import '../downloads/downloads_service.dart';
 import '../theme.dart';
 import 'download_stop.dart';
+import 'patra_spinner.dart';
 
 /// Where on a cover the badge is laid, which decides what it is drawn on.
 ///
@@ -84,7 +85,7 @@ class DownloadBadge extends ConsumerWidget {
         child: SizedBox(
           width: ringSize,
           height: ringSize,
-          child: CircularProgressIndicator(
+          child: PatraSpinner(
             // Turning only while the server has not said how many pages
             // there are — a ring stuck at nought then says the fetch stalled.
             value: preparing ? null : record.progress,

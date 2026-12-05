@@ -908,5 +908,9 @@
   "readingFaceSansShort": "Sans",
   "@readingFaceSansShort": {
     "description": "One-word name of the app's sans, on a tile of the tablet reader panel"
+  },
+  "loading": "Loading",
+  "@loading": {
+    "description": "Spoken, and drawn as a still hourglass, where a spinner would turn but motion is reduced (the system asked for no animations, or an e-ink screen). Says that something is on its way, not how far it has got."
   }
 }

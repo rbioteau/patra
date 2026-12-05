@@ -51,7 +51,11 @@ class ProfileAvatar extends StatelessWidget {
                   imageUrl: url,
                   cacheKey: imageCacheKey(url),
                   fit: BoxFit.cover,
-                  fadeInDuration: const Duration(milliseconds: 150),
+                  fadeInDuration: motion(
+                    context,
+                    const Duration(milliseconds: 150),
+                  ),
+                  fadeOutDuration: motion(context, placeholderFadeOut),
                   // Both fall back to the initial rather than to a spinner or
                   // a broken-image glyph: a face that has not arrived is
                   // still this person, and offline it never arrives at all.

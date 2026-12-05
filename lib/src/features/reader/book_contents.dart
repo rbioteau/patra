@@ -23,6 +23,7 @@ Future<int?> showBookContentsSheet(
   required List<BookContentsEntry> entries,
 }) => showModalBottomSheet<int>(
   context: context,
+  sheetAnimationStyle: overlayAnimation(context),
   backgroundColor: patraSurface,
   // Everything the sheet draws is read off [sheetContext], the context of the
   // sheet's own route — never off [context], which belongs to the chrome it

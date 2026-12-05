@@ -1128,6 +1128,7 @@ Future<bool> _confirm(
   final l10n = AppLocalizations.of(context);
   final confirmed = await showDialog<bool>(
     context: context,
+    animationStyle: overlayAnimation(context),
     builder: (dialogContext) => AlertDialog(
       backgroundColor: patraSurface,
       title: Text(question, style: PatraText.body()),
@@ -1157,6 +1158,7 @@ Future<void> _pickSort(
   final l10n = AppLocalizations.of(context);
   final picked = await showModalBottomSheet<ChapterSort>(
     context: context,
+    sheetAnimationStyle: overlayAnimation(context),
     builder: (sheetContext) => SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,

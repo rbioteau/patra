@@ -62,7 +62,11 @@ class CoverImage extends StatelessWidget {
             httpHeaders: headers,
             fit: BoxFit.cover,
             memCacheWidth: memCacheWidth,
-            fadeInDuration: const Duration(milliseconds: 150),
+            fadeInDuration: motion(context, const Duration(milliseconds: 150)),
+            // The package's own default, written out so reduced motion can
+            // take it away: a placeholder fading out is a second
+            // animation hidden behind the first.
+            fadeOutDuration: motion(context, placeholderFadeOut),
             placeholder: (_, _) => placeholder,
             errorWidget: (_, _, _) => placeholder,
           ),

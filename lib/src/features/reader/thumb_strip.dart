@@ -394,6 +394,10 @@ class _ThumbStripState extends State<ThumbStrip> with TickerProviderStateMixin {
   void didChangeDependencies() {
     super.didChangeDependencies();
     _unit = _unitFor(context);
+    // Zero where motion is reduced: the bulge then lands with the page, in
+    // the frame that asks for it, and the offset — a function of this clock —
+    // with it.
+    _accordion.duration = motion(context, _grow);
   }
 
   @override

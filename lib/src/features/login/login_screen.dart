@@ -10,6 +10,7 @@ import '../../auth/session.dart';
 import '../../routes.dart';
 import '../../theme.dart';
 import '../../widgets/patra_masthead.dart';
+import '../../widgets/patra_spinner.dart';
 
 /// Signing in: the one screen that asks for a password.
 ///
@@ -379,10 +380,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ? const SizedBox(
                     height: 20,
                     width: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
+                    child: PatraSpinner(strokeWidth: 2, color: Colors.white),
                   )
                 : Text(l10n.signIn),
           ),

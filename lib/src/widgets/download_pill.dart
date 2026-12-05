@@ -7,6 +7,7 @@ import '../downloads/downloads_service.dart';
 import '../theme.dart';
 import 'download_stop.dart';
 import 'mobile_data_gate.dart';
+import 'patra_spinner.dart';
 
 /// Download control for one chapter: the word for what the copy is doing, and
 /// the one tap there is to make on it.
@@ -170,7 +171,7 @@ class _RingedGlyph extends StatelessWidget {
           SizedBox(
             width: _size,
             height: _size,
-            child: CircularProgressIndicator(
+            child: PatraSpinner(
               value: spinning ? null : value,
               strokeWidth: 2,
               backgroundColor: patraTrack,

@@ -46,6 +46,7 @@ Future<bool?> _show(
   required bool choosing,
 }) => showModalBottomSheet<bool>(
   context: context,
+  sheetAnimationStyle: overlayAnimation(context),
   backgroundColor: patraSurface,
   isScrollControlled: true,
   builder: (sheetContext) => _LockSheet(profile: profile, choosing: choosing),

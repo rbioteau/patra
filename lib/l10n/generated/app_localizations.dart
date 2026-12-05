@@ -1429,6 +1429,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sans'**
   String get readingFaceSansShort;
+
+  /// Spoken, and drawn as a still hourglass, where a spinner would turn but motion is reduced (the system asked for no animations, or an e-ink screen). Says that something is on its way, not how far it has got.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
 }
 
 class _AppLocalizationsDelegate

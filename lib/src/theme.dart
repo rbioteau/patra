@@ -236,7 +236,52 @@ abstract final class PatraText {
   );
 }
 
-ThemeData patraTheme() {
+/// How long something takes to move, or nothing at all where motion is reduced.
+///
+/// The one question every duration in the app asks (#163): where the platform
+/// has been asked to remove animations, or the app has a reason of its own
+/// (`reduceMotionProvider`), `PatraApp` sets `MediaQuery.disableAnimations` and
+/// this answers [Duration.zero]. On an e-ink panel each frame of a fade is a
+/// partial refresh, so a cut is not a lesser animation there but the right one.
+Duration motion(BuildContext context, Duration duration) =>
+    MediaQuery.disableAnimationsOf(context) ? Duration.zero : duration;
+
+/// How long a network image's placeholder takes to fade out once the
+/// picture lands: `cached_network_image`'s own default, named so that every
+/// image can hand it to [motion] — left implicit, it is a one-second
+/// animation that reduced motion cannot reach.
+const placeholderFadeOut = Duration(milliseconds: 1000);
+
+/// What a sheet, a dialog or a snack bar is opened with: no animation where
+/// motion is reduced, the widget's own otherwise. Every `showModalBottomSheet`,
+/// `showDialog` and `showSnackBar` in the app passes it — the routes they push
+/// run controllers of their own that a `MediaQuery` does not reach, and
+/// `test/reduce_motion_test.dart` reads `lib/` for one that forgot.
+AnimationStyle? overlayAnimation(BuildContext context) =>
+    MediaQuery.disableAnimationsOf(context) ? AnimationStyle.noAnimation : null;
+
+/// A route arriving where motion is reduced: in place at once, and over at
+/// once, rather than drawn still for the length of a transition nobody sees.
+class _StillPageTransitions extends PageTransitionsBuilder {
+  const _StillPageTransitions();
+
+  @override
+  Duration get transitionDuration => Duration.zero;
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => child;
+}
+
+/// The theme. [reduceMotion] takes the motion out of what Material draws on
+/// its own — route transitions and the ink ripple — which a `MediaQuery`
+/// does not reach (see [motion]).
+ThemeData patraTheme({bool reduceMotion = false}) {
   final base = ThemeData.dark(useMaterial3: true);
   final colors = ColorScheme.dark(
     primary: patraAccent,
@@ -424,6 +469,15 @@ ThemeData patraTheme() {
         borderRadius: BorderRadius.circular(radiusCover),
       ),
     ),
+    pageTransitionsTheme: reduceMotion
+        ? PageTransitionsTheme(
+            builders: {
+              for (final platform in TargetPlatform.values)
+                platform: const _StillPageTransitions(),
+            },
+          )
+        : null,
+    splashFactory: reduceMotion ? NoSplash.splashFactory : null,
   );
 }
 
@@ -487,7 +541,10 @@ class CoverProgressBar extends StatelessWidget {
   }
 }
 
-/// Shimmering placeholder used by the home skeletons.
+/// Shimmering placeholder used by the home skeletons — still, a plain
+/// surface, where motion is reduced: a shimmer is a loop, which never asks
+/// for less, and on an e-ink panel it is the screen flickering for as long as
+/// an answer takes.
 class Skeleton extends StatefulWidget {
   const Skeleton({
     super.key,
@@ -509,7 +566,22 @@ class _SkeletonState extends State<Skeleton>
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1400),
-  )..repeat();
+  );
+
+  /// Started or stopped here rather than in the initialiser, because whether
+  /// it runs at all is a question for the tree.
+  var _still = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _still = MediaQuery.disableAnimationsOf(context);
+    if (_still) {
+      _controller.stop();
+    } else if (!_controller.isAnimating) {
+      _controller.repeat();
+    }
+  }
 
   @override
   void dispose() {
@@ -524,22 +596,27 @@ class _SkeletonState extends State<Skeleton>
       child: SizedBox(
         width: widget.width,
         height: widget.height,
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) {
-            final t = _controller.value * 2 - 0.5;
-            return DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment(t - 1, 0),
-                  end: Alignment(t, 0),
-                  colors: [patraSurface, patraSurfaceHi, patraSurface],
-                ),
+        child: _still
+            // Filled, like the shimmer: a box with no child is drawn at the
+            // smallest size it is allowed, which for a skeleton given only a
+            // height is no width at all.
+            ? const ColoredBox(color: patraSurface, child: SizedBox.expand())
+            : AnimatedBuilder(
+                animation: _controller,
+                builder: (context, _) {
+                  final t = _controller.value * 2 - 0.5;
+                  return DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment(t - 1, 0),
+                        end: Alignment(t, 0),
+                        colors: [patraSurface, patraSurfaceHi, patraSurface],
+                      ),
+                    ),
+                    child: const SizedBox.expand(),
+                  );
+                },
               ),
-              child: const SizedBox.expand(),
-            );
-          },
-        ),
       ),
     );
   }

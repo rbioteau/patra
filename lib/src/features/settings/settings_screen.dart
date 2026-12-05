@@ -211,6 +211,7 @@ class SettingsScreen extends ConsumerWidget {
   /// here can still read it.
   Future<void> _leave(BuildContext context, WidgetRef ref, String url) async {
     final messenger = ScaffoldMessenger.of(context);
+    final animation = overlayAnimation(context);
     final l10n = AppLocalizations.of(context);
     var opened = false;
     try {
@@ -219,7 +220,10 @@ class SettingsScreen extends ConsumerWidget {
       opened = false;
     }
     if (opened) return;
-    messenger.showSnackBar(SnackBar(content: Text(l10n.linkCouldNotOpen(url))));
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.linkCouldNotOpen(url))),
+      snackBarAnimationStyle: animation,
+    );
   }
 
   /// The languages this build ships, under their own names, with the device's
@@ -239,6 +243,7 @@ class SettingsScreen extends ConsumerWidget {
     // whether a choice was made rather than with the choice itself.
     final picked = await showModalBottomSheet<({Locale? locale})>(
       context: context,
+      sheetAnimationStyle: overlayAnimation(context),
       builder: (sheetContext) => SafeArea(
         child: _SheetColumn(
           mainAxisSize: MainAxisSize.min,
@@ -299,6 +304,7 @@ Future<void> _confirmForget(
   if (!context.mounted) return;
   final confirmed = await showDialog<bool>(
     context: context,
+    animationStyle: overlayAnimation(context),
     builder: (dialogContext) => AlertDialog(
       backgroundColor: patraSurface,
       title: Text(
@@ -795,10 +801,14 @@ class _StorageRows extends ConsumerWidget {
   /// store altogether — and says so, the meter moving with it.
   Future<void> _clearCache(BuildContext context, WidgetRef ref) async {
     final messenger = ScaffoldMessenger.of(context);
+    final animation = overlayAnimation(context);
     final l10n = AppLocalizations.of(context);
     await ref.read(imageCacheStoreProvider).clear();
     ref.invalidate(imageCacheSizeProvider);
-    messenger.showSnackBar(SnackBar(content: Text(l10n.imageCacheCleared)));
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.imageCacheCleared)),
+      snackBarAnimationStyle: animation,
+    );
   }
 
   /// Picking a smaller budget has to bite right away, not on the next launch.
@@ -810,6 +820,7 @@ class _StorageRows extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final picked = await showModalBottomSheet<ImageCacheLimit>(
       context: context,
+      sheetAnimationStyle: overlayAnimation(context),
       builder: (sheetContext) => SafeArea(
         child: _SheetColumn(
           mainAxisSize: MainAxisSize.min,
@@ -900,7 +911,10 @@ class _UsageCard extends StatelessWidget {
                   Widget segment(String key, int bytes, Color color) =>
                       AnimatedContainer(
                         key: ValueKey(key),
-                        duration: const Duration(milliseconds: 300),
+                        duration: motion(
+                          context,
+                          const Duration(milliseconds: 300),
+                        ),
                         curve: Curves.easeOut,
                         width: share(bytes),
                         decoration: BoxDecoration(color: color),
