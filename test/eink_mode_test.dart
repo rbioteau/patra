@@ -9,6 +9,7 @@ import 'package:patra/l10n/localization_delegates.dart';
 import 'package:patra/src/api/kavita_client.dart';
 import 'package:patra/src/app.dart';
 import 'package:patra/src/auth/session.dart';
+import 'package:patra/src/branding/patra_launch.dart';
 import 'package:patra/src/downloads/downloads_provider.dart';
 import 'package:patra/src/downloads/image_cache_store.dart';
 import 'package:patra/src/features/launch/launch_animation.dart';
@@ -272,6 +273,48 @@ void main() {
       await container.read(einkModeProvider.notifier).set(true);
       await tester.pump();
       expect(MediaQuery.disableAnimationsOf(screen(tester)), isTrue);
+    });
+  });
+
+  group('switching it', () {
+    testWidgets('never plays the launch again', (tester) async {
+      // Switching motion off and back on must not build the app again under
+      // the splash: what is under `MaterialApp`'s theme is kept, so a launch
+      // that is over stays over. It played the whole animation again the
+      // moment the mode was turned off, because the theme's wrapper changed
+      // type and took everything under it with it.
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            testKeychain(),
+            initialAuthStateProvider.overrideWithValue(
+              const AuthState().atLaunch(),
+            ),
+            isLaunchProvider.overrideWithValue(true),
+            einkModeStoreProvider.overrideWithValue(
+              await _store(MemoryKeychain()),
+            ),
+          ],
+          child: const PatraApp(),
+        ),
+      );
+      final splash = find.byKey(patraLaunchSplashKey);
+      expect(splash, findsOneWidget);
+      // A frame at a time: the animation's clock starts on its first tick.
+      for (var i = 0; i < 7; i++) {
+        await tester.pump(const Duration(seconds: 1));
+      }
+      expect(splash, findsNothing, reason: 'the launch is over');
+
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(Navigator).first),
+      );
+      await container.read(einkModeProvider.notifier).set(true);
+      await tester.pump();
+      await container.read(einkModeProvider.notifier).set(false);
+      await tester.pump();
+      expect(splash, findsNothing, reason: 'and switching does not reopen it');
+      await tester.pump(const Duration(seconds: 6));
     });
   });
 
