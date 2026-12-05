@@ -54,6 +54,7 @@ class BookWebPage extends StatefulWidget {
     required this.html,
     required this.language,
     required this.setting,
+    required this.colors,
     required this.files,
     this.faceFiles,
     this.anchor,
@@ -67,6 +68,12 @@ class BookWebPage extends StatefulWidget {
 
   /// The page as the server handed it over, or as a copy stored it.
   final String html;
+
+  /// The palette the page is set in: the document is written in it, and the
+  /// engine's own ground is its canvas. Handed in rather than looked up,
+  /// because the document is first written from `initState`, where the theme
+  /// cannot be asked.
+  final PatraColors colors;
 
   /// The book's own declared language, or null where nobody recorded one.
   final String? language;
@@ -93,7 +100,7 @@ class BookWebPage extends StatefulWidget {
 class _BookWebPageState extends State<BookWebPage> {
   late final WebViewController _controller = WebViewController()
     ..setJavaScriptMode(JavaScriptMode.unrestricted)
-    ..setBackgroundColor(patraBookCanvas)
+    ..setBackgroundColor(widget.colors.bookCanvas)
     ..addJavaScriptChannel(bookBridge, onMessageReceived: _heard)
     ..setNavigationDelegate(
       NavigationDelegate(
@@ -129,6 +136,7 @@ class _BookWebPageState extends State<BookWebPage> {
     if (old.html != widget.html ||
         old.language != widget.language ||
         old.setting != widget.setting ||
+        old.colors != widget.colors ||
         !mapEquals(old.files, widget.files) ||
         old.faceFiles != widget.faceFiles ||
         old.file.path != widget.file.path) {
@@ -150,6 +158,7 @@ class _BookWebPageState extends State<BookWebPage> {
       widget.html,
       language: widget.language,
       setting: widget.setting,
+      colors: widget.colors,
       files: widget.files,
       faceFiles: widget.faceFiles,
     );

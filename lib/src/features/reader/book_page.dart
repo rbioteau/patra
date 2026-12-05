@@ -428,7 +428,7 @@ class BookPageUnavailable extends StatelessWidget {
         child: Text(
           AppLocalizations.of(context).bookPageUnavailable,
           textAlign: TextAlign.center,
-          style: PatraText.body(color: patraTextMuted),
+          style: context.styles.body(color: context.colors.textMuted),
         ),
       ),
     );

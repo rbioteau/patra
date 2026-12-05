@@ -55,24 +55,28 @@ class DownloadBadge extends ConsumerWidget {
         child: tile
             ? _Disc(
                 size: 22,
-                color: patraOfflineScrim,
-                child: const Icon(Icons.check, size: 13, color: patraOffline),
+                color: context.colors.offlineScrim,
+                child: Icon(
+                  Icons.check,
+                  size: 13,
+                  color: context.colors.offline,
+                ),
               )
             : Container(
                 width: 20,
                 height: 20,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: patraOffline,
+                  color: context.colors.offline,
                   shape: BoxShape.circle,
-                  border: Border.all(color: patraBg, width: 2),
+                  border: Border.all(color: context.colors.bg, width: 2),
                 ),
-                child: const Icon(Icons.check, size: 12, color: patraBg),
+                child: Icon(Icons.check, size: 12, color: context.colors.bg),
               ),
       );
     }
 
-    final stop = DownloadStop.of(record.status, l10n);
+    final stop = DownloadStop.of(record.status, l10n, context.colors);
     final preparing =
         record.status == DownloadQueueStatus.downloading &&
         record.totalPages == 0;
@@ -81,7 +85,7 @@ class DownloadBadge extends ConsumerWidget {
       message: stop?.state ?? l10n.downloadsInProgress,
       child: _Disc(
         size: 22,
-        color: tile ? patraOfflineScrim : patraBg,
+        color: tile ? context.colors.offlineScrim : context.colors.bg,
         child: SizedBox(
           width: ringSize,
           height: ringSize,
@@ -90,8 +94,8 @@ class DownloadBadge extends ConsumerWidget {
             // there are — a ring stuck at nought then says the fetch stalled.
             value: preparing ? null : record.progress,
             strokeWidth: 3,
-            backgroundColor: patraTrack,
-            color: stop?.color ?? patraOffline,
+            backgroundColor: context.colors.track,
+            color: stop?.color ?? context.colors.offline,
           ),
         ),
       ),
@@ -137,17 +141,21 @@ class SelectionMark extends StatelessWidget {
     decoration: BoxDecoration(
       shape: BoxShape.circle,
       color: selected
-          ? patraOffline
+          ? context.colors.offline
           : onArt
-          ? patraOnArtShade
+          ? context.colors.onArtShade
           : null,
       border: selected
           ? null
           : Border.all(
-              color: onArt ? patraOnArtOutline : patraOutline,
+              color: onArt
+                  ? context.colors.onArtOutline
+                  : context.colors.outline,
               width: 2,
             ),
     ),
-    child: selected ? const Icon(Icons.check, size: 16, color: patraBg) : null,
+    child: selected
+        ? Icon(Icons.check, size: 16, color: context.colors.bg)
+        : null,
   );
 }

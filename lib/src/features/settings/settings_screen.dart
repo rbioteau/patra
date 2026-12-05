@@ -85,7 +85,11 @@ class SettingsScreen extends ConsumerWidget {
               // wrong shape for a direction (ADR-0007).
               _Section(label: l10n.generalSectionLabel),
               _SettingRow(
-                icon: const Icon(Icons.language, size: 18, color: patraAccent),
+                icon: Icon(
+                  Icons.language,
+                  size: 18,
+                  color: context.colors.accent,
+                ),
                 title: l10n.appLanguage,
                 value: locale == null
                     ? l10n.appLanguageSystem
@@ -96,10 +100,10 @@ class SettingsScreen extends ConsumerWidget {
               // whole app looks like — and unlike it, written once: the panel
               // is the same whoever is reading (ADR-0014).
               _SwitchRow(
-                icon: const Icon(
+                icon: Icon(
                   Icons.chrome_reader_mode_outlined,
                   size: 18,
-                  color: patraTextMuted,
+                  color: context.colors.textMuted,
                 ),
                 title: l10n.einkSetting,
                 subtitle: l10n.einkSettingCaption,
@@ -125,7 +129,7 @@ class SettingsScreen extends ConsumerWidget {
                         Expanded(
                           child: Text(
                             l10n.appTagline,
-                            style: PatraText.metadata(),
+                            style: context.styles.metadata(),
                           ),
                         ),
                       ],
@@ -203,8 +207,8 @@ class SettingsScreen extends ConsumerWidget {
                 child: Text(
                   ExternalLinks.copyright,
                   textAlign: TextAlign.center,
-                  style: PatraText.metadata(
-                    color: patraText.withValues(alpha: .45),
+                  style: context.styles.metadata(
+                    color: context.colors.text.withValues(alpha: .45),
                   ),
                 ),
               ),
@@ -321,10 +325,10 @@ Future<void> _confirmForget(
     context: context,
     animationStyle: overlayAnimation(context),
     builder: (dialogContext) => AlertDialog(
-      backgroundColor: patraSurface,
+      backgroundColor: context.colors.surface,
       title: Text(
         l10n.forgetProfileConfirm(profile.displayName, profile.host),
-        style: PatraText.body(),
+        style: context.styles.body(),
       ),
       content: saved.chapters == 0
           ? null
@@ -333,7 +337,7 @@ Future<void> _confirmForget(
                 saved.chapters,
                 formatBytes(l10n, saved.bytes),
               ),
-              style: PatraText.metadata(),
+              style: context.styles.metadata(),
             ),
       actions: [
         TextButton(
@@ -344,7 +348,7 @@ Future<void> _confirmForget(
           onPressed: () => Navigator.of(dialogContext).pop(true),
           child: Text(
             l10n.forgetProfile,
-            style: PatraText.body(color: patraDanger),
+            style: context.styles.body(color: context.colors.danger),
           ),
         ),
       ],
@@ -455,7 +459,7 @@ class _OtherProfileRow extends ConsumerWidget {
                     profile.displayName,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: PatraText.rowTitle(),
+                    style: context.styles.rowTitle(),
                   ),
                   if (showHost) ...[
                     const SizedBox(height: 2),
@@ -463,7 +467,7 @@ class _OtherProfileRow extends ConsumerWidget {
                       profile.host,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: PatraText.metadata(),
+                      style: context.styles.metadata(),
                     ),
                   ],
                 ],
@@ -474,10 +478,10 @@ class _OtherProfileRow extends ConsumerWidget {
             // one gesture away from the wrong one.
             IconButton(
               tooltip: l10n.forgetProfile,
-              icon: const Icon(
+              icon: Icon(
                 Icons.person_remove_outlined,
                 size: 20,
-                color: patraDanger,
+                color: context.colors.danger,
               ),
               onPressed: () => _confirmForget(context, ref, profile),
             ),
@@ -509,8 +513,10 @@ class _ForgetProfile extends ConsumerWidget {
             child: OutlinedButton(
               onPressed: () => _confirmForget(context, ref, profile),
               style: OutlinedButton.styleFrom(
-                foregroundColor: patraDanger,
-                side: BorderSide(color: patraDanger.withValues(alpha: .45)),
+                foregroundColor: context.colors.danger,
+                side: BorderSide(
+                  color: context.colors.danger.withValues(alpha: .45),
+                ),
               ),
               child: Text(l10n.forgetThisProfile),
             ),
@@ -571,7 +577,7 @@ class _ProfileLockRow extends ConsumerWidget {
           icon: Icon(
             locked ? Icons.lock_outline : Icons.lock_open_outlined,
             size: 18,
-            color: patraAccent,
+            color: context.colors.accent,
           ),
           title: l10n.profileLock,
           // Says what it does *and* what it is not. The auth key this device
@@ -590,7 +596,7 @@ class _ProfileLockRow extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Text(
                   l10n.profileLockChange,
-                  style: PatraText.metadata(color: patraAccent),
+                  style: context.styles.metadata(color: context.colors.accent),
                 ),
               ),
             ),
@@ -606,7 +612,7 @@ class _ProfileLockRow extends ConsumerWidget {
           _UnderRow(
             child: Text(
               l10n.profileLockSuggested,
-              style: PatraText.metadata(color: patraAccent),
+              style: context.styles.metadata(color: context.colors.accent),
             ),
           ),
       ],
@@ -634,7 +640,8 @@ class _UnderRow extends StatelessWidget {
 
 /// What a setting row says under its title: smaller than the title, and
 /// spaced to be read as a sentence rather than scanned as a value.
-final _captionStyle = PatraText.metadata(size: 12).copyWith(height: 1.45);
+TextStyle _captionStyle(BuildContext context) =>
+    context.styles.metadata(size: 12).copyWith(height: 1.45);
 
 /// A setting that is simply on or off, with a line saying what turning it on
 /// changes. The subtitle is not decoration here: this one takes the swipe that
@@ -679,9 +686,9 @@ class _SwitchRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: PatraText.body()),
+                    Text(title, style: context.styles.body()),
                     const SizedBox(height: 2),
-                    Text(subtitle, style: _captionStyle),
+                    Text(subtitle, style: _captionStyle(context)),
                   ],
                 ),
               ),
@@ -730,25 +737,25 @@ class _StorageRows extends ConsumerWidget {
             ),
             child: Row(
               children: [
-                const SizedBox(
+                SizedBox(
                   width: 22,
                   child: Icon(
                     Icons.download_done,
                     size: 18,
-                    color: patraOffline,
+                    color: context.colors.offline,
                   ),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
                     l10n.downloadedChapters(downloads?.saved.length ?? 0),
-                    style: PatraText.body(),
+                    style: context.styles.body(),
                   ),
                 ),
-                const Icon(
+                Icon(
                   Icons.chevron_right,
                   size: 20,
-                  color: patraTextMuted,
+                  color: context.colors.textMuted,
                 ),
               ],
             ),
@@ -758,10 +765,10 @@ class _StorageRows extends ConsumerWidget {
         // "Don't ask again" turns this on, and this is the way back). The
         // device's, not a person's — see `lib/src/settings/mobile_data.dart`.
         _SwitchRow(
-          icon: const Icon(
+          icon: Icon(
             Icons.signal_cellular_alt,
             size: 18,
-            color: patraOffline,
+            color: context.colors.offline,
           ),
           title: l10n.mobileDataSetting,
           subtitle: l10n.mobileDataSettingCaption,
@@ -771,10 +778,10 @@ class _StorageRows extends ConsumerWidget {
         ),
         // Neither progress nor a download, so no colour.
         _StorageRow(
-          icon: const Icon(
+          icon: Icon(
             Icons.image_outlined,
             size: 18,
-            color: patraTextMuted,
+            color: context.colors.textMuted,
           ),
           title: l10n.imageCacheLabel,
           caption: l10n.imageCacheCaption,
@@ -782,9 +789,9 @@ class _StorageRows extends ConsumerWidget {
             // Nothing to clear is not a control to press.
             onPressed: cacheBytes == 0 ? null : () => _clearCache(context, ref),
             style: TextButton.styleFrom(
-              foregroundColor: patraAccent,
+              foregroundColor: context.colors.accent,
               minimumSize: const Size(0, minHitTarget),
-              textStyle: PatraText.rowTitle(size: 14),
+              textStyle: context.styles.rowTitle(size: 14),
             ),
             child: Text(l10n.clearCache),
           ),
@@ -793,7 +800,11 @@ class _StorageRows extends ConsumerWidget {
         // drew the cache as something to clear; kept, because without it
         // the cache grows until the OS takes it back.
         _StorageRow(
-          icon: const Icon(Icons.data_usage, size: 18, color: patraTextMuted),
+          icon: Icon(
+            Icons.data_usage,
+            size: 18,
+            color: context.colors.textMuted,
+          ),
           title: l10n.imageCacheLimit,
           caption: l10n.imageCacheLimitCaption,
           onTap: () => _pickLimit(context, ref, cacheLimit),
@@ -802,9 +813,13 @@ class _StorageRows extends ConsumerWidget {
             children: [
               Text(
                 formatBytes(l10n, cacheLimit.bytes),
-                style: PatraText.body(color: patraAccent),
+                style: context.styles.body(color: context.colors.accent),
               ),
-              const Icon(Icons.chevron_right, size: 20, color: patraTextMuted),
+              Icon(
+                Icons.chevron_right,
+                size: 20,
+                color: context.colors.textMuted,
+              ),
             ],
           ),
         ),
@@ -848,12 +863,14 @@ class _StorageRows extends ConsumerWidget {
               ListTile(
                 title: Text(
                   formatBytes(l10n, option.bytes),
-                  style: PatraText.body(
-                    color: option == current ? patraAccent : patraText,
+                  style: context.styles.body(
+                    color: option == current
+                        ? context.colors.accent
+                        : context.colors.text,
                   ),
                 ),
                 trailing: option == current
-                    ? const Icon(Icons.check, color: patraAccent, size: 18)
+                    ? Icon(Icons.check, color: context.colors.accent, size: 18)
                     : null,
                 onTap: () => Navigator.of(sheetContext).pop(option),
               ),
@@ -894,7 +911,7 @@ class _UsageCard extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 6),
-        Text(text, style: PatraText.metadata()),
+        Text(text, style: context.styles.metadata()),
       ],
     );
 
@@ -902,8 +919,8 @@ class _UsageCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(horizontal: gutter),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
-        color: patraSurface,
-        border: Border.all(color: patraBorder),
+        color: context.colors.surface,
+        border: Border.all(color: context.colors.border),
         borderRadius: BorderRadius.circular(radiusCard),
       ),
       child: Column(
@@ -911,14 +928,14 @@ class _UsageCard extends StatelessWidget {
         children: [
           Text(
             l10n.storageOnDevice(formatBytes(l10n, total)),
-            style: PatraText.rowTitle(size: 15),
+            style: context.styles.rowTitle(size: 15),
           ),
           const SizedBox(height: 12),
           ClipRRect(
             borderRadius: BorderRadius.circular(radiusMeter),
             child: Container(
               height: 8,
-              color: patraTrack,
+              color: context.colors.track,
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   double share(int bytes) =>
@@ -936,8 +953,16 @@ class _UsageCard extends StatelessWidget {
                       );
                   return Row(
                     children: [
-                      segment('meter-saved', savedBytes, patraOffline),
-                      segment('meter-cache', cacheBytes, patraOutline),
+                      segment(
+                        'meter-saved',
+                        savedBytes,
+                        context.colors.offline,
+                      ),
+                      segment(
+                        'meter-cache',
+                        cacheBytes,
+                        context.colors.outline,
+                      ),
                     ],
                   );
                 },
@@ -950,11 +975,11 @@ class _UsageCard extends StatelessWidget {
             runSpacing: 6,
             children: [
               legend(
-                patraOffline,
+                context.colors.offline,
                 l10n.storageSavedLegend(formatBytes(l10n, savedBytes)),
               ),
               legend(
-                patraOutline,
+                context.colors.outline,
                 l10n.storageCacheLegend(formatBytes(l10n, cacheBytes)),
               ),
             ],
@@ -1002,9 +1027,9 @@ class _StorageRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: PatraText.body()),
+                Text(title, style: context.styles.body()),
                 const SizedBox(height: 2),
-                Text(caption, style: _captionStyle),
+                Text(caption, style: _captionStyle(context)),
               ],
             ),
           ),
@@ -1043,7 +1068,7 @@ class _AppVersion extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     return Text(
       l10n.aboutVersion(ref.watch(clientIdentityProvider).appVersion),
-      style: PatraText.metadata(),
+      style: context.styles.metadata(),
     );
   }
 }
@@ -1065,7 +1090,10 @@ class _SubSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(gutter, 18, gutter, 6),
-      child: Text(label, style: PatraText.rowTitle(color: patraTextMuted)),
+      child: Text(
+        label,
+        style: context.styles.rowTitle(color: context.colors.textMuted),
+      ),
     );
   }
 }
@@ -1105,7 +1133,7 @@ class _Section extends StatelessWidget {
 /// person; an avatar is also where the picker draws its own badge, and two
 /// vocabularies on one face is one too many.
 ///
-/// That dot used to be a `const` [patraOnline]: it said "connected" from the
+/// That dot used to be a `const` [PatraColors.online]: it said "connected" from the
 /// moment the screen was drawn, with nothing behind it. It reads a real
 /// probe, and re-runs it when the app comes back to the foreground — which
 /// is where connectivity usually changes, and the four tabs live in an
@@ -1157,9 +1185,9 @@ class _ActiveProfileCardState extends ConsumerState<_ActiveProfileCard> {
         ? null
         : ref.watch(serverVersionProvider).value;
     final (dotColor, status) = switch (reachable) {
-      true => (patraOnline, l10n.serverOnline),
-      false => (patraDanger, l10n.serverOffline),
-      null => (patraTextMuted, l10n.serverChecking),
+      true => (context.colors.online, l10n.serverOnline),
+      false => (context.colors.danger, l10n.serverOffline),
+      null => (context.colors.textMuted, l10n.serverChecking),
     };
 
     return Padding(
@@ -1173,7 +1201,7 @@ class _ActiveProfileCardState extends ConsumerState<_ActiveProfileCard> {
         button: true,
         hint: l10n.switchProfile,
         child: Material(
-          color: patraSurface,
+          color: context.colors.surface,
           borderRadius: BorderRadius.circular(radiusCard),
           child: InkWell(
             onTap: widget.onTap,
@@ -1182,7 +1210,7 @@ class _ActiveProfileCardState extends ConsumerState<_ActiveProfileCard> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(radiusCard),
-                border: Border.all(color: patraBorder),
+                border: Border.all(color: context.colors.border),
               ),
               // One stop for a screen reader, announced whole: whose profile
               // this is, where it lives, and how that server is answering.
@@ -1202,7 +1230,7 @@ class _ActiveProfileCardState extends ConsumerState<_ActiveProfileCard> {
                             widget.profile.displayName,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: PatraText.rowTitle(),
+                            style: context.styles.rowTitle(),
                           ),
                           const SizedBox(height: 3),
                           Row(
@@ -1262,15 +1290,15 @@ class _ActiveProfileCardState extends ConsumerState<_ActiveProfileCard> {
                                       if (reachable == false)
                                         TextSpan(
                                           text: ' · $status',
-                                          style: PatraText.metadata(
-                                            color: patraDanger,
+                                          style: context.styles.metadata(
+                                            color: context.colors.danger,
                                           ),
                                         ),
                                     ],
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: PatraText.metadata(),
+                                  style: context.styles.metadata(),
                                 ),
                               ),
                             ],
@@ -1309,10 +1337,12 @@ class _LanguageTile extends StatelessWidget {
     return ListTile(
       title: Text(
         label,
-        style: PatraText.body(color: selected ? patraAccent : patraText),
+        style: context.styles.body(
+          color: selected ? context.colors.accent : context.colors.text,
+        ),
       ),
       trailing: selected
-          ? const Icon(Icons.check, color: patraAccent, size: 18)
+          ? Icon(Icons.check, color: context.colors.accent, size: 18)
           : null,
       onTap: onTap,
     );
@@ -1353,9 +1383,9 @@ class _SettingRow extends StatelessWidget {
           children: [
             SizedBox(width: 22, child: Center(child: icon)),
             const SizedBox(width: 14),
-            Expanded(child: Text(title, style: PatraText.body())),
+            Expanded(child: Text(title, style: context.styles.body())),
             if (value != null) ...[
-              Text(value!, style: PatraText.metadata()),
+              Text(value!, style: context.styles.metadata()),
               const SizedBox(width: 4),
             ],
             Icon(external ? Icons.open_in_new : Icons.chevron_right, size: 18),

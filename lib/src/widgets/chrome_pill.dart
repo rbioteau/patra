@@ -8,7 +8,7 @@ import '../theme.dart';
 /// that opens its contents — and one widget draws both, because a pill that
 /// reads as a control on top of a photograph is a decoration two copies of
 /// which would be two decorations. The colours are shares of white rather
-/// than colours of ours (see [patraOnPageFill]), since what sits underneath
+/// than colours of ours (see [PatraColors.onPageFill]), since what sits underneath
 /// may be anything from black ink to bare white paper.
 ///
 /// [width] is for a control that is one glyph wide; left null, the pill is
@@ -44,9 +44,9 @@ class ChromePill extends StatelessWidget {
         width: width,
         padding: padding,
         decoration: BoxDecoration(
-          color: patraOnPageFill,
+          color: context.colors.onPageFill,
           borderRadius: BorderRadius.circular(radiusPill),
-          border: Border.all(color: patraOnPageOutline),
+          border: Border.all(color: context.colors.onPageOutline),
         ),
         // The row is what centres the contents, and the row is what keeps a
         // pill that says something to the width of its own words: a

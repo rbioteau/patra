@@ -29,12 +29,12 @@ OUT=integration_test/golden
 BOOK="$OUT/golden-book.epub"
 FONT=assets/fonts/SpaceGrotesk-Variable.ttf
 SERIF=assets/fonts/Literata-Variable.ttf
-BG='#111722'        # patraBg
-SURFACE='#1C293E'   # patraSurface
+BG='#111722'        # PatraColors.bg
+SURFACE='#1C293E'   # PatraColors.surface
 SURFACE_HI='#26354B'
-ACCENT='#D7B976'    # patraAccent
-INK='#F3EEE3'       # patraText
-OFFLINE='#8EACD8'   # patraOffline
+ACCENT='#D7B976'    # PatraColors.accent
+INK='#F3EEE3'       # PatraColors.text
+OFFLINE='#8EACD8'   # PatraColors.offline
 
 for tool in convert zip; do
   command -v "$tool" >/dev/null || { echo "$tool is required" >&2; exit 1; }

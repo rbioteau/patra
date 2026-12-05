@@ -200,7 +200,7 @@ class _DevelopmentBookPageState extends State<DevelopmentBookPage> {
   /// Every block of words on the page is set in the face the reader chose,
   /// and the face is what the whole page is set in: a book set in a serif
   /// with sans intertitres reads as an interface rather than as a book.
-  TextStyle get _paragraph => PatraText.body().copyWith(
+  TextStyle get _paragraph => context.styles.body().copyWith(
     fontFamily: widget.face.family,
     fontSize: widget.textSize,
     height: widget.lineHeight,
@@ -217,7 +217,7 @@ class _DevelopmentBookPageState extends State<DevelopmentBookPage> {
   /// roman where it does not: Space Grotesk has no italic at all, and a slant
   /// the engine drew is not a letterform anybody designed.
   TextStyle get _quotation => _paragraph.copyWith(
-    color: patraTextMuted,
+    color: context.colors.textMuted,
     fontStyle: widget.face.canSetItalic ? FontStyle.italic : FontStyle.normal,
   );
 
@@ -302,9 +302,9 @@ class _DevelopmentBookPageState extends State<DevelopmentBookPage> {
       // the right, like the bullet of a list item the `Row` above already
       // mirrors.
       BookBlockStyle.quotation => Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           border: BorderDirectional(
-            start: BorderSide(color: patraBorder, width: 2),
+            start: BorderSide(color: context.colors.border, width: 2),
           ),
         ),
         padding: const EdgeInsetsDirectional.only(start: 12),

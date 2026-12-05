@@ -264,7 +264,7 @@ class SeriesDetailScreen extends ConsumerWidget {
                 // compact one.
                 title: Text(
                   seriesName,
-                  style: PatraText.rowTitle().copyWith(fontSize: 15),
+                  style: context.styles.rowTitle().copyWith(fontSize: 15),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -316,7 +316,9 @@ class SeriesDetailScreen extends ConsumerWidget {
                                 ? l10n.offlineBanner
                                 : l10n.serverUnreachable,
                             textAlign: TextAlign.center,
-                            style: PatraText.body(color: patraTextMuted),
+                            style: context.styles.body(
+                              color: context.colors.textMuted,
+                            ),
                           ),
                           const SizedBox(height: 16),
                           OutlinedButton(
@@ -583,7 +585,7 @@ class SeriesDetailScreen extends ConsumerWidget {
           text,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: PatraText.rowTitle(color: patraTextMuted),
+          style: context.styles.rowTitle(color: context.colors.textMuted),
         ),
       ),
     );
@@ -641,7 +643,9 @@ class SeriesDetailScreen extends ConsumerWidget {
       final open = view.showRead || wholeList;
       return [
         if (now != null) ...[
-          _Heading(_GroupHeader(l10n.groupReadingNow, color: patraAccent)),
+          _Heading(
+            _GroupHeader(l10n.groupReadingNow, color: context.colors.accent),
+          ),
           ...withSubHeaders([now], highlighted: true),
         ],
         if (next.isNotEmpty) ...[
@@ -791,12 +795,12 @@ class _SortButton extends StatelessWidget {
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: patraBorder),
+                  border: Border.all(color: context.colors.border),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.swap_vert,
                   size: 18,
-                  color: patraTextMuted,
+                  color: context.colors.textMuted,
                 ),
               ),
             ),
@@ -837,13 +841,17 @@ class _ViewSwitch extends StatelessWidget {
               height: 30,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: selected ? patraAccent.withValues(alpha: .16) : null,
+                color: selected
+                    ? context.colors.accent.withValues(alpha: .16)
+                    : null,
                 borderRadius: BorderRadius.circular(radiusPill),
               ),
               child: Icon(
                 icon,
                 size: 18,
-                color: selected ? patraAccent : patraTextMuted,
+                color: selected
+                    ? context.colors.accent
+                    : context.colors.textMuted,
               ),
             ),
           ),
@@ -856,7 +864,7 @@ class _ViewSwitch extends StatelessWidget {
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radiusPill),
-        border: Border.all(color: patraBorder),
+        border: Border.all(color: context.colors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -884,12 +892,12 @@ class _SelectionHint extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(gutter, 0, gutter, 10),
       child: Row(
         children: [
-          const Icon(Icons.swipe_left, size: 16, color: patraTextMuted),
+          Icon(Icons.swipe_left, size: 16, color: context.colors.textMuted),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
               AppLocalizations.of(context).selectionHint,
-              style: PatraText.metadata(size: 12),
+              style: context.styles.metadata(size: 12),
             ),
           ),
         ],
@@ -930,7 +938,7 @@ class _SelectionAppBar extends ConsumerWidget implements PreferredSizeWidget {
     ];
 
     return AppBar(
-      backgroundColor: patraSurfaceHi,
+      backgroundColor: context.colors.surfaceHi,
       leading: IconButton(
         icon: const Icon(Icons.close),
         tooltip: l10n.cancel,
@@ -939,7 +947,7 @@ class _SelectionAppBar extends ConsumerWidget implements PreferredSizeWidget {
       titleSpacing: 0,
       title: Text(
         l10n.selectionCount(count),
-        style: PatraText.rowTitle().copyWith(fontSize: 15),
+        style: context.styles.rowTitle().copyWith(fontSize: 15),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
@@ -947,10 +955,10 @@ class _SelectionAppBar extends ConsumerWidget implements PreferredSizeWidget {
         TextButton(
           onPressed: unread.isEmpty ? null : () => selection.replace(unread),
           style: TextButton.styleFrom(
-            foregroundColor: patraOffline,
+            foregroundColor: context.colors.offline,
             minimumSize: const Size(0, minHitTarget),
             padding: const EdgeInsets.symmetric(horizontal: 8),
-            textStyle: PatraText.rowTitle(size: 14),
+            textStyle: context.styles.rowTitle(size: 14),
           ),
           child: Text(l10n.selectAllUnread, maxLines: 1),
         ),
@@ -1004,12 +1012,12 @@ class _SelectionBar extends ConsumerWidget {
       borderRadius: BorderRadius.circular(radiusCover),
     );
     const size = Size(0, minHitTarget);
-    final textStyle = PatraText.rowTitle(size: 14);
+    final textStyle = context.styles.rowTitle(size: 14);
 
     return DecoratedBox(
-      decoration: const BoxDecoration(
-        color: patraSurface,
-        border: Border(top: BorderSide(color: patraBorder)),
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        border: Border(top: BorderSide(color: context.colors.border)),
       ),
       child: SafeArea(
         top: false,
@@ -1026,14 +1034,14 @@ class _SelectionBar extends ConsumerWidget {
                       l10n.selectionCount(summary.count),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: PatraText.rowTitle(),
+                      style: context.styles.rowTitle(),
                     ),
                     const SizedBox(height: 3),
                     Text(
                       line,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: PatraText.metadata(),
+                      style: context.styles.metadata(),
                     ),
                   ],
                 ),
@@ -1043,8 +1051,8 @@ class _SelectionBar extends ConsumerWidget {
                 FilledButton.icon(
                   onPressed: () => _save(context, ref, summary.toFetch),
                   style: FilledButton.styleFrom(
-                    backgroundColor: patraOffline,
-                    foregroundColor: patraBg,
+                    backgroundColor: context.colors.offline,
+                    foregroundColor: context.colors.bg,
                     minimumSize: size,
                     padding: const EdgeInsets.symmetric(horizontal: 18),
                     shape: shape,
@@ -1058,8 +1066,10 @@ class _SelectionBar extends ConsumerWidget {
                 OutlinedButton.icon(
                   onPressed: () => _remove(context, ref, selected),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: patraDanger,
-                    side: BorderSide(color: patraDanger.withValues(alpha: .4)),
+                    foregroundColor: context.colors.danger,
+                    side: BorderSide(
+                      color: context.colors.danger.withValues(alpha: .4),
+                    ),
                     minimumSize: size,
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     shape: shape,
@@ -1130,8 +1140,8 @@ Future<bool> _confirm(
     context: context,
     animationStyle: overlayAnimation(context),
     builder: (dialogContext) => AlertDialog(
-      backgroundColor: patraSurface,
-      title: Text(question, style: PatraText.body()),
+      backgroundColor: context.colors.surface,
+      title: Text(question, style: context.styles.body()),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(false),
@@ -1139,7 +1149,10 @@ Future<bool> _confirm(
         ),
         TextButton(
           onPressed: () => Navigator.of(dialogContext).pop(true),
-          child: Text(action, style: PatraText.body(color: patraDanger)),
+          child: Text(
+            action,
+            style: context.styles.body(color: context.colors.danger),
+          ),
         ),
       ],
     ),
@@ -1175,13 +1188,19 @@ Future<void> _pickSort(
                 return ListTile(
                   title: Text(
                     name,
-                    style: PatraText.rowTitle(
-                      color: selected ? patraAccent : patraText,
+                    style: context.styles.rowTitle(
+                      color: selected
+                          ? context.colors.accent
+                          : context.colors.text,
                     ),
                   ),
-                  subtitle: Text(hint, style: PatraText.metadata()),
+                  subtitle: Text(hint, style: context.styles.metadata()),
                   trailing: selected
-                      ? const Icon(Icons.check, color: patraAccent, size: 18)
+                      ? Icon(
+                          Icons.check,
+                          color: context.colors.accent,
+                          size: 18,
+                        )
                       : null,
                   selected: selected,
                   onTap: () => Navigator.of(sheetContext).pop(option),
@@ -1227,7 +1246,7 @@ class _GroupHeader extends StatelessWidget {
             text.toUpperCase(),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: PatraText.sectionLabel(color: color),
+            style: context.styles.sectionLabel(color: color),
           ),
         ),
         if (open case final open?) ...[
@@ -1236,21 +1255,19 @@ class _GroupHeader extends StatelessWidget {
           // reader, and "Show" is what the tap does.
           Text(
             open ? l10n.hideReadChapters : l10n.showReadChapters,
-            style: PatraText.rowTitle(color: patraAccent, size: 11),
+            style: context.styles.rowTitle(
+              color: context.colors.accent,
+              size: 11,
+            ),
           ),
           Icon(
             open ? Icons.expand_less : Icons.expand_more,
             size: 14,
-            color: patraAccent,
+            color: context.colors.accent,
           ),
         ],
         const SizedBox(width: 10),
-        Expanded(
-          child: Container(
-            height: 1,
-            color: Colors.white.withValues(alpha: .07),
-          ),
-        ),
+        Expanded(child: Container(height: 1, color: context.colors.faintRule)),
       ],
     );
     if (onToggle == null) {
@@ -1481,10 +1498,7 @@ class _ChapterRow extends ConsumerWidget {
             left: 0,
             top: 0,
             bottom: 0,
-            child: Container(
-              width: 3,
-              color: Colors.black.withValues(alpha: .35),
-            ),
+            child: Container(width: 3, color: context.colors.rowShade),
           ),
           if (selected) const _SelectedOutline(),
           Positioned(
@@ -1503,9 +1517,7 @@ class _ChapterRow extends ConsumerWidget {
       // Rows are separated by a hairline, not by whitespace.
       padding: EdgeInsets.symmetric(vertical: tablet ? 14 : 11),
       decoration: BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: Colors.white.withValues(alpha: .06)),
-        ),
+        border: Border(bottom: BorderSide(color: context.colors.hairline)),
       ),
       child: Row(
         children: [
@@ -1527,9 +1539,9 @@ class _ChapterRow extends ConsumerWidget {
                   entry.label,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: PatraText.rowTitle(
+                  style: context.styles.rowTitle(
                     size: tablet ? 15 : 13.5,
-                    color: entry.highlighted ? patraAccent : null,
+                    color: entry.highlighted ? context.colors.accent : null,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -1539,7 +1551,7 @@ class _ChapterRow extends ConsumerWidget {
                 if (inProgress)
                   Text(
                     l10n.pageProgress(chapter.pagesRead, chapter.pages),
-                    style: PatraText.metadata(size: tablet ? 12 : 11),
+                    style: context.styles.metadata(size: tablet ? 12 : 11),
                   )
                 else
                   PageCountLine(
@@ -1557,8 +1569,10 @@ class _ChapterRow extends ConsumerWidget {
                       child: LinearProgressIndicator(
                         value: progress,
                         minHeight: 2,
-                        backgroundColor: Colors.white.withValues(alpha: .07),
-                        valueColor: const AlwaysStoppedAnimation(patraAccent),
+                        backgroundColor: context.colors.faintRule,
+                        valueColor: AlwaysStoppedAnimation(
+                          context.colors.accent,
+                        ),
                       ),
                     ),
                   ),
@@ -1592,9 +1606,9 @@ class _ChapterRow extends ConsumerWidget {
             // cover would read as the cover's, not the row's.
             child: ColoredBox(
               color: selected
-                  ? patraOffline.withValues(alpha: .08)
+                  ? context.colors.offline.withValues(alpha: .08)
                   : entry.highlighted
-                  ? patraAccent.withValues(alpha: .06)
+                  ? context.colors.accent.withValues(alpha: .06)
                   : Colors.transparent,
               child: ReadRail(
                 read: read,
@@ -1638,8 +1652,10 @@ class _ChapterRow extends ConsumerWidget {
                   SlidableAction(
                     onPressed: (_) => _setRead(ref, read: !read),
                     // Reading progress is the accent's job, here as everywhere.
-                    backgroundColor: patraAccent.withValues(alpha: .16),
-                    foregroundColor: patraAccent,
+                    backgroundColor: context.colors.accent.withValues(
+                      alpha: .16,
+                    ),
+                    foregroundColor: context.colors.accent,
                     icon: read ? Icons.remove_done : Icons.done_all,
                     label: read ? l10n.markUnread : l10n.markRead,
                   ),
@@ -1657,11 +1673,11 @@ class _ChapterRow extends ConsumerWidget {
                     // Every download wears the offline blue; taking a copy
                     // away is the one action in danger.
                     backgroundColor: copyAction == _CopyAction.remove
-                        ? patraSurfaceHi
-                        : patraOffline,
+                        ? context.colors.surfaceHi
+                        : context.colors.offline,
                     foregroundColor: copyAction == _CopyAction.remove
-                        ? patraDanger
-                        : patraBg,
+                        ? context.colors.danger
+                        : context.colors.bg,
                     icon: copyAction.icon,
                     label: copyAction.label(l10n),
                   ),
@@ -1782,7 +1798,7 @@ class _SelectedOutline extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(radiusThumb + 4),
-          border: Border.all(color: patraOffline, width: 2),
+          border: Border.all(color: context.colors.offline, width: 2),
         ),
       ),
     ),
@@ -1924,16 +1940,16 @@ class _VolumeTile extends ConsumerWidget {
                 entry.label,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: PatraText.rowTitle(
+                style: context.styles.rowTitle(
                   size: 12.5,
-                  color: entry.highlighted ? patraAccent : null,
+                  color: entry.highlighted ? context.colors.accent : null,
                 ),
               ),
               const SizedBox(height: 2),
               if (inProgress)
                 Text(
                   l10n.pageProgress(chapter.pagesRead, chapter.pages),
-                  style: PatraText.metadata(),
+                  style: context.styles.metadata(),
                 )
               else
                 PageCountLine(pages: chapter.pages, read: read, size: 11),

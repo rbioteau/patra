@@ -130,7 +130,7 @@ void main() {
         contains('/api/Health'),
         reason: 'the dot has to ask something, not assume',
       );
-      expect(serverDotColour(tester), patraOnline);
+      expect(serverDotColour(tester), PatraColors.night.online);
       expect(await _announcement(tester), contains('Connected'));
       // Good news needs no caption; only the bad case is spelled out.
       expect(find.textContaining('Offline'), findsNothing);
@@ -142,10 +142,10 @@ void main() {
       await _pump(tester, reachable: false);
 
       // The regression this file exists for: the dot was a `const`
-      // patraOnline, so it said "connected" from the moment it was drawn and
+      // PatraColors.online, so it said "connected" from the moment it was drawn and
       // never asked anything.
-      expect(serverDotColour(tester), isNot(patraOnline));
-      expect(serverDotColour(tester), patraDanger);
+      expect(serverDotColour(tester), isNot(PatraColors.night.online));
+      expect(serverDotColour(tester), PatraColors.night.danger);
       // Colour alone is no indicator at 8pt — two colours a good share of
       // people cannot tell apart — so the state is also said in words.
       expect(find.textContaining('Offline'), findsOneWidget);
@@ -161,7 +161,7 @@ void main() {
       // here would contradict the rest of the app, which is working.
       await _pump(tester, healthStatus: 500);
 
-      expect(serverDotColour(tester), patraOnline);
+      expect(serverDotColour(tester), PatraColors.night.online);
       expect(find.textContaining('Offline'), findsNothing);
     });
 
@@ -169,7 +169,7 @@ void main() {
       tester,
     ) async {
       await _pump(tester);
-      expect(serverDotColour(tester), patraOnline);
+      expect(serverDotColour(tester), PatraColors.night.online);
 
       // The connection drops while the screen sits there. Nothing re-probes
       // on its own, but the next request anywhere in the app fails and sets
@@ -181,7 +181,7 @@ void main() {
           .set(true);
       await tester.pumpAndSettle();
 
-      expect(serverDotColour(tester), patraDanger);
+      expect(serverDotColour(tester), PatraColors.night.danger);
       expect(find.textContaining('Offline'), findsOneWidget);
       expect(await _announcement(tester), isNot(contains('Connected')));
     });

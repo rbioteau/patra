@@ -127,7 +127,7 @@ void main() {
     expect(_faceColor(tester, 'R'), const Color(0xFF4AC694));
     // An account the server gave no colour falls back to the app's identity
     // accent rather than to nothing at all.
-    expect(_faceColor(tester, 'L'), patraAccent);
+    expect(_faceColor(tester, 'L'), PatraColors.night.accent);
   });
 
   testWidgets('an avatar is fetched by account, and the initial stands in', (

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patra/src/features/reader/book_document.dart';
 import 'package:patra/src/settings/reading_settings.dart';
+import 'package:patra/src/theme.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -129,6 +130,7 @@ void main() {
         '<p>Il était</p><img src="OEBPS/images/worm.jpg">'
         '<img src="OEBPS/images/lost.jpg">',
         language: 'fr',
+        colors: PatraColors.night,
         setting: (textSize: 18, lineHeight: 1.6, face: ReadingFace.book),
         files: const {'OEBPS/images/worm.jpg': 'file:///cache/7/0.jpg'},
       );

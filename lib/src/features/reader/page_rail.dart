@@ -309,7 +309,7 @@ class _PageRailState extends State<PageRail> {
                     width: PageRail.trackWidth,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: .5),
+                        color: context.colors.railTrack,
                         borderRadius: BorderRadius.circular(radiusPill),
                       ),
                       child: const SizedBox.expand(),
@@ -318,7 +318,7 @@ class _PageRailState extends State<PageRail> {
                 ),
                 // The handle: where the fraction of the chapter above the
                 // top of the viewport puts it. Reading progress, which is
-                // what patraAccent is for and what the paged directions'
+                // what PatraColors.accent is for and what the paged directions'
                 // slider thumb is already drawn in.
                 Positioned(
                   top: handleCentre - PageRail.handleLength / 2,
@@ -328,7 +328,7 @@ class _PageRailState extends State<PageRail> {
                     height: PageRail.handleLength,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: patraAccent,
+                        color: context.colors.accent,
                         borderRadius: BorderRadius.circular(radiusPill),
                       ),
                     ),
@@ -342,7 +342,7 @@ class _PageRailState extends State<PageRail> {
                     top: labelTop,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: .85),
+                        color: context.colors.railLabel,
                         borderRadius: BorderRadius.circular(radiusPill),
                       ),
                       child: Padding(
@@ -352,7 +352,7 @@ class _PageRailState extends State<PageRail> {
                         ),
                         child: Text(
                           '${_dragPage + 1}',
-                          style: PatraText.pageNumeral(),
+                          style: context.styles.pageNumeral(),
                         ),
                       ),
                     ),

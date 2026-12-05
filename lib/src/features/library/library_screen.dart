@@ -228,7 +228,9 @@ class LibraryScreen extends ConsumerWidget {
                     child: Text(
                       l10n.homeEmpty,
                       textAlign: TextAlign.center,
-                      style: PatraText.body(color: patraTextMuted),
+                      style: context.styles.body(
+                        color: context.colors.textMuted,
+                      ),
                     ),
                   ),
                 );
@@ -317,7 +319,10 @@ class _ScanMenu extends ConsumerWidget {
               Text(_scanLabel(l10n, scanning: scanning)),
               if (offline && !scanning) ...[
                 const SizedBox(height: 2),
-                Text(l10n.scanNeedsServer, style: PatraText.metadata(size: 11)),
+                Text(
+                  l10n.scanNeedsServer,
+                  style: context.styles.metadata(size: 11),
+                ),
               ],
             ],
           ),
@@ -365,15 +370,19 @@ class _LibraryPills extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: selected
-                    ? patraAccent.withValues(alpha: .16)
-                    : patraSurface,
+                    ? context.colors.accent.withValues(alpha: .16)
+                    : context.colors.surface,
                 borderRadius: BorderRadius.circular(radiusPill),
-                border: Border.all(color: selected ? patraAccent : patraBorder),
+                border: Border.all(
+                  color: selected
+                      ? context.colors.accent
+                      : context.colors.border,
+                ),
               ),
               child: Text(
                 library.name,
-                style: PatraText.rowTitle(
-                  color: selected ? patraAccent : patraText,
+                style: context.styles.rowTitle(
+                  color: selected ? context.colors.accent : context.colors.text,
                 ),
               ),
             ),
@@ -522,13 +531,13 @@ class _ErrorState extends ConsumerWidget {
           children: [
             Icon(
               offline ? Icons.cloud_off_outlined : Icons.error_outline,
-              color: patraTextMuted,
+              color: context.colors.textMuted,
             ),
             const SizedBox(height: 12),
             Text(
               offline ? l10n.offlineBanner : l10n.serverUnreachable,
               textAlign: TextAlign.center,
-              style: PatraText.body(color: patraTextMuted),
+              style: context.styles.body(color: context.colors.textMuted),
             ),
             const SizedBox(height: 16),
             OutlinedButton(onPressed: onRetry, child: Text(l10n.retry)),
@@ -581,17 +590,17 @@ class _EmptyLibrary extends ConsumerWidget {
           height: 56,
           child: CustomPaint(
             painter: DashedBorderPainter(
-              color: patraText.withValues(alpha: .28),
+              color: context.colors.text.withValues(alpha: .28),
             ),
             child: Icon(
               Icons.dashboard_customize_outlined,
               size: 24,
-              color: patraText.withValues(alpha: .45),
+              color: context.colors.text.withValues(alpha: .45),
             ),
           ),
         ),
         const SizedBox(height: 16),
-        Text(l10n.libraryEmpty, style: PatraText.rowTitle(size: 14)),
+        Text(l10n.libraryEmpty, style: context.styles.rowTitle(size: 14)),
         const SizedBox(height: 6),
         _EmptyBody(libraryName: libraryName, canScan: canScan),
         if (canScan) ...[
@@ -619,15 +628,20 @@ class _EmptyLibrary extends ConsumerWidget {
                   : () =>
                         _askForScan(context, ref, libraryId, refreshGrid: true),
               style: OutlinedButton.styleFrom(
-                foregroundColor: patraAccent,
-                side: BorderSide(color: patraAccent.withValues(alpha: .5)),
+                foregroundColor: context.colors.accent,
+                side: BorderSide(
+                  color: context.colors.accent.withValues(alpha: .5),
+                ),
                 minimumSize: const Size.fromHeight(44),
               ),
               icon: scanning
-                  ? const SizedBox(
+                  ? SizedBox(
                       width: 16,
                       height: 16,
-                      child: PatraSpinner(strokeWidth: 2, color: patraAccent),
+                      child: PatraSpinner(
+                        strokeWidth: 2,
+                        color: context.colors.accent,
+                      ),
                     )
                   : const Icon(Icons.refresh, size: 18),
               label: Text(_scanLabel(l10n, scanning: scanning)),
@@ -670,7 +684,7 @@ class _EmptyBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final style = PatraText.metadata(size: 12).copyWith(height: 1.55);
+    final style = context.styles.metadata(size: 12).copyWith(height: 1.55);
     String body(String library) => canScan
         ? l10n.libraryEmptyBodyAdmin(library)
         : l10n.libraryEmptyBody(library);
@@ -686,7 +700,9 @@ class _EmptyBody extends StatelessWidget {
                 TextSpan(text: template.substring(0, at)),
                 TextSpan(
                   text: libraryName,
-                  style: style.copyWith(color: patraText.withValues(alpha: .7)),
+                  style: style.copyWith(
+                    color: context.colors.text.withValues(alpha: .7),
+                  ),
                 ),
                 TextSpan(text: template.substring(at + _marker.length)),
               ],

@@ -47,7 +47,7 @@ Future<bool?> _show(
 }) => showModalBottomSheet<bool>(
   context: context,
   sheetAnimationStyle: overlayAnimation(context),
-  backgroundColor: patraSurface,
+  backgroundColor: context.colors.surface,
   isScrollControlled: true,
   builder: (sheetContext) => _LockSheet(profile: profile, choosing: choosing),
 );
@@ -185,7 +185,7 @@ class _LockSheetState extends ConsumerState<_LockSheet> {
             Text(
               _heading(l10n),
               textAlign: TextAlign.center,
-              style: PatraText.body(),
+              style: context.styles.body(),
             ),
             const SizedBox(height: 18),
             _PinDots(filled: _typed.length),
@@ -196,7 +196,7 @@ class _LockSheetState extends ConsumerState<_LockSheet> {
               height: 18,
               child: Text(
                 _error ?? '',
-                style: PatraText.metadata(color: patraDanger),
+                style: context.styles.metadata(color: context.colors.danger),
               ),
             ),
             const SizedBox(height: 6),
@@ -230,9 +230,11 @@ class _PinDots extends StatelessWidget {
             height: 12,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: i < filled ? patraAccent : Colors.transparent,
+              color: i < filled ? context.colors.accent : Colors.transparent,
               border: Border.all(
-                color: i < filled ? patraAccent : patraTrack,
+                color: i < filled
+                    ? context.colors.accent
+                    : context.colors.track,
                 width: 1.5,
               ),
             ),
@@ -281,7 +283,7 @@ class _PinPad extends StatelessWidget {
                     Expanded(
                       child: _PadKey(
                         onPressed: () => onDigit(digit),
-                        child: Text(digit, style: PatraText.body()),
+                        child: Text(digit, style: context.styles.body()),
                       ),
                     ),
                 ],
@@ -297,10 +299,10 @@ class _PinPad extends StatelessWidget {
                     final ask => _PadKey(
                       tooltip: l10n.profileLockUseBiometrics,
                       onPressed: ask,
-                      child: const Icon(
+                      child: Icon(
                         Icons.fingerprint,
                         size: 22,
-                        color: patraAccent,
+                        color: context.colors.accent,
                       ),
                     ),
                   },
@@ -308,7 +310,7 @@ class _PinPad extends StatelessWidget {
                 Expanded(
                   child: _PadKey(
                     onPressed: () => onDigit('0'),
-                    child: Text('0', style: PatraText.body()),
+                    child: Text('0', style: context.styles.body()),
                   ),
                 ),
                 Expanded(

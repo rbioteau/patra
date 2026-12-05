@@ -1,27 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme.dart';
+
 import '../settings/reading_settings.dart';
 
 /// A page glyph with the flow arrow *inside* it. Bare arrows read as
 /// navigation, which is why the page outline is part of the mark. Icon-only
 /// and language-free: the wording lives in the menu rows.
 class DirectionIcon extends StatelessWidget {
-  const DirectionIcon(
-    this.direction, {
-    super.key,
-    this.size = 18,
-    this.color = Colors.white,
-  });
+  const DirectionIcon(this.direction, {super.key, this.size = 18, this.color});
 
   final ReadingDirection direction;
   final double size;
-  final Color color;
+
+  /// The reader's chrome ink where none is given: the icon is drawn over a
+  /// page.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
       size: Size.square(size),
-      painter: _DirectionPainter(direction: direction, color: color),
+      painter: _DirectionPainter(
+        direction: direction,
+        color: color ?? context.colors.onCanvas,
+      ),
     );
   }
 }

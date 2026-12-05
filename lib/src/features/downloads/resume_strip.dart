@@ -68,9 +68,9 @@ class _Strip extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final downloads = ref.read(downloadsProvider.notifier);
     return Container(
-      decoration: const BoxDecoration(
-        color: patraSurface,
-        border: Border(bottom: BorderSide(color: patraBorder)),
+      decoration: BoxDecoration(
+        color: context.colors.surface,
+        border: Border(bottom: BorderSide(color: context.colors.border)),
       ),
       padding: const EdgeInsets.fromLTRB(gutter, 12, gutter, 2),
       child: Column(
@@ -78,16 +78,16 @@ class _Strip extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.download_outlined,
                 size: 18,
-                color: patraOffline,
+                color: context.colors.offline,
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   l10n.resumeDownloadsBody(waiting),
-                  style: PatraText.body(),
+                  style: context.styles.body(),
                 ),
               ),
             ],
@@ -101,7 +101,7 @@ class _Strip extends ConsumerWidget {
                 onPressed: downloads.leaveStopped,
                 child: Text(
                   l10n.resumeDownloadsLater,
-                  style: PatraText.body(color: patraTextMuted),
+                  style: context.styles.body(color: context.colors.textMuted),
                 ),
               ),
               TextButton(
@@ -111,7 +111,7 @@ class _Strip extends ConsumerWidget {
                 },
                 child: Text(
                   l10n.resumeDownload,
-                  style: PatraText.body(color: patraOffline),
+                  style: context.styles.body(color: context.colors.offline),
                 ),
               ),
             ],

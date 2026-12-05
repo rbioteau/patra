@@ -74,11 +74,14 @@ typedef FaceFiles = ({String roman, String italic});
 /// one `pictureSources` reads — or null where there is none; an answer that is
 /// not itself local is refused like no answer at all. [faceFiles] are where
 /// the face [setting] names is set from, refused the same way; with none, the
-/// face is named and left to whatever the engine holds of it.
+/// face is named and left to whatever the engine holds of it. [colors] is
+/// the palette the page is set in: its canvas is the ground, its text the ink
+/// — handed in as data, since the pass runs in an isolate with no theme.
 String rewriteBookPage(
   String html, {
   required String? language,
   required BookSetting setting,
+  required PatraColors colors,
   required LocalFile localFile,
   FaceFiles? faceFiles,
 }) {
@@ -95,7 +98,7 @@ String rewriteBookPage(
       '<meta name="viewport" '
       'content="width=device-width, initial-scale=1, minimum-scale=1">\n'
       '<style>\n${_faces(setting, faceFiles)}'
-      '${_overrides(setting, justify: lang != null)}\n</style>\n'
+      '${_overrides(setting, colors, justify: lang != null)}\n</style>\n'
       '</head>\n'
       // The container Kavita's own reader puts a page in, and so the one the
       // book's stylesheet is scoped under: every rule of it arrives as
@@ -167,7 +170,11 @@ String _faces(BookSetting setting, FaceFiles? files) {
 /// an element only by inheritance, which any `text-align` or `hyphens` the
 /// book declares — on that element or on any above it — outranks: a book
 /// that asks for ragged right gets ragged right.
-String _overrides(BookSetting setting, {required bool justify}) {
+String _overrides(
+  BookSetting setting,
+  PatraColors colors, {
+  required bool justify,
+}) {
   final family = _imposedFamily(setting.face);
   return '@layer $_layer {\n'
       // The book's canvas and its ink, imposed: a book set in black assumes
@@ -175,8 +182,8 @@ String _overrides(BookSetting setting, {required bool justify}) {
       // is the app's on every element, and nothing but the canvas paints a
       // ground behind it — an ivory word on a box the book made white would
       // be as lost. A picture is not a ground and stays the book's.
-      '  html { background-color: ${_hex(patraBookCanvas)} !important; }\n'
-      '  *, *::before, *::after { color: ${_hex(patraText)} !important; }\n'
+      '  html { background-color: ${_hex(colors.bookCanvas)} !important; }\n'
+      '  *, *::before, *::after { color: ${_hex(colors.text)} !important; }\n'
       '  body, body * { background-color: transparent !important; }\n'
       // The margins are the reader's too: a book's own, set for a printed
       // page, stacked on these took a quarter of a phone's width. Room at

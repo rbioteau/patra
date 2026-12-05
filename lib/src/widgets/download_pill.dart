@@ -54,15 +54,15 @@ class DownloadPill extends ConsumerWidget {
           height: 32,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: patraOffline.withValues(alpha: .14),
+            color: context.colors.offline.withValues(alpha: .14),
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.check, size: 16, color: patraOffline),
+          child: Icon(Icons.check, size: 16, color: context.colors.offline),
         ),
       );
     }
 
-    final stop = DownloadStop.of(record?.status, l10n);
+    final stop = DownloadStop.of(record?.status, l10n, context.colors);
     if (stop != null) {
       // What stopped, in the word for the **tap** — Resume, Retry — because
       // that is what a reader does with a copy that is not moving, and the
@@ -95,7 +95,7 @@ class DownloadPill extends ConsumerWidget {
       return _Pill(
         label: _runningWord(l10n, record),
         icon: Icons.pause,
-        color: patraOffline,
+        color: context.colors.offline,
         ring: record.progress,
         spinning: preparing,
         tooltip: l10n.pauseDownload(request.label),
@@ -107,7 +107,7 @@ class DownloadPill extends ConsumerWidget {
     return _Pill(
       label: l10n.savePill,
       icon: Icons.save_alt,
-      color: patraTextMuted,
+      color: context.colors.textMuted,
       onTap: () async {
         if (!await mayDownload(context, ref)) return;
         await ref.read(downloadsProvider.notifier).save(request);
@@ -174,8 +174,8 @@ class _RingedGlyph extends StatelessWidget {
             child: PatraSpinner(
               value: spinning ? null : value,
               strokeWidth: 2,
-              backgroundColor: patraTrack,
-              color: patraOffline,
+              backgroundColor: context.colors.track,
+              color: context.colors.offline,
             ),
           ),
           Icon(icon, size: 12, color: color),
@@ -244,10 +244,9 @@ class _Pill extends StatelessWidget {
             const SizedBox(width: 5),
             Text(
               label,
-              style: PatraText.metadata(
-                color: color,
-                size: 11.5,
-              ).copyWith(fontWeight: FontWeight.w600),
+              style: context.styles
+                  .metadata(color: color, size: 11.5)
+                  .copyWith(fontWeight: FontWeight.w600),
             ),
           ],
         ),

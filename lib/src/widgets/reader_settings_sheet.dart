@@ -70,7 +70,7 @@ Future<ReaderSettingsOutcome?> showReaderSettingsSheet(
   final outcome = await showModalBottomSheet<ReaderSettingsOutcome>(
     context: context,
     sheetAnimationStyle: overlayAnimation(context),
-    backgroundColor: patraSurface,
+    backgroundColor: context.colors.surface,
     // Everything the sheet draws is read off [sheetContext], the context of
     // the sheet's own route — never off [context], which belongs to the cog
     // that opened it. The chrome that cog lives in is dismissed by the very
@@ -256,7 +256,7 @@ class _ProvenanceLine extends StatelessWidget {
               ? l10n.directionSourceBook(label)
               : l10n.directionSourceDetected(label),
         ReadingDirectionSource.builtIn => l10n.directionSourceBuiltIn(label),
-      }, style: PatraText.metadata(color: patraTextMuted)),
+      }, style: context.styles.metadata(color: context.colors.textMuted)),
     );
   }
 }
@@ -306,11 +306,11 @@ class _ActionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListTile(
-    leading: Icon(icon, size: 22, color: patraText),
-    title: Text(label, style: PatraText.body()),
+    leading: Icon(icon, size: 22, color: context.colors.text),
+    title: Text(label, style: context.styles.body()),
     trailing: landing == null
         ? null
-        : Text(landing!, style: PatraText.metadata()),
+        : Text(landing!, style: context.styles.metadata()),
     onTap: onTap,
   );
 }
@@ -342,16 +342,20 @@ class _DirectionRows extends StatelessWidget {
           ListTile(
             leading: DirectionIcon(
               option,
-              color: option == current ? patraAccent : patraText,
+              color: option == current
+                  ? context.colors.accent
+                  : context.colors.text,
             ),
             title: Text(
               option.label(l10n),
-              style: PatraText.body(
-                color: option == current ? patraAccent : patraText,
+              style: context.styles.body(
+                color: option == current
+                    ? context.colors.accent
+                    : context.colors.text,
               ),
             ),
             trailing: option == current
-                ? const Icon(Icons.check, color: patraAccent, size: 18)
+                ? Icon(Icons.check, color: context.colors.accent, size: 18)
                 : null,
             onTap: () => onPicked(option),
           ),
@@ -389,17 +393,23 @@ class _MagnifyRow extends ConsumerWidget {
         leading: Icon(
           Icons.zoom_in,
           size: 22,
-          color: magnify && !inert ? patraAccent : patraText,
+          color: magnify && !inert
+              ? context.colors.accent
+              : context.colors.text,
         ),
         title: Text(
           l10n.dragToMagnify,
-          style: PatraText.body(
-            color: magnify && !inert ? patraAccent : patraText,
+          style: context.styles.body(
+            color: magnify && !inert
+                ? context.colors.accent
+                : context.colors.text,
           ),
         ),
         subtitle: Text(
           inert ? l10n.dragToMagnifyInVertical : l10n.dragToMagnifyExplained,
-          style: PatraText.metadata(color: inert ? patraDanger : null),
+          style: context.styles.metadata(
+            color: inert ? context.colors.danger : null,
+          ),
         ),
         trailing: Switch(value: magnify, onChanged: set),
         // The sheet stays open: unlike picking a direction, this is a switch,
@@ -500,10 +510,10 @@ Future<ReaderSettingsOutcome?> showBookSettingsSheet(
 }) => showModalBottomSheet<ReaderSettingsOutcome>(
   context: context,
   sheetAnimationStyle: overlayAnimation(context),
-  backgroundColor: patraSurface,
+  backgroundColor: context.colors.surface,
   // Lighter than a sheet's usual scrim: the page behind reflows with every
   // change made here, and is the preview of it.
-  barrierColor: patraLightScrim,
+  barrierColor: context.colors.lightScrim,
   isScrollControlled: true,
   shape: const RoundedRectangleBorder(
     borderRadius: BorderRadius.vertical(top: Radius.circular(radiusCard)),
@@ -593,7 +603,7 @@ class SheetHandle extends StatelessWidget {
     width: 32,
     height: 4,
     decoration: BoxDecoration(
-      color: patraOutline.withValues(alpha: .6),
+      color: context.colors.outline.withValues(alpha: .6),
       borderRadius: BorderRadius.circular(radiusTrack),
     ),
   );
@@ -641,7 +651,7 @@ class _BookSection extends StatelessWidget {
           if (caption != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(gutter, 8, gutter, 0),
-              child: Text(caption, style: _captionStyle),
+              child: Text(caption, style: _captionStyle(context)),
             ),
         ],
       ),
@@ -649,7 +659,8 @@ class _BookSection extends StatelessWidget {
   }
 }
 
-final _captionStyle = PatraText.metadata(size: 12).copyWith(height: 1.45);
+TextStyle _captionStyle(BuildContext context) =>
+    context.styles.metadata(size: 12).copyWith(height: 1.45);
 
 /// How large a book's words are, stepped by a smaller and a larger button
 /// either side of the size itself.
@@ -691,9 +702,12 @@ class BookTextSizeControl extends ConsumerWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text(value, style: PatraText.rowTitle(size: compact ? 15 : 16)),
+                Text(
+                  value,
+                  style: context.styles.rowTitle(size: compact ? 15 : 16),
+                ),
                 if (compact)
-                  Text(l10n.bookTextSize, style: PatraText.metadata()),
+                  Text(l10n.bookTextSize, style: context.styles.metadata()),
               ],
             ),
           ),
@@ -727,7 +741,7 @@ class _StepButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radiusCover),
-      side: const BorderSide(color: patraBorder),
+      side: BorderSide(color: context.colors.border),
     );
     return Tooltip(
       message: tooltip,
@@ -743,9 +757,11 @@ class _StepButton extends StatelessWidget {
             child: Center(
               child: Text(
                 label,
-                style: PatraText.rowTitle(
+                style: context.styles.rowTitle(
                   size: size,
-                  color: onTap == null ? patraTextMuted : patraText,
+                  color: onTap == null
+                      ? context.colors.textMuted
+                      : context.colors.text,
                 ),
               ),
             ),
@@ -798,7 +814,7 @@ class BookSpacingControl extends ConsumerWidget {
                       name(spacing),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: PatraText.rowTitle(
+                      style: context.styles.rowTitle(
                         size: compact ? 12.5 : 14,
                         color: color,
                       ),
@@ -835,17 +851,19 @@ class _Segment extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? patraAccent : patraText;
+    final color = selected ? context.colors.accent : context.colors.text;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radiusCover),
-      side: BorderSide(color: selected ? patraAccent : patraBorder),
+      side: BorderSide(
+        color: selected ? context.colors.accent : context.colors.border,
+      ),
     );
     final segment = Semantics(
       button: true,
       selected: selected,
       child: Material(
         color: selected
-            ? patraAccent.withValues(alpha: selectedFill)
+            ? context.colors.accent.withValues(alpha: selectedFill)
             : Colors.transparent,
         shape: shape,
         child: InkWell(
@@ -898,10 +916,13 @@ class BookFaceRows extends ConsumerWidget {
                       offered.label(l10n),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style:
-                          PatraText.body(
-                            color: offered == face ? patraAccent : patraText,
-                          ).copyWith(
+                      style: context.styles
+                          .body(
+                            color: offered == face
+                                ? context.colors.accent
+                                : context.colors.text,
+                          )
+                          .copyWith(
                             fontSize: 16,
                             fontFamily: offered
                                 .resolve(bookFamily: bookFamily)
@@ -911,10 +932,10 @@ class BookFaceRows extends ConsumerWidget {
                   ),
                   Opacity(
                     opacity: offered == face ? 1 : 0,
-                    child: const Icon(
+                    child: Icon(
                       Icons.check,
                       size: 22,
-                      color: patraAccent,
+                      color: context.colors.accent,
                     ),
                   ),
                 ],
@@ -965,7 +986,7 @@ class BookFaceTiles extends ConsumerWidget {
                   ),
                   Text(
                     offered.shortLabel(l10n),
-                    style: PatraText.rowTitle(size: 10, color: color),
+                    style: context.styles.rowTitle(size: 10, color: color),
                   ),
                 ],
               ),
@@ -1007,12 +1028,12 @@ class BookSettingsPanel extends StatelessWidget {
         maxHeight: MediaQuery.sizeOf(context).height * .8,
       ),
       decoration: BoxDecoration(
-        color: patraSurface,
-        border: Border.all(color: patraBorder),
+        color: context.colors.surface,
+        border: Border.all(color: context.colors.border),
         borderRadius: BorderRadius.circular(radiusCard),
         boxShadow: [
           BoxShadow(
-            color: patraPanelShadow,
+            color: context.colors.panelShadow,
             blurRadius: 36,
             offset: const Offset(0, 12),
           ),
@@ -1113,21 +1134,27 @@ class _NumberRow extends StatelessWidget {
           leading: Icon(
             icon,
             size: 22,
-            color: chosen ? patraAccent : patraText,
+            color: chosen ? context.colors.accent : context.colors.text,
           ),
           title: Text(
             label,
-            style: PatraText.body(color: chosen ? patraAccent : patraText),
+            style: context.styles.body(
+              color: chosen ? context.colors.accent : context.colors.text,
+            ),
           ),
           subtitle: Text(
             explained,
-            style: PatraText.metadata(color: inert ? patraDanger : null),
+            style: context.styles.metadata(
+              color: inert ? context.colors.danger : null,
+            ),
           ),
           // The number, because a slider alone says nothing about where it
           // is standing.
           trailing: Text(
             display,
-            style: PatraText.metadata(color: chosen ? patraAccent : null),
+            style: context.styles.metadata(
+              color: chosen ? context.colors.accent : null,
+            ),
           ),
         ),
         Padding(

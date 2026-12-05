@@ -180,7 +180,7 @@ void main() {
       await _pump(tester, adapter: _Adapter(versionStatus: 404));
       await tester.pumpAndSettle();
 
-      expect(serverDotColour(tester), patraOnline);
+      expect(serverDotColour(tester), PatraColors.night.online);
       expect(find.textContaining('Offline'), findsNothing);
       expect(find.textContaining('Kavita'), findsNothing);
     });

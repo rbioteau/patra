@@ -21,8 +21,8 @@ void main() {
               children: [
                 SlidableAction(
                   onPressed: (_) {},
-                  backgroundColor: patraOffline,
-                  foregroundColor: patraBg,
+                  backgroundColor: PatraColors.night.offline,
+                  foregroundColor: PatraColors.night.bg,
                   icon: Icons.download,
                   label: 'Save',
                 ),

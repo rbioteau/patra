@@ -38,7 +38,7 @@ class ProfileAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = profileColor(profile.color);
+    final color = profileColor(profile.color, context.colors);
     final url = profile.avatarUrl;
     final face = DecoratedBox(
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
@@ -96,13 +96,13 @@ class _Initial extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         initial,
-        style: PatraText.rowTitle(
+        style: context.styles.rowTitle(
           size: size * .4,
           // Kavita lets an account pick its own colour, so nothing here can
           // assume a dark one: ask which of black or white reads on it.
           color: ThemeData.estimateBrightnessForColor(on) == Brightness.dark
-              ? Colors.white
-              : patraBg,
+              ? context.colors.onAvatar
+              : context.colors.bg,
         ),
       ),
     );
@@ -113,16 +113,16 @@ class _Initial extends StatelessWidget {
 ///
 /// Kavita writes it the way CSS does (`#4AC694`) and the value reaches us
 /// verbatim, so this is where it is understood — or not: anything unreadable,
-/// and an account that never picked one, falls back to [patraAccent], which
+/// and an account that never picked one, falls back to [PatraColors.accent], which
 /// is the app's own colour for identity. Never to a neutral: a face with no
 /// colour would be one that fails to be told apart.
-Color profileColor(String value) {
+Color profileColor(String value, PatraColors colors) {
   final hex = value.trim().replaceFirst('#', '');
   final rgb = int.tryParse(hex, radix: 16);
-  if (rgb == null) return patraAccent;
+  if (rgb == null) return colors.accent;
   return switch (hex.length) {
     6 => Color(0xFF000000 | rgb),
     8 => Color(rgb),
-    _ => patraAccent,
+    _ => colors.accent,
   };
 }

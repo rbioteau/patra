@@ -844,9 +844,9 @@ void main() {
     final read = spans.first as TextSpan;
     final size = spans.last as TextSpan;
     expect(read.text, 'Read · 3 pages');
-    expect(read.style?.color, patraAccent);
+    expect(read.style?.color, PatraColors.night.accent);
     expect(size.text, contains('·'));
-    expect(size.style?.color, isNot(patraAccent));
+    expect(size.style?.color, isNot(PatraColors.night.accent));
     expect(find.text('READ'), findsNothing);
   });
 }

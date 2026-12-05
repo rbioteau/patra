@@ -150,7 +150,9 @@ class _ProfilePickerScreenState extends ConsumerState<ProfilePickerScreen> {
                       if (_error != null) ...[
                         Text(
                           _error!,
-                          style: PatraText.metadata(color: patraDanger),
+                          style: context.styles.metadata(
+                            color: context.colors.danger,
+                          ),
                         ),
                         const SizedBox(height: 14),
                       ],
@@ -292,7 +294,7 @@ class _Face extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: PatraText.rowTitle(),
+                  style: context.styles.rowTitle(),
                 ),
                 if (showHost) ...[
                   const SizedBox(height: 2),
@@ -301,7 +303,7 @@ class _Face extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
-                    style: PatraText.metadata(),
+                    style: context.styles.metadata(),
                   ),
                 ],
                 if (needsPassword) ...[
@@ -311,7 +313,9 @@ class _Face extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
-                    style: PatraText.metadata(color: patraAccent),
+                    style: context.styles.metadata(
+                      color: context.colors.accent,
+                    ),
                   ),
                 ] else if (locked) ...[
                   const SizedBox(height: 2),
@@ -324,7 +328,7 @@ class _Face extends StatelessWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
-                    style: PatraText.metadata(),
+                    style: context.styles.metadata(),
                   ),
                 ],
               ],
@@ -345,7 +349,7 @@ class _Face extends StatelessWidget {
 /// worded and never icon-only, and neither a struck-through key nor a padlock
 /// says anything to a screen reader, which takes the whole face as one label.
 ///
-/// In [patraAccent] rather than [patraDanger]: nothing has gone wrong and
+/// In [PatraColors.accent] rather than [PatraColors.danger]: nothing has gone wrong and
 /// nothing is being destroyed — the profile still opens, and what it costs is
 /// a password or four digits. The accent is identity here, which is exactly
 /// what is being asked for again.
@@ -362,14 +366,14 @@ class _FaceBadge extends StatelessWidget {
       width: _size,
       height: _size,
       decoration: BoxDecoration(
-        color: patraSurface,
+        color: context.colors.surface,
         shape: BoxShape.circle,
         // The ring is the page's own ground, so the badge reads as sitting in
         // front of the face rather than as a hole punched in it — whatever
         // colour Kavita gave the account underneath.
-        border: Border.all(color: patraBg, width: 2),
+        border: Border.all(color: context.colors.bg, width: 2),
       ),
-      child: Icon(icon, size: 13, color: patraAccent),
+      child: Icon(icon, size: 13, color: context.colors.accent),
     );
   }
 }
@@ -385,7 +389,7 @@ class _AddFace extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final color = patraText.withValues(alpha: .7);
+    final color = context.colors.text.withValues(alpha: .7);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(radiusCard),
@@ -403,7 +407,7 @@ class _AddFace extends StatelessWidget {
                   // dashes as the "add a server" slot, in the shape of the
                   // faces it stands beside.
                   painter: DashedBorderPainter(
-                    color: patraText.withValues(alpha: .25),
+                    color: context.colors.text.withValues(alpha: .25),
                     radius: radiusPill,
                   ),
                   child: Center(child: Icon(Icons.add, size: 26, color: color)),
@@ -415,7 +419,7 @@ class _AddFace extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.center,
-                style: PatraText.rowTitle(color: color),
+                style: context.styles.rowTitle(color: color),
               ),
             ],
           ),

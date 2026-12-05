@@ -195,7 +195,7 @@ class SeriesHero extends ConsumerWidget {
 
     // Muted grey is tuned against a flat panel; over a page it is the first
     // thing to go.
-    final onArt = onPage == null ? null : patraTextOnArt;
+    final onArt = onPage == null ? null : context.colors.textOnArt;
 
     // A cover's bar always means "how far through the thing pictured" — the
     // rule every chapter row and library tile follows — so it belongs to
@@ -272,7 +272,9 @@ class SeriesHero extends ConsumerWidget {
                             seriesName,
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
-                            style: PatraText.serifTitle(size: tablet ? 25 : 21),
+                            style: context.styles.serifTitle(
+                              size: tablet ? 25 : 21,
+                            ),
                           ),
                         ),
                       ),
@@ -282,7 +284,10 @@ class SeriesHero extends ConsumerWidget {
                           credits,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: PatraText.metadata(size: 12, color: onArt),
+                          style: context.styles.metadata(
+                            size: 12,
+                            color: onArt,
+                          ),
                         )
                       // Only while it may still arrive. A resolved failure
                       // is not a slow answer, and a skeleton keyed on a null
@@ -294,7 +299,10 @@ class SeriesHero extends ConsumerWidget {
                       if (stats.isNotEmpty)
                         Text(
                           stats,
-                          style: PatraText.metadata(size: 12, color: onArt),
+                          style: context.styles.metadata(
+                            size: 12,
+                            color: onArt,
+                          ),
                         )
                       // Same rule, and the volumes alone answer it: a list
                       // that arrived always counts to something, so an empty

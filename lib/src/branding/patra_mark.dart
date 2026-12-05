@@ -33,7 +33,7 @@ class PatraMark extends StatelessWidget {
   /// The height of the word itself.
   final double height;
 
-  /// Defaults to [patraAccent], the brand gold. The mark is identity, and the
+  /// Defaults to [PatraColors.accent], the brand gold. The mark is identity, and the
   /// accent is the one token that means it.
   final Color? color;
 
@@ -46,7 +46,9 @@ class PatraMark extends StatelessWidget {
       child: SizedBox(
         width: _wordBounds.width * scale,
         height: height,
-        child: CustomPaint(painter: _MarkPainter(color: color ?? patraAccent)),
+        child: CustomPaint(
+          painter: _MarkPainter(color: color ?? context.colors.accent),
+        ),
       ),
     );
   }

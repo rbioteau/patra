@@ -331,7 +331,7 @@ void main() {
       expect(find.byIcon(Icons.check), findsOneWidget);
       expect(
         tester.widget<Text>(find.text('Reading position')).style?.color,
-        patraAccent,
+        PatraColors.night.accent,
       );
 
       // Picking closes it and takes the list with it.
@@ -383,7 +383,10 @@ void main() {
                 .first,
           )
           .color;
-      expect(tint('Chapter 3'), patraAccent.withValues(alpha: .06));
+      expect(
+        tint('Chapter 3'),
+        PatraColors.night.accent.withValues(alpha: .06),
+      );
       expect(tint('Chapter 4'), Colors.transparent);
     });
 

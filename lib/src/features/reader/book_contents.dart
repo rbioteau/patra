@@ -24,7 +24,7 @@ Future<int?> showBookContentsSheet(
 }) => showModalBottomSheet<int>(
   context: context,
   sheetAnimationStyle: overlayAnimation(context),
-  backgroundColor: patraSurface,
+  backgroundColor: context.colors.surface,
   // Everything the sheet draws is read off [sheetContext], the context of the
   // sheet's own route — never off [context], which belongs to the chrome it
   // was opened from and leaves the tree the moment that chrome does.
@@ -99,12 +99,14 @@ class _EntryRow extends StatelessWidget {
     ),
     title: Text(
       entry.title,
-      style: PatraText.body(color: depth == 0 ? patraText : patraTextMuted),
+      style: context.styles.body(
+        color: depth == 0 ? context.colors.text : context.colors.textMuted,
+      ),
     ),
     // Where the entry begins, counted the way the reader's own counter
     // counts: the server numbers a book's pages from zero, so the page it
     // calls 5 is the one the counter calls 6.
-    trailing: Text('${entry.page + 1}', style: PatraText.metadata()),
+    trailing: Text('${entry.page + 1}', style: context.styles.metadata()),
     onTap: () => Navigator.of(context).pop(entry.page),
   );
 }

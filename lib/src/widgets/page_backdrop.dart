@@ -60,10 +60,10 @@ class PageBackdrop extends ConsumerWidget {
   /// Ink over the artwork: opaque where the words are, thinning towards the
   /// far edge so the page is still visible there. This is what makes the text
   /// legible over any page, which is why nothing is blurred.
-  static final _scrim = [
-    patraBg.withValues(alpha: .92),
-    patraBg.withValues(alpha: .80),
-    patraBg.withValues(alpha: .45),
+  static List<Color> _scrim(PatraColors colors) => [
+    colors.bg.withValues(alpha: .92),
+    colors.bg.withValues(alpha: .80),
+    colors.bg.withValues(alpha: .45),
   ];
 
   @override
@@ -77,14 +77,14 @@ class PageBackdrop extends ConsumerWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        const ColoredBox(color: patraBg),
+        ColoredBox(color: context.colors.bg),
         _artwork(client, pixelRatio, fadeOut),
         DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: AlignmentDirectional.centerStart,
               end: AlignmentDirectional.centerEnd,
-              colors: _scrim,
+              colors: _scrim(context.colors),
               stops: const [0, 0.46, 1],
             ),
           ),
@@ -163,8 +163,8 @@ class _CoverBackdrop extends ConsumerWidget {
       fit: BoxFit.cover,
       fadeInDuration: Duration.zero,
       fadeOutDuration: motion(context, placeholderFadeOut),
-      placeholder: (_, _) => const ColoredBox(color: patraSurface),
-      errorWidget: (_, _, _) => const ColoredBox(color: patraSurface),
+      placeholder: (_, _) => ColoredBox(color: context.colors.surface),
+      errorWidget: (_, _, _) => ColoredBox(color: context.colors.surface),
     );
   }
 }

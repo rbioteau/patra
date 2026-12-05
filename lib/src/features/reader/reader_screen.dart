@@ -538,12 +538,12 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       // not open on a flash of the pictures' ground.
       backgroundColor:
           (chapter?.content ?? saved?.content) == ChapterContent.reflowable
-          ? patraBookCanvas
-          : patraReaderCanvas,
+          ? context.colors.bookCanvas
+          : context.colors.readerCanvas,
       body: switch ((chapter, resolved)) {
         (final ChapterInfo chapter, _) => _buildReader(context, chapter),
         (null, AsyncError()) => const _ReaderError(),
-        (null, _) => const Center(child: PatraSpinner(color: patraAccent)),
+        (null, _) => Center(child: PatraSpinner(color: context.colors.accent)),
       },
     );
   }
@@ -1408,7 +1408,7 @@ class _SpineShadow extends StatelessWidget {
             gradient: LinearGradient(
               colors: [
                 Colors.transparent,
-                Colors.black.withValues(alpha: .55),
+                context.colors.spineShade,
                 Colors.transparent,
               ],
             ),
@@ -1893,7 +1893,7 @@ class _BookPage extends ConsumerWidget {
         anchor: anchor,
         onScroll: onScroll,
       ),
-      _ => const Center(child: PatraSpinner(color: patraAccent)),
+      _ => Center(child: PatraSpinner(color: context.colors.accent)),
     };
   }
 }
@@ -2031,13 +2031,14 @@ class _WebBookPage extends ConsumerWidget {
     // it and set again when they land, which keeps the page and the reader's
     // place in it rather than swapping both for a spinner.
     if (rootDir == null || pageFiles == null) {
-      return const Center(child: PatraSpinner(color: patraAccent));
+      return Center(child: PatraSpinner(color: context.colors.accent));
     }
     return BookWebPage(
       file: File('${rootDir.path}/${pageKey.chapterId}-${pageKey.page}.html'),
       html: page.html,
       language: language,
       setting: setting,
+      colors: context.colors,
       files: pageFiles,
       faceFiles: faceFiles.value,
       anchor: anchor,
@@ -2177,7 +2178,7 @@ class _TopChrome extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              patraReaderCanvas.withValues(alpha: .85),
+              context.colors.readerCanvas.withValues(alpha: .85),
               Colors.transparent,
             ],
           ),
@@ -2189,7 +2190,7 @@ class _TopChrome extends StatelessWidget {
             child: Row(
               children: [
                 IconButton(
-                  icon: const Icon(Icons.arrow_back, color: Colors.white),
+                  icon: Icon(Icons.arrow_back, color: context.colors.onCanvas),
                   onPressed: () => Navigator.of(context).maybePop(),
                 ),
                 Expanded(
@@ -2197,7 +2198,9 @@ class _TopChrome extends StatelessWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: PatraText.rowTitle(color: Colors.white),
+                    style: context.styles.rowTitle(
+                      color: context.colors.onCanvas,
+                    ),
                   ),
                 ),
                 if (settings != null) ...[
@@ -2247,7 +2250,7 @@ class _SettingsCog extends StatelessWidget {
         if (outcome == null || !context.mounted) return;
         settings.onOutcome(outcome);
       },
-      child: const Icon(Icons.settings, size: 21, color: Colors.white),
+      child: Icon(Icons.settings, size: 21, color: context.colors.onCanvas),
     );
   }
 }
@@ -2315,9 +2318,9 @@ class _BottomChrome extends StatelessWidget {
             begin: Alignment.bottomCenter,
             end: Alignment.topCenter,
             colors: [
-              patraReaderCanvas,
-              patraReaderCanvas,
-              patraReaderCanvas.withValues(alpha: 0),
+              context.colors.readerCanvas,
+              context.colors.readerCanvas,
+              context.colors.readerCanvas.withValues(alpha: 0),
             ],
             stops: [0, .72, 1],
           ),
@@ -2379,7 +2382,7 @@ class _BottomChrome extends StatelessWidget {
                   child: Row(
                     children: [
                       const Spacer(),
-                      Text(counter, style: PatraText.pageNumeral()),
+                      Text(counter, style: context.styles.pageNumeral()),
                       const Spacer(),
                     ],
                   ),
@@ -2408,13 +2411,13 @@ class _ReaderError extends StatelessWidget {
             child: Text(
               l10n.serverUnreachable,
               textAlign: TextAlign.center,
-              style: PatraText.body(color: Colors.white70),
+              style: context.styles.body(color: context.colors.onCanvasMuted),
             ),
           ),
         ),
         SafeArea(
           child: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
+            icon: Icon(Icons.arrow_back, color: context.colors.onCanvas),
             onPressed: () => Navigator.of(context).maybePop(),
           ),
         ),
