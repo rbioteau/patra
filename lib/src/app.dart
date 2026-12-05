@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../l10n/generated/app_localizations.dart';
+import '../l10n/localization_delegates.dart';
 import 'auth/session.dart';
 import 'downloads/downloads_provider.dart';
 import 'features/downloads/downloads_screen.dart';
@@ -325,7 +326,7 @@ class _PatraAppState extends ConsumerState<PatraApp>
       // is absent from a release build anyway, so what it costs is only a
       // wrong first impression of the corner it covers.
       debugShowCheckedModeBanner: false,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: patraLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       // Null is not "unset": it is what MaterialApp takes to mean "resolve
       // against the device", which is the setting's own default option.

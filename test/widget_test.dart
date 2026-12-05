@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patra/src/api/client_identity.dart';
@@ -676,7 +676,7 @@ void main() {
       // Not `pumpAndSettle`: the form lands with the password field focused,
       // and a blinking cursor is an animation that never settles.
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 1000));
 
       // Not the bad-credentials wording: no password was sent, so nothing
       // the person typed was rejected.

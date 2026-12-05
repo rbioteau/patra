@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patra/l10n/generated/app_localizations.dart';
+import 'package:patra/l10n/localization_delegates.dart';
 import 'package:patra/src/api/client_identity.dart';
 import 'package:patra/src/api/kavita_client.dart';
 import 'package:patra/src/api/models.dart';
@@ -32,7 +33,7 @@ Future<void> _pumpLogin(
         if (signIn != null) signInProvider.overrideWithValue(signIn),
       ],
       child: MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: patraLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         theme: patraTheme(),
         home: Builder(

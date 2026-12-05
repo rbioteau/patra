@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patra/l10n/generated/app_localizations.dart';
+import 'package:patra/l10n/localization_delegates.dart';
 import 'package:patra/src/settings/mobile_data.dart';
 import 'package:patra/src/theme.dart';
 import 'package:patra/src/widgets/mobile_data_gate.dart';
@@ -41,7 +42,7 @@ Future<List<bool>> _pump(
       child: MaterialApp(
         theme: patraTheme(),
         locale: locale,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: patraLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: _Starter(answers)),
       ),
