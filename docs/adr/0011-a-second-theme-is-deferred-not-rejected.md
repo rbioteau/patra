@@ -1,6 +1,6 @@
 # ADR-0011 — A second theme is deferred, not rejected
 
-**Status:** accepted · **Date:** 2026-09-16
+**Status:** accepted · **Date:** 2026-09-16 · **Amended by:** [ADR-0014](0014-the-e-ink-mode-is-the-devices.md) (scope and detection)
 
 ## Context
 
