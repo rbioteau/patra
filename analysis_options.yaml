@@ -6,3 +6,6 @@ analyzer:
     - android/**
     - ios/**
     - linux/**
+    # Written by `flutter gen-l10n` against flutter_localizations; see
+    # lib/l10n/localization_delegates.dart.
+    - lib/l10n/generated/**

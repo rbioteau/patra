@@ -17,7 +17,7 @@ library;
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'book_face.dart';
 import 'book_markup.dart';

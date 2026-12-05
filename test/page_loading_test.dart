@@ -2,9 +2,10 @@ import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patra/l10n/generated/app_localizations.dart';
+import 'package:patra/l10n/localization_delegates.dart';
 import 'package:patra/src/features/reader/page_loading.dart';
 import 'package:patra/src/theme.dart';
 
@@ -53,7 +54,7 @@ Future<void> pumpPicture(
 }) => tester.pumpWidget(
   MaterialApp(
     theme: patraTheme(),
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    localizationsDelegates: patraLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(
       body: PageImage(
@@ -71,7 +72,7 @@ void main() {
       tester.pumpWidget(
         MaterialApp(
           theme: patraTheme(),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: patraLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: PageLoading(explain: explain)),
         ),

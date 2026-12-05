@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Design tokens for the Patra brand kit — gold on night blue.
 /// The app commits to a single dark look: the reader canvas is pure black and

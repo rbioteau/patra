@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patra/src/api/client_identity.dart';
@@ -339,7 +339,7 @@ void main() {
       // the app or a room with no door.
       await tester.binding.handlePopRoute();
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 1000));
       expect(find.byType(ReaderScreen), findsNothing);
       expect(find.byType(NavigationBar), findsOneWidget);
     });

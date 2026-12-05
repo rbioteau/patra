@@ -18,10 +18,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patra/l10n/generated/app_localizations.dart';
+import 'package:patra/l10n/localization_delegates.dart';
 import 'package:patra/src/api/kavita_client.dart';
 import 'package:patra/src/api/models.dart';
 import 'package:patra/src/features/reader/book_page.dart';
@@ -381,7 +382,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: patraTheme(),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: patraLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: Center(
               child: SizedBox(
@@ -449,7 +450,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: patraTheme(),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: patraLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: Center(
             child: SizedBox(
