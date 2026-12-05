@@ -13,6 +13,7 @@ import 'src/session_scope.dart';
 import 'src/downloads/image_cache_store.dart';
 import 'src/lock/profile_lock.dart';
 import 'src/settings/cache_settings.dart';
+import 'src/settings/eink_mode.dart';
 import 'src/settings/locale_settings.dart';
 import 'src/settings/profile_preferences.dart';
 import 'src/settings/reading_settings.dart';
@@ -62,6 +63,10 @@ Future<void> main() async {
       ? null
       : CatalogueStore(profileId: launchingInto);
   await catalogue?.loadSpine();
+  // Whether the screen is e-ink decides the first frame — the splash, the
+  // gate — so it is in hand before there is one (ADR-0014).
+  final einkMode = EinkModeStore(keychain);
+  await einkMode.load();
   final cacheLimit = await const ImageCacheSettingsStore(keychain).load();
   // One sweep on the way in, so a cache left over the budget by the previous
   // session — or by a limit lowered on the last one — is back inside it.
@@ -89,6 +94,10 @@ Future<void> main() async {
         // everybody, whoever is reading.
         initialImageCacheLimitProvider.overrideWithValue(cacheLimit),
         imageCacheStoreProvider.overrideWithValue(imageCache),
+        // The panel is the device's, and the store rather than its value for
+        // the lock store's reason: a switch flipped during a session has to
+        // survive a handover.
+        einkModeStoreProvider.overrideWithValue(einkMode),
         // The store instance and not its contents: a lock belongs to the
         // device, so it has to survive a handover building the app again on
         // a container of its own — and a lock *set* during a session has to

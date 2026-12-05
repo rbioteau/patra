@@ -1292,6 +1292,18 @@ abstract class AppLocalizations {
   /// **'Without asking first. When off, the app asks before each download away from Wi-Fi.'**
   String get mobileDataSettingCaption;
 
+  /// Settings > General: a switch for a device whose screen is e-ink (electronic paper). Belongs to the device, not to a profile.
+  ///
+  /// In en, this message translates to:
+  /// **'E-ink screen'**
+  String get einkSetting;
+
+  /// No description provided for @einkSettingCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing moves, so the screen refreshes only when something changes. For this device, whoever is reading.'**
+  String get einkSettingCaption;
+
   /// Title of the series screen's selection bar, and first line of the bar under the list while volumes are being selected for a download
   ///
   /// In en, this message translates to:

@@ -771,6 +771,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Sans demander d\'abord. Désactivé, l\'app demande avant chaque téléchargement hors Wi-Fi.';
 
   @override
+  String get einkSetting => 'Écran e-ink';
+
+  @override
+  String get einkSettingCaption =>
+      'Rien ne bouge, pour que l\'écran ne se rafraîchisse que lorsque quelque chose change. Pour cet appareil, quel que soit le profil.';
+
+  @override
   String selectionCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

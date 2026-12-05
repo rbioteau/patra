@@ -14,6 +14,7 @@ import '../../format.dart';
 import '../../lifecycle.dart';
 import '../../lock/profile_lock.dart';
 import '../../settings/cache_settings.dart';
+import '../../settings/eink_mode.dart';
 import '../../settings/locale_settings.dart';
 import '../../settings/profile_preferences.dart';
 import '../../theme.dart';
@@ -90,6 +91,20 @@ class SettingsScreen extends ConsumerWidget {
                     ? l10n.appLanguageSystem
                     : languageEndonym(locale),
                 onTap: () => _pickLanguage(context, ref, locale),
+              ),
+              // The device's, beside the language because both decide what the
+              // whole app looks like — and unlike it, written once: the panel
+              // is the same whoever is reading (ADR-0014).
+              _SwitchRow(
+                icon: const Icon(
+                  Icons.chrome_reader_mode_outlined,
+                  size: 18,
+                  color: patraTextMuted,
+                ),
+                title: l10n.einkSetting,
+                subtitle: l10n.einkSettingCaption,
+                value: ref.watch(einkModeProvider),
+                onChanged: (on) => ref.read(einkModeProvider.notifier).set(on),
               ),
 
               _Section(label: l10n.aboutSectionLabel),
