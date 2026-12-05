@@ -614,7 +614,11 @@ void main() {
     // it would be failing a width no phone has.
     final spaceGrotesk = FontLoader('Space Grotesk')
       ..addFont(rootBundle.load('assets/fonts/SpaceGrotesk-Variable.ttf'));
-    await spaceGrotesk.load();
+    // Loading a face makes the engine tell the framework the fonts changed,
+    // which schedules a frame. Outside `runAsync` that message lands after the
+    // test body, with the tree already gone, and the scheduler throws on
+    // Flutter 3.50 for an animation still running.
+    await tester.runAsync(spaceGrotesk.load);
     tester.view.physicalSize = const Size(780, 1688);
     tester.view.devicePixelRatio = 2;
     addTearDown(tester.view.reset);
