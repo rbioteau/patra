@@ -41,6 +41,7 @@ import 'reading_session.dart';
 import 'spread_layout.dart';
 import 'strip_geometry.dart';
 import 'strip_width.dart';
+import 'swipe_turn.dart';
 import 'thumb_strip.dart';
 import '../../widgets/patra_spinner.dart';
 
@@ -604,6 +605,11 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
         ? SpreadLayout.of(chapter)
         : null;
     final span = spread?.spanOf(_page) ?? 1;
+    // The two sides of the screen, and what a swipe across it does: a finger
+    // going left is the right-hand side tapped (#171).
+    void stepLeft() => _session.step(forward: rtl, spread: spread);
+    void stepRight() => _session.step(forward: !rtl, spread: spread);
+    final swipeJumps = MediaQuery.disableAnimationsOf(context) && !magnify;
 
     return Stack(
       fit: StackFit.expand,
@@ -635,6 +641,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
             // one the screen has been showing.
             onPageChanged: (page) =>
                 _onPageChanged(page, chapter, span: spread?.spanOf(page) ?? 1),
+            onSwipe: swipeJumps
+                ? (side) => side == SwipeSide.left ? stepRight() : stepLeft()
+                : null,
           ),
 
         // Tap zones: 30 / 40 / 30. The sides page, the middle toggles
@@ -642,8 +651,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
         // passes them the other way round.
         if (!direction.isVerticalScroll)
           _TapZones(
-            onLeft: () => _session.step(forward: rtl, spread: spread),
-            onRight: () => _session.step(forward: !rtl, spread: spread),
+            onLeft: stepLeft,
+            onRight: stepRight,
             onMiddle: () => _showChromeAndBars(!_showChrome),
           )
         else
@@ -818,6 +827,15 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
     final tablet = isTabletLayout(context);
     final l10n = AppLocalizations.of(context);
     final counter = l10n.pageCounter(_page + 1, chapter.pages);
+    // Anywhere on the page closes the panel first, edges included — and a
+    // swipe is an edge tapped (#171): a finger going left is the right-hand
+    // band.
+    void bookLeft() => _bookPanelOpen
+        ? setState(() => _bookPanelOpen = false)
+        : _session.step(forward: rtl, spread: null);
+    void bookRight() => _bookPanelOpen
+        ? setState(() => _bookPanelOpen = false)
+        : _session.step(forward: !rtl, spread: null);
     void settingsOutcome(ReaderSettingsOutcome outcome) =>
         _onSettingsOutcome(outcome, chapter, direction);
     return Stack(
@@ -844,6 +862,9 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
             anchorFor: _session.anchorFor,
             onPageChanged: (page) => _onPageChanged(page, chapter),
             onScrolled: _session.settled,
+            onSwipe: MediaQuery.disableAnimationsOf(context)
+                ? (side) => side == SwipeSide.left ? bookRight() : bookLeft()
+                : null,
           ),
         ),
         // Outside that `Directionality` on purpose: the zones are named for
@@ -853,13 +874,8 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
         // has no spread, so it steps by a page.
         BookTapZones(
           edge: tablet ? 64 : 48,
-          // Anywhere on the page closes the panel first, edges included.
-          onLeft: () => _bookPanelOpen
-              ? setState(() => _bookPanelOpen = false)
-              : _session.step(forward: rtl, spread: null),
-          onRight: () => _bookPanelOpen
-              ? setState(() => _bookPanelOpen = false)
-              : _session.step(forward: !rtl, spread: null),
+          onLeft: bookLeft,
+          onRight: bookRight,
           // A tap on the page closes the panel before it does anything else,
           // as a tap on a sheet's scrim closes the sheet.
           onMiddle: () => _bookPanelOpen
@@ -1020,6 +1036,7 @@ class _PagedView extends StatefulWidget {
     required this.aspectRatioFor,
     required this.imageBuilder,
     required this.onPageChanged,
+    this.onSwipe,
   });
 
   final int pages;
@@ -1035,6 +1052,12 @@ class _PagedView extends StatefulWidget {
   final double Function(int page) aspectRatioFor;
   final PageImageBuilder imageBuilder;
   final ValueChanged<int> onPageChanged;
+
+  /// Where a swipe jumps rather than slides (#171): set, the pager is held
+  /// still and a swipe is handed here, as the side the finger went. Null
+  /// where the pager slides — motion not reduced — or where magnifying owns
+  /// the drag.
+  final ValueChanged<SwipeSide>? onSwipe;
 
   @override
   State<_PagedView> createState() => _PagedViewState();
@@ -1058,6 +1081,23 @@ class _PagedViewState extends State<_PagedView> {
   /// the other path entirely, through `onPageChanged`.
   late int _reported;
 
+  /// How far the page on screen is pinched in, where a swipe jumps.
+  ///
+  /// Only there: a pager held still mounts one page at a time, so one
+  /// controller is one page's. A sliding pager mounts the neighbour under the
+  /// finger, and a shared controller would zoom it too.
+  final _zoom = TransformationController();
+
+  /// Whether that page is zoomed in, in which case a one-finger drag pans it
+  /// and the swipe stands aside — a picture pinched in to read a balloon is
+  /// moved around under the finger, not turned.
+  var _zoomed = false;
+
+  void _zoomChanged() {
+    final zoomed = _zoom.value.getMaxScaleOnAxis() > 1.01;
+    if (zoomed != _zoomed) setState(() => _zoomed = zoomed);
+  }
+
   int get _itemCount => widget.spread?.length ?? widget.pages;
 
   int _viewIndex(int page) => widget.spread?.indexOf(page) ?? page;
@@ -1068,6 +1108,7 @@ class _PagedViewState extends State<_PagedView> {
   void initState() {
     super.initState();
     _reported = widget.page;
+    _zoom.addListener(_zoomChanged);
   }
 
   /// True while the view is being moved from here rather than by a finger.
@@ -1093,6 +1134,10 @@ class _PagedViewState extends State<_PagedView> {
     // A seek from the slider, a tap zone or the scrubber: follow it.
     if (widget.page != _reported) {
       _reported = widget.page;
+      // The page turned to opens whole, as a new page always has. Told
+      // first, so the reset reports nothing in the middle of this build.
+      _zoomed = false;
+      _zoom.value = Matrix4.identity();
       final target = _viewIndex(widget.page);
       if (_controller.hasClients && _controller.page?.round() != target) {
         _seeking = true;
@@ -1108,6 +1153,7 @@ class _PagedViewState extends State<_PagedView> {
   @override
   void dispose() {
     _controller.dispose();
+    _zoom.dispose();
     super.dispose();
   }
 
@@ -1116,18 +1162,26 @@ class _PagedViewState extends State<_PagedView> {
   /// competing for the same one-finger drag.
   Widget _zoomable(List<double> aspectRatios, Widget child) => widget.magnify
       ? _MagnifyPage(aspectRatios: aspectRatios, child: child)
-      : InteractiveViewer(maxScale: 5, child: child);
+      : InteractiveViewer(
+          maxScale: 5,
+          transformationController: widget.onSwipe == null ? null : _zoom,
+          child: child,
+        );
 
   @override
   Widget build(BuildContext context) {
-    return PageView.builder(
+    final onSwipe = widget.onSwipe;
+    final pager = PageView.builder(
       controller: _controller,
       reverse: widget.reverse,
       // Magnifying owns the one-finger drag, so the swipe that turns a page
       // has to give it up — the tap zones are what turn pages in that mode.
       // Two recognisers cannot share one drag, and letting them fight would
-      // make both unreliable rather than making either work.
-      physics: widget.magnify ? const NeverScrollableScrollPhysics() : null,
+      // make both unreliable rather than making either work. And where a
+      // swipe jumps, nothing slides under the finger at all.
+      physics: widget.magnify || onSwipe != null
+          ? const NeverScrollableScrollPhysics()
+          : null,
       itemCount: _itemCount,
       onPageChanged: (index) {
         if (_seeking) return;
@@ -1181,6 +1235,9 @@ class _PagedViewState extends State<_PagedView> {
         );
       },
     );
+    // Always under the detector, whether or not it claims the swipe: see
+    // [SwipeTurn] for what a pager built again under something new forgets.
+    return SwipeTurn(onSwipe: _zoomed ? null : onSwipe, child: pager);
   }
 }
 
@@ -1636,6 +1693,7 @@ class _BookView extends StatefulWidget {
     required this.anchorFor,
     required this.onPageChanged,
     required this.onScrolled,
+    this.onSwipe,
   });
 
   final int chapterId;
@@ -1655,6 +1713,11 @@ class _BookView extends StatefulWidget {
 
   /// How far into [page] the reader has come to rest.
   final void Function(int page, BookAnchor at) onScrolled;
+
+  /// Where a swipe jumps rather than slides — see [_PagedView.onSwipe]. The
+  /// page's own web view claims vertical drags only, so a long page still
+  /// scrolls under the finger and the horizontal one is still Flutter's.
+  final ValueChanged<SwipeSide>? onSwipe;
 
   @override
   State<_BookView> createState() => _BookViewState();
@@ -1707,9 +1770,11 @@ class _BookViewState extends State<_BookView> {
 
   @override
   Widget build(BuildContext context) {
-    return PageView.builder(
+    final onSwipe = widget.onSwipe;
+    final pager = PageView.builder(
       controller: _controller,
       itemCount: widget.pages,
+      physics: onSwipe == null ? null : const NeverScrollableScrollPhysics(),
       onPageChanged: (page) {
         if (_seeking) return;
         _reported = page;
@@ -1723,6 +1788,7 @@ class _BookViewState extends State<_BookView> {
         onScroll: (at) => widget.onScrolled(page, at),
       ),
     );
+    return SwipeTurn(onSwipe: onSwipe, child: pager);
   }
 }
 

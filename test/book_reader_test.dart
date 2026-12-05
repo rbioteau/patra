@@ -102,6 +102,37 @@ void main() {
     expect(find.text('2 / $bookPages'), findsOneWidget);
   });
 
+  testWidgets('where motion is reduced, a swipe jumps to the page', (
+    tester,
+  ) async {
+    // #171: on e-ink a sliding page is a train of partial refreshes, so the
+    // pager is held still and the swipe makes the jump an edge's tap does.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    final (_, posted) = await pumpBook(tester);
+    final pager = find.byType(PageView);
+    expect(
+      tester.widget<PageView>(pager).physics,
+      isA<NeverScrollableScrollPhysics>(),
+    );
+
+    await tester.drag(pager, const Offset(-300, 0));
+    await tester.pump();
+    expect(tester.widget<PageView>(pager).controller?.page, 1);
+    await tester.pump(const Duration(seconds: 1));
+    expect(postedPages(posted), [0, 1]);
+
+    // Short and slow is not a turn.
+    await tester.timedDrag(
+      pager,
+      const Offset(60, 0),
+      const Duration(seconds: 3),
+    );
+    await tester.pump();
+    expect(tester.widget<PageView>(pager).controller?.page, 1);
+  });
+
   testWidgets('a page turned to is already in hand', (tester) async {
     final (requested, _) = await pumpBook(tester);
 
