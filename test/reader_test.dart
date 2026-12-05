@@ -20,6 +20,7 @@ import 'package:patra/src/features/reader/reader_screen.dart';
 import 'package:patra/src/features/reader/reading_direction.dart';
 import 'package:patra/src/features/reader/strip_geometry.dart';
 import 'package:patra/src/features/reader/thumb_strip.dart';
+import 'package:patra/src/settings/eink_mode.dart';
 import 'package:patra/src/settings/profile_preferences.dart';
 import 'package:patra/src/settings/reading_settings.dart';
 import 'package:patra/src/theme.dart';
@@ -197,7 +198,10 @@ Future<List<int>> _pumpReader(
   LibraryType? libraryType,
   Size pageSize = const Size(800, 1200),
   List<String>? requested,
+  bool eink = false,
 }) async {
+  final einkMode = EinkModeStore(MemoryKeychain());
+  if (eink) await einkMode.choose(true);
   final dir = mockPathProvider();
   final catalogue = CatalogueStore(
     root: Directory('${dir.path}/catalogue')..createSync(),
@@ -247,6 +251,7 @@ Future<List<int>> _pumpReader(
         kavitaClientProvider.overrideWithValue(client),
         downloadsServiceProvider.overrideWithValue(downloads),
         catalogueStoreProvider.overrideWithValue(catalogue),
+        einkModeStoreProvider.overrideWithValue(einkMode),
         if (profile != null)
           initialAuthStateProvider.overrideWithValue(
             AuthState(profiles: [profile], activeId: profile.id),
@@ -1643,6 +1648,112 @@ void main() {
             .transformationController,
         isNull,
       );
+    });
+  });
+
+  group('reading vertically in e-ink mode, a band moves a screen', () {
+    // The drag is the only way through a vertical chapter, and on e-ink every
+    // frame of it is a partial refresh (#172): a band at the bottom and one
+    // at the top move the strip a screen at once.
+
+    ScrollController strip(WidgetTester tester) => tester
+        .widget<CustomScrollView>(find.byType(CustomScrollView))
+        .controller!;
+
+    Future<void> tapBand(WidgetTester tester, {required bool bottom}) async {
+      final screen = tester.getSize(find.byType(Scaffold));
+      await tester.tapAt(
+        Offset(screen.width / 2, screen.height * (bottom ? 0.9 : 0.1)),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('a tap at the bottom moves the strip on, at once', (
+      tester,
+    ) async {
+      // What the app does with the mode: motion is reduced too, which is
+      // what stills the spinners behind pages this server never serves.
+      // `PatraApp` joins the two; this test has no `PatraApp` to do it.
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      final posted = await _pumpReader(tester, initialPage: 0, eink: true);
+      final controller = strip(tester);
+      final viewport = controller.position.viewportDimension;
+      expect(controller.offset, 0);
+
+      await tapBand(tester, bottom: true);
+      expect(controller.offset, closeTo(viewport * 0.9, 0.01));
+      // A jump: once it is drawn, nothing is left to draw.
+      await tester.pump();
+      expect(tester.binding.hasScheduledFrame, isFalse);
+      expect(find.byType(PageRail), findsNothing, reason: 'no chrome');
+
+      // Far enough to be on the next page, which is the reader moving and
+      // is recorded as such — not gagged as a seek is.
+      await tapBand(tester, bottom: true);
+      await tapBand(tester, bottom: true);
+      await tester.pump(const Duration(seconds: 2));
+      expect(posted, contains(1));
+    });
+
+    testWidgets('a tap at the top moves it back, and both stop at the edges', (
+      tester,
+    ) async {
+      await _pumpReader(tester, initialPage: 0, eink: true);
+      final controller = strip(tester);
+
+      await tapBand(tester, bottom: false);
+      expect(controller.offset, 0, reason: 'nothing above the first page');
+
+      await tapBand(tester, bottom: true);
+      await tapBand(tester, bottom: false);
+      expect(controller.offset, closeTo(0, 0.01));
+
+      // To the end of the chapter, and no further.
+      for (var i = 0; i < 200; i++) {
+        await tapBand(tester, bottom: true);
+      }
+      final end = controller.position.maxScrollExtent;
+      expect(controller.offset, closeTo(end, 0.01));
+      await tapBand(tester, bottom: true);
+      expect(controller.offset, closeTo(end, 0.01));
+      await tester.pump(const Duration(seconds: 2));
+    });
+
+    testWidgets('the middle still brings the chrome, and the chrome is put '
+        'away by a tap anywhere', (tester) async {
+      await _pumpReader(tester, initialPage: 0, eink: true);
+      final controller = strip(tester);
+      final screen = tester.getSize(find.byType(Scaffold));
+
+      await tester.tapAt(Offset(screen.width / 2, screen.height / 2));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(PageRail), findsOneWidget);
+
+      // With the chrome up the bands stand aside, so the rail it carries is
+      // never also a band: the tap puts the chrome away and moves nothing.
+      await tapBand(tester, bottom: true);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(controller.offset, 0);
+      expect(find.byType(PageRail), findsNothing);
+      await tester.pump(const Duration(seconds: 2));
+    });
+
+    testWidgets('out of e-ink mode, a tap at the bottom moves nothing', (
+      tester,
+    ) async {
+      await _pumpReader(tester, initialPage: 0);
+      final controller = strip(tester);
+
+      await tapBand(tester, bottom: true);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(controller.offset, 0);
+      expect(find.byType(PageRail), findsOneWidget, reason: 'it is the chrome');
+      await tester.pump(const Duration(seconds: 2));
     });
   });
 

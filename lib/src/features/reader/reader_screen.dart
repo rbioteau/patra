@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:dio/dio.dart';
@@ -17,6 +18,7 @@ import '../../downloads/downloads_provider.dart';
 import '../../downloads/downloads_service.dart';
 import '../../downloads/image_cache_store.dart';
 import '../../settings/cache_settings.dart';
+import '../../settings/eink_mode.dart';
 import '../../settings/profile_preferences.dart';
 import '../../settings/reading_settings.dart';
 import '../../theme.dart';
@@ -252,6 +254,13 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
   /// session, which is what moves it — see [ReadingSession].
   int _page = 0;
   bool _showChrome = false;
+
+  /// The vertical strip, so a tap on a band above or below it can move it a
+  /// screen (#172). A key rather than a callback handed down, because the
+  /// bands are the tap zones' and the zones sit above the strip, not in it.
+  final _vertical = GlobalKey<_VerticalScrollViewState>(
+    debugLabel: 'verticalScroll',
+  );
 
   /// Whether the tablet's settings panel is open over a book. The phone's
   /// sheet is a route of its own and needs no flag: its scrim is what a tap
@@ -616,7 +625,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       children: [
         if (direction.isVerticalScroll)
           _VerticalScrollView(
-            key: const ValueKey('verticalScroll'),
+            key: _vertical,
             chapter: chapter,
             page: _page,
             widthFactor: widthFactor,
@@ -653,6 +662,17 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
           _TapZones(
             onLeft: stepLeft,
             onRight: stepRight,
+            onMiddle: () => _showChromeAndBars(!_showChrome),
+          )
+        // Reading vertically the drag is the only way on — on e-ink, every
+        // frame of it a partial refresh. So in e-ink mode a band at the top
+        // and one at the bottom move the strip a screen (#172); with the
+        // chrome up a tap anywhere puts it away, as before, which keeps the
+        // bands clear of the rail the chrome carries.
+        else if (ref.watch(einkModeProvider) && !_showChrome)
+          _TapZones(
+            onTop: () => _vertical.currentState?.advance(down: false),
+            onBottom: () => _vertical.currentState?.advance(down: true),
             onMiddle: () => _showChromeAndBars(!_showChrome),
           )
         else
@@ -1566,6 +1586,30 @@ class _VerticalScrollViewState extends State<_VerticalScrollView> {
     widget.onPageChanged(page, _width.decodeWidth(_pixelRatio));
   }
 
+  /// How much of a screen a step moves the strip: the rest stays on, so the
+  /// last line read is still at the top of the screen it lands on.
+  static const _stepOfScreen = 0.9;
+
+  /// Moves the strip a screen down, or back up, at once (#172).
+  ///
+  /// A jump and not a scroll, for the e-ink panel this is offered on — and
+  /// **not** a seek: it is the reader moving through the chapter, as a drag
+  /// is, so [_onScroll] reports the page it lands on. Bounded by the strip's
+  /// own geometry, the extent every other move of it is clamped to.
+  void advance({required bool down}) {
+    if (!_placed || !_controller.hasClients) return;
+    final position = _controller.position;
+    final step = position.viewportDimension * _stepOfScreen;
+    final end = math.max(
+      0.0,
+      _width.geometry.total - position.viewportDimension,
+    );
+    final target = (position.pixels + (down ? step : -step))
+        .clamp(0.0, end)
+        .toDouble();
+    if (target != position.pixels) _controller.jumpTo(target);
+  }
+
   @override
   void didUpdateWidget(_VerticalScrollView old) {
     super.didUpdateWidget(old);
@@ -2015,10 +2059,21 @@ class _WebBookPage extends ConsumerWidget {
 /// alone — and then the middle is the whole screen, because a strip that
 /// scrolls has to be tappable anywhere on it.
 class _TapZones extends StatelessWidget {
-  const _TapZones({this.onLeft, this.onRight, required this.onMiddle});
+  const _TapZones({
+    this.onLeft,
+    this.onRight,
+    this.onTop,
+    this.onBottom,
+    required this.onMiddle,
+  });
 
   final VoidCallback? onLeft;
   final VoidCallback? onRight;
+
+  /// The bands of a vertical chapter in e-ink mode (#172), split as the
+  /// sides are: 30 / 40 / 30, down the screen instead of across it.
+  final VoidCallback? onTop;
+  final VoidCallback? onBottom;
   final VoidCallback onMiddle;
 
   Widget _zone(VoidCallback? onTap) =>
@@ -2026,6 +2081,17 @@ class _TapZones extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (onTop != null && onBottom != null) {
+      return Positioned.fill(
+        child: Column(
+          children: [
+            Expanded(flex: 30, child: _zone(onTop)),
+            Expanded(flex: 40, child: _zone(onMiddle)),
+            Expanded(flex: 30, child: _zone(onBottom)),
+          ],
+        ),
+      );
+    }
     if (onLeft == null || onRight == null) {
       return Positioned.fill(child: _zone(onMiddle));
     }
