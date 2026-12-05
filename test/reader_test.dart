@@ -1474,6 +1474,178 @@ void main() {
     });
   });
 
+  group('where motion is reduced, a swipe jumps', () {
+    // On e-ink a sliding page is thirty-odd partial refreshes and a page full
+    // of ghosts (#171): the pager is held still and the swipe makes the same
+    // jump a tap on that side does.
+
+    void stillMotion(WidgetTester tester) {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+    }
+
+    /// A phone held upright, so the pager's index is the page number.
+    void portrait(WidgetTester tester) {
+      tester.view.physicalSize = const Size(1170, 2532);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+    }
+
+    double? pagerAt(WidgetTester tester) =>
+        tester.widget<PageView>(find.byType(PageView)).controller?.page;
+
+    /// Lets what a turn queues — the progress post — go before the tree is
+    /// torn down.
+    Future<void> rest(WidgetTester tester) =>
+        tester.pump(const Duration(seconds: 1));
+
+    testWidgets('a swipe turns the page at once, and nothing moves after', (
+      tester,
+    ) async {
+      stillMotion(tester);
+      portrait(tester);
+      await _pumpReader(
+        tester,
+        initialPage: 10,
+        direction: ReadingDirection.leftToRight,
+      );
+
+      await tester.drag(find.byType(PageView), const Offset(-300, 0));
+      await tester.pump();
+      expect(pagerAt(tester), 11, reason: 'there, and not on its way');
+      // One frame draws the page it jumped to; after it, nothing is left to
+      // draw — a slide would still have thirty-odd frames to go.
+      await tester.pump();
+      expect(tester.binding.hasScheduledFrame, isFalse);
+
+      await tester.drag(find.byType(PageView), const Offset(300, 0));
+      await tester.pump();
+      expect(pagerAt(tester), 10);
+      await rest(tester);
+    });
+
+    testWidgets('right to left, a swipe turns the other way', (tester) async {
+      stillMotion(tester);
+      portrait(tester);
+      await _pumpReader(
+        tester,
+        initialPage: 10,
+        direction: ReadingDirection.rightToLeft,
+      );
+
+      // A finger going right is the left-hand side tapped, which reads on.
+      await tester.drag(find.byType(PageView), const Offset(300, 0));
+      await tester.pump();
+      expect(pagerAt(tester), 11);
+      await tester.drag(find.byType(PageView), const Offset(-300, 0));
+      await tester.pump();
+      expect(pagerAt(tester), 10);
+      await rest(tester);
+    });
+
+    testWidgets('a spread turns a screen, not a page', (tester) async {
+      stillMotion(tester);
+      // The test surface is landscape: two pages to a screen, page 10 on the
+      // spread at index 5.
+      await _pumpReader(
+        tester,
+        initialPage: 10,
+        direction: ReadingDirection.leftToRight,
+      );
+      expect(pagerAt(tester), 5);
+
+      await tester.drag(find.byType(PageView), const Offset(-500, 0));
+      await tester.pump();
+      expect(pagerAt(tester), 6);
+      expect(find.text('13–14 / $_pages'), findsNothing);
+      await rest(tester);
+    });
+
+    testWidgets('a swipe too short and too slow does not turn it', (
+      tester,
+    ) async {
+      stillMotion(tester);
+      portrait(tester);
+      await _pumpReader(
+        tester,
+        initialPage: 10,
+        direction: ReadingDirection.leftToRight,
+      );
+
+      // Under half the width, and no fling at the end of it.
+      await tester.timedDrag(
+        find.byType(PageView),
+        const Offset(-120, 0),
+        const Duration(seconds: 3),
+      );
+      await tester.pump();
+      expect(pagerAt(tester), 10);
+
+      // While a flick, however short, does — as it would have slid.
+      // Moved in small steps, as a finger does, so the drag is recognised
+      // before the pinch's wider slop is crossed.
+      await tester.timedDrag(
+        find.byType(PageView),
+        const Offset(-80, 0),
+        const Duration(milliseconds: 80),
+      );
+      await tester.pump();
+      expect(pagerAt(tester), 11);
+      await rest(tester);
+    });
+
+    testWidgets('a page pinched in pans under the finger instead', (
+      tester,
+    ) async {
+      stillMotion(tester);
+      portrait(tester);
+      await _pumpReader(
+        tester,
+        initialPage: 10,
+        direction: ReadingDirection.leftToRight,
+      );
+      final zoom = tester
+          .widget<InteractiveViewer>(find.byType(InteractiveViewer))
+          .transformationController!;
+      zoom.value = Matrix4.diagonal3Values(2, 2, 1);
+      await tester.pump();
+
+      await tester.drag(find.byType(PageView), const Offset(-300, 0));
+      await tester.pump();
+      expect(pagerAt(tester), 10, reason: 'a zoomed page is not turned');
+      expect(zoom.value.getTranslation().x, lessThan(0), reason: 'it is moved');
+
+      // And the page a tap turns to opens whole.
+      final size = tester.getSize(find.byType(PageView));
+      await tester.tapAt(Offset(size.width * 0.9, size.height / 2));
+      await tester.pump();
+      expect(pagerAt(tester), 11);
+      expect(zoom.value.getMaxScaleOnAxis(), 1);
+      await rest(tester);
+    });
+
+    testWidgets('with motion as it was, the pager slides as it did', (
+      tester,
+    ) async {
+      portrait(tester);
+      await _pumpReader(
+        tester,
+        initialPage: 10,
+        direction: ReadingDirection.leftToRight,
+      );
+      expect(tester.widget<PageView>(find.byType(PageView)).physics, isNull);
+      expect(
+        tester
+            .widget<InteractiveViewer>(find.byType(InteractiveViewer))
+            .transformationController,
+        isNull,
+      );
+    });
+  });
+
   group('the reader settings sheet', () {
     // One cog, not a pill per setting. The direction pill it replaced was a
     // menu opener rather than a toggle, so this costs no extra tap; what it
