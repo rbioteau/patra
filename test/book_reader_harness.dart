@@ -26,7 +26,6 @@ import 'package:patra/src/downloads/downloads_service.dart';
 import 'package:patra/src/features/reader/book_web_page.dart';
 import 'package:patra/src/features/reader/book_chrome.dart';
 import 'package:patra/src/features/reader/reader_screen.dart';
-import 'package:patra/src/theme.dart';
 
 import 'test_support.dart';
 
@@ -331,7 +330,7 @@ Future<(List<int> requested, List<BookPost> posted)> pumpBook(
         ),
       ],
       child: MaterialApp(
-        theme: patraTheme(),
+        theme: testTheme(),
         localizationsDelegates: patraLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         locale: locale,

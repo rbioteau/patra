@@ -184,7 +184,7 @@ Future<void> _pumpHome(
         testCatalogue(),
       ],
       child: MaterialApp(
-        theme: patraTheme(),
+        theme: testTheme(),
         localizationsDelegates: patraLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const HomeScreen(),
@@ -236,7 +236,7 @@ Future<void> _pumpRouted(WidgetTester tester, _HomeAdapter adapter) async {
         testCatalogue(),
       ],
       child: MaterialApp.router(
-        theme: patraTheme(),
+        theme: testTheme(),
         localizationsDelegates: patraLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: router,
@@ -644,7 +644,7 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: MaterialApp(
-            theme: patraTheme(),
+            theme: testTheme(),
             localizationsDelegates: patraLocalizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: const HomeScreen(),
@@ -747,6 +747,8 @@ void main() {
     // The backdrop is where you actually are in the book, not its cover — and
     // it is the same URL the reader uses, so a page just read is already on
     // disk rather than fetched again.
+    // Skipped on paper, where there is no page behind a hero (#166):
+    // `paper_palette_test.dart` pins its absence. So are the others marked so.
     testWidgets('the backdrop is the page reading resumes at', (tester) async {
       await _pumpHome(tester, _oneInProgress());
       final urls = tester
@@ -770,7 +772,7 @@ void main() {
       );
       // The thumbnail is still the cover.
       expect(urls, contains(contains('/api/Image/series-cover')));
-    });
+    }, skip: !testPalette.translucent);
 
     // Two shelves of nearly the same series was the complaint; there is one.
     testWidgets('there is a single list, headed On deck', (tester) async {
@@ -829,7 +831,7 @@ void main() {
         tester.widget<CachedNetworkImage>(_backdrop()).imageUrl,
         contains('/api/Reader/image'),
       );
-    });
+    }, skip: !testPalette.translucent);
 
     // "Nothing here" is a statement about the library, not about how far the
     // requests have got. Keying it on the hero being absent said it out loud
@@ -932,7 +934,7 @@ void main() {
       expect(art.width, lessThan(card.width / 2));
       // Hung on the trailing edge, not floating in the middle.
       expect(art.right, closeTo(card.right, 0.5));
-    });
+    }, skip: !testPalette.translucent);
 
     testWidgets('and still spans the card in portrait', (tester) async {
       _phone(tester);
@@ -940,7 +942,7 @@ void main() {
       final art = tester.getRect(_backdrop());
       final card = tester.getRect(find.byType(ContinueHero));
       expect(art.width, closeTo(card.width, 0.5));
-    });
+    }, skip: !testPalette.translucent);
   });
 
   // The hero is about one chapter — it names it and opens it — so the picture
@@ -1139,7 +1141,7 @@ void main() {
         tester.widget<CachedNetworkImage>(_backdrop()).imageUrl,
         contains('/api/Image/series-cover'),
       );
-    });
+    }, skip: !testPalette.translucent);
 
     // The last page posts the total, which is what the server counts as
     // finished: a book read through stops being under way, and coming back

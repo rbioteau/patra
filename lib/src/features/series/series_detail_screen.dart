@@ -842,7 +842,7 @@ class _ViewSwitch extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: selected
-                    ? context.colors.accent.withValues(alpha: .16)
+                    ? context.colors.wash(context.colors.accent, .16)
                     : null,
                 borderRadius: BorderRadius.circular(radiusPill),
               ),
@@ -1068,7 +1068,7 @@ class _SelectionBar extends ConsumerWidget {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: context.colors.danger,
                     side: BorderSide(
-                      color: context.colors.danger.withValues(alpha: .4),
+                      color: context.colors.wash(context.colors.danger, .4),
                     ),
                     minimumSize: size,
                     padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -1606,9 +1606,9 @@ class _ChapterRow extends ConsumerWidget {
             // cover would read as the cover's, not the row's.
             child: ColoredBox(
               color: selected
-                  ? context.colors.offline.withValues(alpha: .08)
+                  ? context.colors.wash(context.colors.offline, .08)
                   : entry.highlighted
-                  ? context.colors.accent.withValues(alpha: .06)
+                  ? context.colors.wash(context.colors.accent, .06)
                   : Colors.transparent,
               child: ReadRail(
                 read: read,

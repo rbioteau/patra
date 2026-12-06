@@ -194,7 +194,7 @@ Future<void> _pumpSeries(
         testCatalogue(profileId: 'https://kavita.test#1'),
       ],
       child: MaterialApp(
-        theme: patraTheme(),
+        theme: testTheme(),
         locale: locale,
         localizationsDelegates: patraLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -336,6 +336,8 @@ void main() {
     expect(cover.width, 160);
   });
 
+  // On paper there is no page behind a hero (#166), so what these pin is
+  // night's alone; `paper_palette_test.dart` pins its absence.
   group('the page behind the series hero', () {
     // Chapter 3 is half read, so the button resumes a chapter genuinely under
     // way and the hero can show where you are in it.
@@ -351,7 +353,7 @@ void main() {
           contains('page=40'),
         ),
       );
-    });
+    }, skip: !testPalette.translucent);
 
     // Nothing has been opened, so the button starts the series rather than
     // resuming it. The first page of something unread is not a backdrop, it
@@ -529,7 +531,7 @@ void main() {
             .imageUrl,
         contains('/api/Image/series-cover'),
       );
-    });
+    }, skip: !testPalette.translucent);
 
     // The button names nothing; what the book is called comes from the
     // library's own vocabulary, on the row below it — a Book library's is

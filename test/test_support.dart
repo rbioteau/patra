@@ -3,7 +3,15 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart'
-    show BoxDecoration, BoxShape, Color, Container, Icons, InkWell;
+    show
+        Border,
+        BoxDecoration,
+        Color,
+        Container,
+        Icons,
+        InkWell,
+        ThemeData,
+        ValueKey;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -19,6 +27,7 @@ import 'package:patra/src/lock/biometrics.dart';
 import 'package:patra/src/lock/profile_lock.dart';
 import 'package:patra/src/settings/profile_preferences.dart';
 import 'package:patra/src/settings/reading_settings.dart';
+import 'package:patra/src/theme.dart';
 
 /// Pumps until [ready], alternating frames with the real event loop.
 ///
@@ -56,6 +65,17 @@ class MemoryLinks implements ExternalLinks {
   }
 }
 
+/// The palette the layout suites pinned at 820x1180 are drawn in: night,
+/// unless the run asks for paper with `--dart-define=PATRA_PAPER=true`. CI
+/// runs those suites a second time that way (`.github/workflows/build.yml`),
+/// so a palette can never move a layout (#166).
+const testPalette = bool.fromEnvironment('PATRA_PAPER')
+    ? PatraColors.paper
+    : PatraColors.night;
+
+/// [patraTheme] in [testPalette].
+ThemeData testTheme() => patraTheme(colors: testPalette);
+
 /// The colour of the reachability dot inside Settings' profile card.
 ///
 /// Named by its size rather than by being the only circle in the card: since
@@ -63,23 +83,33 @@ class MemoryLinks implements ExternalLinks {
 /// the 40pt one is the face. Shared because two suites ask the same question
 /// of the same widget, and they were two copies that one change broke twice.
 Color serverDotColour(WidgetTester tester, {String host = 'kavita.example'}) {
+  final mark = serverDot(tester, host: host);
+  // A ring carries its colour on its edge, a disc and a point on their fill.
+  final ring = mark.decoration as BoxDecoration?;
+  if (ring != null) return (ring.border! as Border).top.color;
+  final fill = (mark.child! as Container).decoration! as BoxDecoration;
+  return fill.color!;
+}
+
+/// The server's state mark on the profile card in Settings — a disc where it
+/// answers, a ring where it does not, a point while asking (#166) — and the
+/// state it is drawn for, in its key.
+Container serverDot(WidgetTester tester, {String host = 'kavita.example'}) {
   // `textContaining`: the card's second line is one `Text.rich` carrying
   // the host, the release and the status word at once, so the host is no
   // longer a text node of its own.
   final card = find
       .ancestor(of: find.textContaining(host), matching: find.byType(InkWell))
       .first;
-  final dot = tester
+  return tester
       .widgetList<Container>(
         find.descendant(of: card, matching: find.byType(Container)),
       )
       .firstWhere(
         (c) =>
-            c.decoration is BoxDecoration &&
-            (c.decoration! as BoxDecoration).shape == BoxShape.circle &&
-            c.constraints?.maxWidth == 8,
+            c.key is ValueKey<String> &&
+            (c.key! as ValueKey<String>).value.startsWith('serverState:'),
       );
-  return (dot.decoration! as BoxDecoration).color!;
 }
 
 /// Points path_provider at a temp directory for the duration of a test.

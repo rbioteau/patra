@@ -161,7 +161,7 @@ class _StorageMeter extends StatelessWidget {
             height: 38,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: context.colors.offline.withValues(alpha: .14),
+              color: context.colors.wash(context.colors.offline, .14),
               borderRadius: BorderRadius.circular(radiusThumb),
             ),
             child: Icon(
@@ -678,7 +678,7 @@ class _RefreshCopy extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: context.colors.offline.withValues(alpha: .14),
+          color: context.colors.wash(context.colors.offline, .14),
           borderRadius: BorderRadius.circular(radiusPill),
         ),
         child: Row(

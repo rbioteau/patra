@@ -19,21 +19,29 @@ class DirectionIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ink = color ?? context.colors.onCanvas;
     return CustomPaint(
       size: Size.square(size),
       painter: _DirectionPainter(
         direction: direction,
-        color: color ?? context.colors.onCanvas,
+        color: ink,
+        // The page a shade under the arrow, so the arrow is what is read.
+        frame: context.colors.wash(ink, .75),
       ),
     );
   }
 }
 
 class _DirectionPainter extends CustomPainter {
-  const _DirectionPainter({required this.direction, required this.color});
+  const _DirectionPainter({
+    required this.direction,
+    required this.color,
+    required this.frame,
+  });
 
   final ReadingDirection direction;
   final Color color;
+  final Color frame;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -41,7 +49,7 @@ class _DirectionPainter extends CustomPainter {
     final page = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = stroke
-      ..color = color.withValues(alpha: .75)
+      ..color = frame
       ..strokeJoin = StrokeJoin.round;
     final arrow = Paint()
       ..style = PaintingStyle.stroke
@@ -86,5 +94,5 @@ class _DirectionPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_DirectionPainter old) =>
-      old.direction != direction || old.color != color;
+      old.direction != direction || old.color != color || old.frame != frame;
 }

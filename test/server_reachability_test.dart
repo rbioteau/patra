@@ -66,6 +66,8 @@ Future<_Adapter> _pump(
   WidgetTester tester, {
   bool reachable = true,
   int healthStatus = 200,
+  PatraColors colors = PatraColors.night,
+  bool settle = true,
 }) async {
   mockPathProvider();
   final adapter = _Adapter(reachable: reachable, healthStatus: healthStatus);
@@ -87,14 +89,14 @@ Future<_Adapter> _pump(
         kavitaClientProvider.overrideWithValue(client),
       ],
       child: MaterialApp(
-        theme: patraTheme(),
+        theme: patraTheme(colors: colors),
         localizationsDelegates: patraLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const SettingsScreen(),
       ),
     ),
   );
-  await tester.pumpAndSettle();
+  if (settle) await tester.pumpAndSettle();
   return adapter;
 }
 
@@ -150,6 +152,36 @@ void main() {
       // people cannot tell apart — so the state is also said in words.
       expect(find.textContaining('Offline'), findsOneWidget);
       expect(await _announcement(tester), contains('Offline'));
+    });
+
+    testWidgets('the three states are three shapes, which paper keeps', (
+      tester,
+    ) async {
+      // On a greyscale panel online, offline and asking are one ink (#166),
+      // so the dot says it by its shape: a disc, a ring, a point.
+      const paper = PatraColors.paper;
+      double? fill(Container mark) =>
+          (mark.child as Container?)?.constraints?.maxWidth;
+
+      await _pump(tester, colors: paper, settle: false);
+      var mark = serverDot(tester);
+      expect(mark.key, const ValueKey('serverState:null'));
+      expect(mark.decoration, isNull);
+      expect(fill(mark), 4, reason: 'a point while it asks');
+
+      await tester.pumpAndSettle();
+      mark = serverDot(tester);
+      expect(mark.key, const ValueKey('serverState:true'));
+      expect(mark.decoration, isNull);
+      expect(fill(mark), 8, reason: 'a disc where it answers');
+
+      await _pump(tester, colors: paper, reachable: false);
+      mark = serverDot(tester);
+      expect(mark.key, const ValueKey('serverState:false'));
+      expect(mark.child, isNull);
+      final ring = mark.decoration! as BoxDecoration;
+      expect(ring.color, isNull, reason: 'a ring, empty');
+      expect((ring.border! as Border).top.color, paper.danger);
     });
 
     testWidgets('answering badly is not the same as not being there', (

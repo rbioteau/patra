@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Design tokens for the Patra brand kit — gold on night blue.
-/// The app commits to a single dark look: the reader canvas is pure black and
-/// the whole chrome is built around it.
+/// The app is drawn at night, the reader canvas pure black and the whole
+/// chrome built around it — except on an e-ink panel, where it is drawn in
+/// ink on paper ([PatraColors.paper], #166): a reflective screen is the wrong
+/// way round for night, and the gold cannot be an ink on it.
 
 /// The three faces the app ships, and the only ones it draws with.
 ///
@@ -80,6 +82,9 @@ class PatraColors extends ThemeExtension<PatraColors> {
     required this.busyInk,
     required this.onAvatar,
     required this.sliderTrack,
+    required this.coverTrack,
+    required this.brightness,
+    required this.translucent,
   });
 
   /// The palette the app has always been drawn in: gold on night blue.
@@ -215,7 +220,78 @@ class PatraColors extends ThemeExtension<PatraColors> {
       green: 0xFF / 255,
       blue: 0xFF / 255,
     ),
+    coverTrack: Color.from(
+      alpha: .45,
+      red: 0x00 / 255,
+      green: 0x00 / 255,
+      blue: 0x00 / 255,
+    ),
+    brightness: Brightness.dark,
+    translucent: true,
   );
+
+  /// Ink on paper, for a reflective panel (#166, ADR-0011): the whole app,
+  /// hue-free, and nothing laid through anything.
+  ///
+  /// Every colour is opaque — or, for a scrim or a shadow, absent — because an
+  /// alpha on an e-ink panel is dithered and ghosts. Every grey sits on the
+  /// panel's 16-level ramp, a multiple of `0x11`, because anything between two
+  /// steps is drawn as a dither of them. Black ink and the one grey for
+  /// secondary text (`#444444`, 9.74:1) both clear 7:1 on the page.
+  ///
+  /// What gold and the offline blue told apart — progress from a copy — cannot
+  /// be told by colour here: both are ink. It is told by shape, which already
+  /// carries it everywhere: a bar along a cover's edge and the rail of a read
+  /// row on one side, a check and a ring on the other.
+  static const paper = PatraColors(
+    bg: Color(0xFFFFFFFF),
+    readerCanvas: Color(0xFFFFFFFF),
+    bookCanvas: Color(0xFFFFFFFF),
+    surface: Color(0xFFFFFFFF),
+    surfaceHi: Color(0xFFEEEEEE),
+    chrome: Color(0xFFFFFFFF),
+    accent: Color(0xFF000000),
+    onAccent: Color(0xFFFFFFFF),
+    offline: Color(0xFF000000),
+    onOffline: Color(0xFFFFFFFF),
+    offlineScrim: Color(0xFFFFFFFF),
+    online: Color(0xFF000000),
+    danger: Color(0xFF000000),
+    onDanger: Color(0xFFFFFFFF),
+    text: Color(0xFF000000),
+    textMuted: Color(0xFF444444),
+    track: Color(0xFFCCCCCC),
+    textOnArt: Color(0xFF444444),
+    border: Color(0xFF999999),
+    outline: Color(0xFF444444),
+    onArtOutline: Color(0xFF000000),
+    onArtShade: Color(0xFFFFFFFF),
+    onPageFill: Color(0xFFFFFFFF),
+    onPageOutline: Color(0xFF000000),
+    lightScrim: Colors.transparent,
+    bookBar: Color(0xFFFFFFFF),
+    bookBarRule: Color(0xFF999999),
+    panelShadow: Colors.transparent,
+    onCanvas: Color(0xFF000000),
+    onCanvasMuted: Color(0xFF444444),
+    onCanvasFaint: Color(0xFF999999),
+    canvasWell: Color(0xFFEEEEEE),
+    spineShade: Colors.transparent,
+    railTrack: Color(0xFFDDDDDD),
+    railLabel: Color(0xFFEEEEEE),
+    hairline: Color(0xFFDDDDDD),
+    faintRule: Color(0xFFDDDDDD),
+    rowShade: Color(0xFF444444),
+    busyInk: Color(0xFFFFFFFF),
+    onAvatar: Color(0xFFFFFFFF),
+    sliderTrack: Color(0xFFCCCCCC),
+    coverTrack: Color(0xFFFFFFFF),
+    brightness: Brightness.light,
+    translucent: false,
+  );
+
+  /// The palette for a device that is, or is not, in e-ink mode (#164).
+  static PatraColors forEink(bool eink) => eink ? paper : night;
 
   /// The palette in force where [context] is. A tree with no Patra theme
   /// above it — a widget pumped on its own in a test — is drawn at night,
@@ -372,6 +448,34 @@ class PatraColors extends ThemeExtension<PatraColors> {
   /// A slider's track beyond its thumb.
   final Color sliderTrack;
 
+  /// The unfilled part of the reading bar along a cover's bottom edge
+  /// (`CoverProgressBar`): it sits on artwork, so it is not [track].
+  final Color coverTrack;
+
+  /// Whether the palette is a dark one: what Material's own widgets, the
+  /// status bar's icons and the defaults the theme does not name are drawn
+  /// for.
+  final Brightness brightness;
+
+  /// Whether anything may be laid through anything else: a scrim, a gradient,
+  /// a shadow, a colour at a share of its strength. True at night; false on
+  /// paper, where an alpha is dithered by the panel and ghosts. A screen that
+  /// fades a colour asks [wash], and one that lays a gradient over a page asks
+  /// this first.
+  final bool translucent;
+
+  /// [color] at [alpha] of its strength — or, on a palette that is not
+  /// [translucent], the opaque grey that share would come to on the page,
+  /// taken to the nearest step of a 16-level panel. One question for every
+  /// faded colour in the app, so none of them can forget the panel.
+  Color wash(Color color, double alpha) {
+    final faded = color.withValues(alpha: alpha);
+    if (translucent) return faded;
+    final over = Color.alphaBlend(faded, bg);
+    final step = ((over.r + over.g + over.b) / 3 * 15).round() * 0x11;
+    return Color.fromARGB(0xFF, step, step, step);
+  }
+
   @override
   PatraColors copyWith({
     Color? bg,
@@ -415,6 +519,9 @@ class PatraColors extends ThemeExtension<PatraColors> {
     Color? busyInk,
     Color? onAvatar,
     Color? sliderTrack,
+    Color? coverTrack,
+    Brightness? brightness,
+    bool? translucent,
   }) => PatraColors(
     bg: bg ?? this.bg,
     readerCanvas: readerCanvas ?? this.readerCanvas,
@@ -457,11 +564,19 @@ class PatraColors extends ThemeExtension<PatraColors> {
     busyInk: busyInk ?? this.busyInk,
     onAvatar: onAvatar ?? this.onAvatar,
     sliderTrack: sliderTrack ?? this.sliderTrack,
+    coverTrack: coverTrack ?? this.coverTrack,
+    brightness: brightness ?? this.brightness,
+    translucent: translucent ?? this.translucent,
   );
 
   @override
   PatraColors lerp(PatraColors? other, double t) {
     if (other == null) return this;
+    // The ends are the palettes themselves, not their arithmetic: a theme
+    // that has finished changing carries the very palette it was handed, so a
+    // page comparing palettes sees no change where there was none.
+    if (t <= 0) return this;
+    if (t >= 1) return other;
     return PatraColors(
       bg: Color.lerp(bg, other.bg, t)!,
       readerCanvas: Color.lerp(readerCanvas, other.readerCanvas, t)!,
@@ -504,6 +619,10 @@ class PatraColors extends ThemeExtension<PatraColors> {
       busyInk: Color.lerp(busyInk, other.busyInk, t)!,
       onAvatar: Color.lerp(onAvatar, other.onAvatar, t)!,
       sliderTrack: Color.lerp(sliderTrack, other.sliderTrack, t)!,
+      coverTrack: Color.lerp(coverTrack, other.coverTrack, t)!,
+      // Not a colour, so not halfway: whichever side the change is nearer.
+      brightness: t < .5 ? brightness : other.brightness,
+      translucent: t < .5 ? translucent : other.translucent,
     );
   }
 
@@ -552,7 +671,10 @@ class PatraColors extends ThemeExtension<PatraColors> {
       other.rowShade == rowShade &&
       other.busyInk == busyInk &&
       other.onAvatar == onAvatar &&
-      other.sliderTrack == sliderTrack;
+      other.sliderTrack == sliderTrack &&
+      other.coverTrack == coverTrack &&
+      other.brightness == brightness &&
+      other.translucent == translucent;
 
   @override
   int get hashCode => Object.hashAll([
@@ -597,6 +719,9 @@ class PatraColors extends ThemeExtension<PatraColors> {
     busyInk,
     onAvatar,
     sliderTrack,
+    coverTrack,
+    brightness,
+    translucent,
   ]);
 }
 
@@ -801,9 +926,17 @@ ThemeData patraTheme({
   PatraColors colors = PatraColors.night,
   bool reduceMotion = false,
 }) {
-  final base = ThemeData.dark(useMaterial3: true);
+  final dark = colors.brightness == Brightness.dark;
+  final base = dark
+      ? ThemeData.dark(useMaterial3: true)
+      : ThemeData.light(useMaterial3: true);
   final styles = PatraText(colors);
-  final scheme = ColorScheme.dark(
+  // Where nothing may be laid through anything, a sheet or a dialog is set on
+  // the page with no scrim behind it, so it needs an edge of its own.
+  final edge = colors.translucent
+      ? BorderSide.none
+      : BorderSide(color: colors.text);
+  final scheme = (dark ? ColorScheme.dark : ColorScheme.light)(
     primary: colors.accent,
     onPrimary: colors.onAccent,
     secondary: colors.offline,
@@ -860,7 +993,7 @@ ThemeData patraTheme({
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: colors.chrome,
       surfaceTintColor: Colors.transparent,
-      indicatorColor: colors.accent.withValues(alpha: .16),
+      indicatorColor: colors.wash(colors.accent, .16),
       iconTheme: WidgetStateProperty.resolveWith(
         (states) => IconThemeData(
           size: 22,
@@ -946,10 +1079,25 @@ ThemeData patraTheme({
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: colors.surface,
       surfaceTintColor: Colors.transparent,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(radiusCard)),
+      modalBarrierColor: colors.translucent ? null : Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(radiusCard),
+        ),
+        side: edge,
       ),
     ),
+    // Material's own dialog at night; on paper the same shape, ruled, with
+    // nothing behind it.
+    dialogTheme: colors.translucent
+        ? null
+        : DialogThemeData(
+            barrierColor: Colors.transparent,
+            shape: RoundedRectangleBorder(
+              borderRadius: const BorderRadius.all(Radius.circular(28)),
+              side: edge,
+            ),
+          ),
     sliderTheme: SliderThemeData(
       activeTrackColor: colors.accent,
       inactiveTrackColor: colors.sliderTrack,
@@ -1051,7 +1199,7 @@ class CoverProgressBar extends StatelessWidget {
       bottom: 0,
       child: Container(
         height: 3,
-        color: Colors.black.withValues(alpha: .45),
+        color: context.colors.coverTrack,
         child: FractionallySizedBox(
           alignment: Alignment.centerLeft,
           widthFactor: progress.clamp(0.0, 1.0),

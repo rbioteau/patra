@@ -42,7 +42,7 @@ PORT=5000
 GOLDEN=integration_test/golden
 REFERENCE="$GOLDEN/reference"
 SHOTS=build/golden
-NAMES=(book-streamed book-offline)
+NAMES=(book-streamed book-offline book-paper)
 
 usage() {
   sed -n '2,31p' "$0" | sed 's/^# \{0,1\}//'

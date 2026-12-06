@@ -10,7 +10,6 @@ import 'package:patra/src/api/kavita_client.dart';
 import 'package:patra/src/auth/session.dart';
 import 'package:patra/src/features/home/home_screen.dart';
 import 'package:patra/src/features/library/library_screen.dart';
-import 'package:patra/src/theme.dart';
 import 'package:patra/src/widgets/cover.dart';
 
 import 'test_support.dart';
@@ -74,7 +73,7 @@ Future<void> _pump(WidgetTester tester, Widget screen, _Adapter adapter) async {
         testCatalogue(),
       ],
       child: MaterialApp(
-        theme: patraTheme(),
+        theme: testTheme(),
         localizationsDelegates: patraLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: screen,

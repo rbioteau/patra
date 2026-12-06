@@ -1400,6 +1400,8 @@ class _SpineShadow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A shadow is a layer, and on paper there are none: the two pages meet.
+    if (!context.colors.translucent) return const SizedBox.shrink();
     return Center(
       child: SizedBox(
         width: 26,
@@ -2173,16 +2175,26 @@ class _TopChrome extends StatelessWidget {
       left: 0,
       right: 0,
       child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              context.colors.readerCanvas.withValues(alpha: .85),
-              Colors.transparent,
-            ],
-          ),
-        ),
+        // A scrim fading into the page at night; on paper, where nothing may
+        // be laid through anything, a solid bar with a rule under it — the
+        // shape the book's chrome already has.
+        decoration: context.colors.translucent
+            ? BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    context.colors.readerCanvas.withValues(alpha: .85),
+                    Colors.transparent,
+                  ],
+                ),
+              )
+            : BoxDecoration(
+                color: context.colors.readerCanvas,
+                border: Border(
+                  bottom: BorderSide(color: context.colors.border),
+                ),
+              ),
         child: SafeArea(
           bottom: false,
           child: Padding(
@@ -2313,18 +2325,25 @@ class _BottomChrome extends StatelessWidget {
       child: DecoratedBox(
         // Pages are often near-white, so the controls need a real scrim under
         // them: solid canvas where they sit, fading out only above them.
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.bottomCenter,
-            end: Alignment.topCenter,
-            colors: [
-              context.colors.readerCanvas,
-              context.colors.readerCanvas,
-              context.colors.readerCanvas.withValues(alpha: 0),
-            ],
-            stops: [0, .72, 1],
-          ),
-        ),
+        //
+        // On paper the solid canvas runs all the way up, with a rule on top.
+        decoration: context.colors.translucent
+            ? BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
+                  colors: [
+                    context.colors.readerCanvas,
+                    context.colors.readerCanvas,
+                    context.colors.readerCanvas.withValues(alpha: 0),
+                  ],
+                  stops: [0, .72, 1],
+                ),
+              )
+            : BoxDecoration(
+                color: context.colors.readerCanvas,
+                border: Border(top: BorderSide(color: context.colors.border)),
+              ),
         child: SafeArea(
           top: false,
           child: Padding(

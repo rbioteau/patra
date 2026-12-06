@@ -19,9 +19,12 @@
 ///
 ///   1. `book-streamed` — read from the server;
 ///   2. `book-offline` — the same book saved, the server taken away, and the
-///      page read out of the copy.
+///      page read out of the copy;
+///   3. `book-paper` — that page again with the device in e-ink mode, in the
+///      paper palette (#166): the ink and the ground are written into the
+///      document, so only the engine shows what a book looks like in them.
 ///
-/// The two should be the same picture: a saved book is handed the very
+/// The first two should be the same picture: a saved book is handed the very
 /// document a streamed one is.
 ///
 /// It finds its way the way `store_screenshots_test.dart` does — by position,
@@ -33,6 +36,7 @@ library;
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -40,6 +44,7 @@ import 'package:patra/main.dart' as app;
 import 'package:patra/src/features/settings/settings_screen.dart';
 import 'package:patra/src/features/reader/book_chrome.dart';
 import 'package:patra/src/features/reader/book_web_page.dart';
+import 'package:patra/src/settings/eink_mode.dart';
 import 'package:patra/src/settings/locale_settings.dart';
 
 /// The recorded Kavita, reached through `adb reverse` — the script sets both
@@ -102,6 +107,20 @@ void main() {
       await _ask('capture?name=book-offline');
     } finally {
       await _ask('online');
+    }
+
+    // The e-ink mode, switched where a person would not need to see it done:
+    // what is photographed is the page, written again in the paper palette.
+    final eink = ProviderScope.containerOf(
+      tester.element(find.byType(BookWebPage)),
+    ).read(einkModeProvider.notifier);
+    await eink.set(true);
+    try {
+      await _waitForPage(tester);
+      await _hideChrome(tester);
+      await _ask('capture?name=book-paper');
+    } finally {
+      await eink.set(false);
     }
   });
 }

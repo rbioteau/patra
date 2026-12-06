@@ -370,7 +370,7 @@ class _LibraryPills extends StatelessWidget {
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: selected
-                    ? context.colors.accent.withValues(alpha: .16)
+                    ? context.colors.wash(context.colors.accent, .16)
                     : context.colors.surface,
                 borderRadius: BorderRadius.circular(radiusPill),
                 border: Border.all(
@@ -590,12 +590,12 @@ class _EmptyLibrary extends ConsumerWidget {
           height: 56,
           child: CustomPaint(
             painter: DashedBorderPainter(
-              color: context.colors.text.withValues(alpha: .28),
+              color: context.colors.wash(context.colors.text, .28),
             ),
             child: Icon(
               Icons.dashboard_customize_outlined,
               size: 24,
-              color: context.colors.text.withValues(alpha: .45),
+              color: context.colors.wash(context.colors.text, .45),
             ),
           ),
         ),
@@ -630,7 +630,7 @@ class _EmptyLibrary extends ConsumerWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: context.colors.accent,
                 side: BorderSide(
-                  color: context.colors.accent.withValues(alpha: .5),
+                  color: context.colors.wash(context.colors.accent, .5),
                 ),
                 minimumSize: const Size.fromHeight(44),
               ),
@@ -701,7 +701,7 @@ class _EmptyBody extends StatelessWidget {
                 TextSpan(
                   text: libraryName,
                   style: style.copyWith(
-                    color: context.colors.text.withValues(alpha: .7),
+                    color: context.colors.wash(context.colors.text, .7),
                   ),
                 ),
                 TextSpan(text: template.substring(at + _marker.length)),

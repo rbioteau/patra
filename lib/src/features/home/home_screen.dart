@@ -244,7 +244,7 @@ class _OfflineHome extends ConsumerWidget {
                     style: OutlinedButton.styleFrom(
                       foregroundColor: context.colors.offline,
                       side: BorderSide(
-                        color: context.colors.offline.withValues(alpha: .45),
+                        color: context.colors.wash(context.colors.offline, .45),
                       ),
                     ),
                   ),

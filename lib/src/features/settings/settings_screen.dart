@@ -208,7 +208,7 @@ class SettingsScreen extends ConsumerWidget {
                   ExternalLinks.copyright,
                   textAlign: TextAlign.center,
                   style: context.styles.metadata(
-                    color: context.colors.text.withValues(alpha: .45),
+                    color: context.colors.wash(context.colors.text, .45),
                   ),
                 ),
               ),
@@ -515,7 +515,7 @@ class _ForgetProfile extends ConsumerWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: context.colors.danger,
                 side: BorderSide(
-                  color: context.colors.danger.withValues(alpha: .45),
+                  color: context.colors.wash(context.colors.danger, .45),
                 ),
               ),
               child: Text(l10n.forgetThisProfile),
@@ -1238,16 +1238,38 @@ class _ActiveProfileCardState extends ConsumerState<_ActiveProfileCard> {
                               // The state reaches a screen reader as a word; an
                               // 8pt dot that only changes colour reaches no one
                               // who cannot tell these two colours apart.
+                              //
+                              // And it is a shape as well as a colour (#166):
+                              // a disc where the server answers, a ring where
+                              // it does not, a point while asking — on a
+                              // greyscale panel the three colours are one.
                               Semantics(
                                 label: status,
                                 child: Container(
+                                  key: ValueKey('serverState:$reachable'),
                                   width: 8,
                                   height: 8,
                                   margin: const EdgeInsets.only(right: 7),
-                                  decoration: BoxDecoration(
-                                    color: dotColor,
-                                    shape: BoxShape.circle,
-                                  ),
+                                  alignment: Alignment.center,
+                                  decoration: reachable == false
+                                      ? BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          border: Border.all(
+                                            color: dotColor,
+                                            width: 1.5,
+                                          ),
+                                        )
+                                      : null,
+                                  child: reachable == false
+                                      ? null
+                                      : Container(
+                                          width: reachable == true ? 8 : 4,
+                                          height: reachable == true ? 8 : 4,
+                                          decoration: BoxDecoration(
+                                            color: dotColor,
+                                            shape: BoxShape.circle,
+                                          ),
+                                        ),
                                 ),
                               ),
                               // One `Text` and not three in a row, so there

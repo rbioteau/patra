@@ -274,6 +274,24 @@ void main() {
       await tester.pump();
       expect(MediaQuery.disableAnimationsOf(screen(tester)), isTrue);
     });
+
+    testWidgets('and so does the palette: ink on paper, night without it', (
+      tester,
+    ) async {
+      // #166: the app is drawn in the paper palette on an e-ink panel, from
+      // the first frame and at once when the mode is switched either way.
+      await tester.pumpWidget(
+        gate(await _store(MemoryKeychain({'einkMode': 'true'}))),
+      );
+      expect(PatraColors.of(screen(tester)), same(PatraColors.paper));
+      expect(Theme.of(screen(tester)).brightness, Brightness.light);
+
+      final container = ProviderScope.containerOf(screen(tester));
+      await container.read(einkModeProvider.notifier).set(false);
+      await tester.pump();
+      expect(PatraColors.of(screen(tester)), same(PatraColors.night));
+      expect(Theme.of(screen(tester)).brightness, Brightness.dark);
+    });
   });
 
   group('switching it', () {

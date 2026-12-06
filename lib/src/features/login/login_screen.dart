@@ -255,7 +255,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   l10n.loginFooter,
                   textAlign: TextAlign.center,
                   style: context.styles.metadata(
-                    color: context.colors.text.withValues(alpha: .35),
+                    color: context.colors.wash(context.colors.text, .35),
                   ),
                 ),
               ),

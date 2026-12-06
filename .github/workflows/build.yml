@@ -31,6 +31,16 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test
+      # The suites that pin the layout at 820x1180, again in the paper
+      # palette an e-ink panel is drawn in: a palette must never move a
+      # layout (#166). `testTheme()` reads the define.
+      - run: >-
+          flutter test --dart-define=PATRA_PAPER=true
+          test/tablet_layout_test.dart
+          test/series_hero_test.dart
+          test/series_sections_test.dart
+          test/home_hero_test.dart
+          test/book_reader_chrome_test.dart
 
       # The tag *is* the version: it is passed to `--build-name`, which writes
       # Android's versionName and iOS's CFBundleShortVersionString, and the app
