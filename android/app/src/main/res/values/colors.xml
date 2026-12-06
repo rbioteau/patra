@@ -4,6 +4,9 @@
          window the OS paints while the process starts — one colour, so the
          launch animation reads as a lift out of it rather than a cut. -->
     <color name="patra_ink">#111722</color>
+    <!-- Paper: the page an e-ink panel is drawn on (PatraColors.paper.bg),
+         and the window the OS paints there instead of the ink (#170). -->
+    <color name="patra_paper">#FFFFFF</color>
     <!-- Alias: the name flutter_launcher_icons writes if it is ever re-run. -->
     <color name="ic_launcher_background">@color/patra_ink</color>
 </resources>

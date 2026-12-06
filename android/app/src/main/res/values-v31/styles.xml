@@ -11,4 +11,12 @@
     <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
         <item name="android:windowBackground">@color/patra_ink</item>
     </style>
+    <!-- The splash on paper, for a device in e-ink mode (#170): the system
+         remembers it (SplashScreen.setSplashScreenTheme, Android 13+) for the
+         next cold start. Empty like the ink one, for the same reason. -->
+    <style name="LaunchThemePaper" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/patra_paper</item>
+        <item name="android:windowSplashScreenBackground">@color/patra_paper</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_none</item>
+    </style>
 </resources>

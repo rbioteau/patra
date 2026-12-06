@@ -8,4 +8,14 @@
     <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
         <item name="android:windowBackground">@color/patra_ink</item>
     </style>
+    <!-- The launch window on paper, for a device in e-ink mode (#170).
+         Defined here so the name resolves on every API, and in values-v31
+         for the splash, but never under a night qualifier: the e-ink mode
+         decides the paper, not the system's night. MainActivity picks it,
+         from Android 13; below that a cold start still opens on the ink. The
+         window behind the Flutter UI needs no style of its own: MainActivity
+         paints it patra_paper. -->
+    <style name="LaunchThemePaper" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/patra_paper</item>
+    </style>
 </resources>

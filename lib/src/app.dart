@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -10,6 +12,7 @@ import 'downloads/downloads_provider.dart';
 import 'features/downloads/downloads_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/launch/launch_animation.dart';
+import 'features/launch/launch_window.dart';
 import 'features/library/library_screen.dart';
 import 'features/login/login_screen.dart';
 import 'features/profiles/profile_picker_screen.dart';
@@ -302,6 +305,15 @@ class _PatraAppState extends ConsumerState<PatraApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    // The window the OS paints at the next start follows the e-ink mode
+    // (#170) — at once, so a device the mode is on for without anybody
+    // having switched it (#167's default) is told too, and on every switch.
+    ref.listenManual(
+      einkModeProvider,
+      (_, eink) =>
+          unawaited(ref.read(launchWindowProvider).follow(paper: eink)),
+      fireImmediately: true,
+    );
   }
 
   @override
