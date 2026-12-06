@@ -139,7 +139,9 @@ void main() {
       expect(_hexColour(paper!), PatraColors.paper.bg);
     });
 
-    test('has a splash on paper, empty like the ink one, from Android 12', () {
+    test('has a splash on paper carrying the word in ink, from Android 12', () {
+      // No animation follows on an e-ink panel to assemble the word, so the
+      // splash carries it, still, in the ink the app draws it in on paper.
       final splash = _element(
         '$_res/values-v31/styles.xml',
         'style',
@@ -157,7 +159,7 @@ void main() {
         splash,
         contains(
           '<item name="android:windowSplashScreenAnimatedIcon">'
-          '@drawable/splash_none</item>',
+          '@drawable/patra_mark_ink</item>',
         ),
       );
       expect(
@@ -165,6 +167,28 @@ void main() {
         contains('@color/patra_paper'),
         reason: 'the name has to resolve on every API',
       );
+    });
+
+    test('draws that word as the icon is drawn, in the paper ink', () {
+      // Three copies of one geometry — the icon, the themed icon, the paper
+      // splash — differing only in their fill.
+      String shape(String drawable) {
+        final xml = File('$_res/drawable/$drawable.xml').readAsStringSync();
+        return xml
+            .substring(xml.indexOf('<vector'))
+            .replaceAll(RegExp(r'android:fillColor="#[0-9A-Fa-f]+"'), '');
+      }
+
+      final ink = shape('patra_mark_ink');
+      expect(ink, shape('patra_mark'));
+      expect(ink, shape('patra_mark_mono'));
+      final fills = RegExp(r'android:fillColor="(#[0-9A-Fa-f]+)"')
+          .allMatches(
+            File('$_res/drawable/patra_mark_ink.xml').readAsStringSync(),
+          )
+          .map((m) => _hexColour(m.group(1)!))
+          .toSet();
+      expect(fills, {PatraColors.paper.accent});
     });
 
     test('decides paper by the e-ink mode, never by the night qualifier', () {
