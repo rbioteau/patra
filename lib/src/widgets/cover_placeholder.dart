@@ -51,7 +51,9 @@ class CoverPlaceholder extends StatelessWidget {
   Widget build(BuildContext context) {
     final initial = seriesName.trim();
     return CustomPaint(
-      painter: _Hatch(coverPlaceholderTones(seriesId)),
+      painter: _Hatch(
+        coverPlaceholderTones(seriesId, brightness: context.colors.brightness),
+      ),
       // The letter is a widget rather than one more stroke in the painter so
       // that its size can be read off the box: the same drawing is asked for
       // at 46pt on a chapter row and at 152pt on a tablet's shelf.
@@ -101,8 +103,20 @@ class CoverPlaceholder extends StatelessWidget {
 /// Nothing it returns can be read as [PatraColors.accent] or [PatraColors.offline], both
 /// of which are spoken for: at a tenth of full saturation these are shades
 /// of near-black that happen to lean, not colours.
-({Color light, Color dark}) coverPlaceholderTones(int seriesId) {
+///
+/// **On paper the pair is light** ([brightness] light, #166): near-black would
+/// be a dark blob on every missing cover of a white page. Hue is gone there —
+/// a 16-level panel draws none of it — so only the four brightness steps
+/// survive, as greys on the panel's ramp, a step apart, under the initial.
+({Color light, Color dark}) coverPlaceholderTones(
+  int seriesId, {
+  Brightness brightness = Brightness.dark,
+}) {
   final choice = _mix(seriesId) % (_sectors * _steps);
+  if (brightness == Brightness.light) {
+    final step = _paperLightest - 0x11 * (choice ~/ _sectors);
+    return (light: _grey(step), dark: _grey(step - 0x11));
+  }
   final hue = (choice % _sectors) * (360 / _sectors);
   final lightness = _dimmest + _brighter * (choice ~/ _sectors);
   return (
@@ -117,6 +131,12 @@ const _saturation = .10;
 const _dimmest = .150;
 const _brighter = .0117; // .150 up to .185 in four, the handoff's range
 const _apart = .025;
+
+/// The lightest paper tone: one step under the page, so even the palest
+/// placeholder is a shape on it.
+const _paperLightest = 0xEE;
+
+Color _grey(int step) => Color.fromARGB(0xFF, step, step, step);
 
 /// A series id mixed into a number.
 ///

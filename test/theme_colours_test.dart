@@ -133,6 +133,11 @@ void main() {
   test('a palette lerps and copies field by field', () {
     const night = PatraColors.night;
     expect(night.lerp(null, .5), same(night));
+    // The ends are the palettes, not arithmetic that drifts off them.
+    expect(night.lerp(PatraColors.paper, 0), same(night));
+    expect(night.lerp(PatraColors.paper, 1), same(PatraColors.paper));
+    expect(night.lerp(PatraColors.paper, .4).brightness, Brightness.dark);
+    expect(night.lerp(PatraColors.paper, .6).translucent, isFalse);
     expect(night.lerp(night, .5), night.copyWith());
     final copy = night.copyWith(danger: const Color(0xFF000003));
     expect(copy.danger, const Color(0xFF000003));
@@ -157,14 +162,31 @@ void main() {
         'Color(rgb)',
       },
     };
+    // A share of a colour is asked of the palette (`colors.wash`), which on
+    // paper answers an opaque grey (#166). These four lay one by hand, and
+    // each only where nothing is drawn on paper.
+    const faded = {
+      // The scrim over the page behind a hero, which paper does not draw.
+      'lib/src/widgets/page_backdrop.dart',
+      // The picture reader's two scrims, drawn only where the palette is
+      // translucent; on paper the chrome is two solid bars.
+      'lib/src/features/reader/reader_screen.dart',
+      // The launch's own fades, an animation that never plays where motion
+      // is reduced, and the e-ink mode reduces it.
+      'lib/src/branding/patra_launch.dart',
+      'lib/src/branding/patra_signature.dart',
+    };
     final named = RegExp(
-      r'Color\(0x[0-9A-Fa-f]+[^)]*\)|Color\(rgb\)|Colors\.(?!transparent\b)[a-zA-Z0-9]+|Color\.from\(|PatraColors\.night\b',
+      r'Color\(0x[0-9A-Fa-f]+[^)]*\)|Color\(rgb\)|(?<![A-Za-z])Colors\.(?!transparent\b)[a-zA-Z0-9]+|Color\.from\(|PatraColors\.(?:night|paper)\b|\.withValues\(alpha|\.withOpacity\(|\.withAlpha\(',
     );
     final offenders = <String>[];
     for (final MapEntry(key: path, value: source) in _libSources().entries) {
       if (path == 'lib/src/theme.dart') continue;
       for (final match in named.allMatches(source)) {
         if (exceptions[path]?.contains(match.group(0)) ?? false) continue;
+        if (match.group(0) == '.withValues(alpha' && faded.contains(path)) {
+          continue;
+        }
         final line = '\n'.allMatches(source.substring(0, match.start)).length;
         offenders.add('$path (line ~${line + 1}): ${match.group(0)}');
       }

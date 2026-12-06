@@ -54,7 +54,7 @@ class DownloadPill extends ConsumerWidget {
           height: 32,
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: context.colors.offline.withValues(alpha: .14),
+            color: context.colors.wash(context.colors.offline, .14),
             shape: BoxShape.circle,
           ),
           child: Icon(Icons.check, size: 16, color: context.colors.offline),

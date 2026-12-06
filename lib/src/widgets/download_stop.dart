@@ -22,6 +22,7 @@ class DownloadStop {
     required this.action,
     required this.icon,
     required this.color,
+    this.failed = false,
   });
 
   /// What the copy is: Paused, Stopped, or one that could not finish.
@@ -32,6 +33,11 @@ class DownloadStop {
 
   final IconData icon;
   final Color color;
+
+  /// Whether it stopped without being asked to. At night [color] says so,
+  /// in danger; on paper danger is ink like everything else, so a cover's
+  /// ring also carries a mark that says it (#166).
+  final bool failed;
 
   /// Null where nothing stopped: a copy that is on its way, one that is here,
   /// or one nobody asked for. A failure is named by its [failure] where one
@@ -60,12 +66,14 @@ class DownloadStop {
       action: l10n.retry,
       icon: Icons.refresh,
       color: colors.danger,
+      failed: true,
     ),
     DownloadQueueStatus.interrupted => DownloadStop(
       state: l10n.downloadsStoppedShort,
       action: l10n.retry,
       icon: Icons.refresh,
       color: colors.danger,
+      failed: true,
     ),
     _ => null,
   };

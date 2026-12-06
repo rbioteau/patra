@@ -233,7 +233,7 @@ Future<_Adapter> _pump(
   );
   client.httpClient.httpClientAdapter = adapter;
   client.bareHttpClient.httpClientAdapter = adapter;
-  final theme = patraTheme();
+  final theme = testTheme();
   final delegates = patraLocalizationsDelegates;
   final locales = AppLocalizations.supportedLocales;
   await tester.pumpWidget(
@@ -484,7 +484,7 @@ void main() {
     );
     expect(bar.value, closeTo(0.4, 0.001));
     // Reading progress, which is the accent's job everywhere in this app.
-    expect(bar.valueColor?.value, PatraColors.night.accent);
+    expect(bar.valueColor?.value, testPalette.accent);
   });
 
   // The last page posts the whole book, which is what the server counts as
@@ -925,7 +925,7 @@ void main() {
       await showSections(tester);
 
       final read = tester.widget<Text>(find.text('Chapter 1'));
-      expect(read.style?.color, PatraColors.night.text);
+      expect(read.style?.color, testPalette.text);
 
       // The rail is taken out of the gutter: the two rows line up.
       expect(

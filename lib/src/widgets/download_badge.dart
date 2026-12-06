@@ -89,16 +89,55 @@ class DownloadBadge extends ConsumerWidget {
         child: SizedBox(
           width: ringSize,
           height: ringSize,
-          child: PatraSpinner(
-            // Turning only while the server has not said how many pages
-            // there are — a ring stuck at nought then says the fetch stalled.
-            value: preparing ? null : record.progress,
-            strokeWidth: 3,
-            backgroundColor: context.colors.track,
+          child: _Ring(
+            failed: stop?.failed ?? false,
             color: stop?.color ?? context.colors.offline,
+            spinner: PatraSpinner(
+              // Turning only while the server has not said how many pages
+              // there are — a ring stuck at nought then says the fetch stalled.
+              value: preparing ? null : record.progress,
+              strokeWidth: 3,
+              backgroundColor: context.colors.track,
+              color: stop?.color ?? context.colors.offline,
+            ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// A copy's ring, and — where it stopped without being asked — an
+/// exclamation inside it: the failure is a shape and not only the danger it
+/// is drawn in, which a greyscale panel, or an eye that cannot tell the two
+/// apart, would lose.
+class _Ring extends StatelessWidget {
+  const _Ring({
+    required this.failed,
+    required this.color,
+    required this.spinner,
+  });
+
+  final bool failed;
+  final Color color;
+  final Widget spinner;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!failed) return spinner;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        spinner,
+        Center(
+          child: Icon(
+            Icons.priority_high,
+            key: const ValueKey('downloadFailedMark'),
+            size: 10,
+            color: color,
+          ),
+        ),
+      ],
     );
   }
 }

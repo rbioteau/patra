@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -18,6 +19,7 @@ import 'features/settings/settings_screen.dart';
 import 'lifecycle.dart';
 import 'motion.dart';
 import 'routes.dart';
+import 'settings/eink_mode.dart';
 import 'settings/profile_preferences.dart';
 import 'theme.dart';
 
@@ -324,7 +326,12 @@ class _PatraAppState extends ConsumerState<PatraApp>
     final reduceMotion =
         ref.watch(reduceMotionProvider) ||
         MediaQuery.disableAnimationsOf(context);
-    final theme = patraTheme(reduceMotion: reduceMotion);
+    // The palette is the device's too (#166): ink on paper on an e-ink
+    // panel, night everywhere else.
+    final theme = patraTheme(
+      colors: PatraColors.forEink(ref.watch(einkModeProvider)),
+      reduceMotion: reduceMotion,
+    );
     return MaterialApp.router(
       title: 'Patra',
       // Off because the top-right corner is not free: that is where an app
@@ -343,14 +350,19 @@ class _PatraAppState extends ConsumerState<PatraApp>
       theme: theme,
       darkTheme: theme,
       themeMode: ThemeMode.dark,
+      // The theme changes for one reason: the e-ink mode, which swaps the
+      // palette (#166) and the motion together. That is a cut either way,
+      // not a fade from night to paper drawn as a run of colours that are
+      // neither — and on the panel being switched, every one of them a
+      // refresh. Switched *off*, motion is back in the same frame, so a
+      // cross-fade decided by `reduceMotion` would still have played.
+      //
       // A zero duration and never `AnimationStyle.noAnimation`, though both
-      // cut the cross-fade: `noAnimation` swaps the `AnimatedTheme` over the
-      // whole app for a plain `Theme`, and a wrapper changing type builds
-      // everything under it again — the launch animation included, which
-      // played itself a second time when the e-ink mode was switched off.
-      themeAnimationStyle: reduceMotion
-          ? const AnimationStyle(duration: Duration.zero)
-          : null,
+      // cut: `noAnimation` swaps the `AnimatedTheme` over the whole app for a
+      // plain `Theme`, and a wrapper changing type builds everything under it
+      // again — the launch animation included, which played itself a second
+      // time when the e-ink mode was switched off.
+      themeAnimationStyle: const AnimationStyle(duration: Duration.zero),
       routerConfig: ref.watch(_routerProvider),
       // The launch animation wraps the whole app rather than being a route of
       // its own: its last beat fades the assembled word into the screen
@@ -359,14 +371,40 @@ class _PatraAppState extends ConsumerState<PatraApp>
       // The answer to "is motion reduced" is set *above* it: the animation
       // decides whether to play before its first build, so a flag set below
       // it would let one frame of ink through first.
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(disableAnimations: reduceMotion),
-        child: LaunchAnimation(
-          // A handover builds the whole app again, and that is not a launch.
-          play: ref.watch(isLaunchProvider),
-          child: child ?? const SizedBox.shrink(),
+      builder: (context, child) => _greyscale(
+        MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(disableAnimations: reduceMotion),
+          child: LaunchAnimation(
+            // A handover builds the whole app again, and that is not a launch.
+            play: ref.watch(isLaunchProvider),
+            child: child ?? const SizedBox.shrink(),
+          ),
         ),
       ),
     );
   }
 }
+
+/// A development build run with `--dart-define=PATRA_GREYSCALE=true` is drawn
+/// through a greyscale filter, so a palette — and the covers and pages under
+/// it — can be judged as a 16-level panel would show it before one is at
+/// hand (#166). Never in a release build, and decided at compile time, so the
+/// tree never changes shape under a running app.
+const _greyscalePreview =
+    !kReleaseMode && bool.fromEnvironment('PATRA_GREYSCALE');
+
+/// Luminance, Rec. 709, into all three channels.
+const _luminance = <double>[
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0.2126, 0.7152, 0.0722, 0, 0, //
+  0, 0, 0, 1, 0, //
+];
+
+Widget _greyscale(Widget app) => _greyscalePreview
+    ? ColorFiltered(
+        colorFilter: const ColorFilter.matrix(_luminance),
+        child: app,
+      )
+    : app;

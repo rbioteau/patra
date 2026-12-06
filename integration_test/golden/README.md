@@ -38,7 +38,8 @@ as rules in the document, not as pixels.
 | `kavita/` | What a real Kavita (0.9.1.4, in Docker) answered when the app read that book: `index.json` lists every request and the file holding its answer. `tool/golden_server.dart` replays it. |
 | `reference/book-streamed.png` | The book's first page, read from the server. |
 | `reference/book-offline.png` | The same page, read from a saved copy with the server gone. |
-| `reference/device.txt` | The phone the two pictures were taken on: model, Android, screen size, density, WebView version. |
+| `reference/book-paper.png` | The same page in the paper palette an e-ink panel is drawn in (#166): black ink on white, written again by the rewrite pass in the palette it was handed. |
+| `reference/device.txt` | The phone the pictures were taken on: model, Android, screen size, density, WebView version. |
 
 The page holds the three things a page of a book is made of. There is a
 heading with a rule under it, from the book's stylesheet. There is prose,

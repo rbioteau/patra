@@ -275,7 +275,8 @@ Future<List<int>> _pumpReader(
         ),
       ],
       child: MaterialApp(
-        theme: patraTheme(),
+        // The palette the app would draw this device in.
+        theme: patraTheme(colors: PatraColors.forEink(eink)),
         localizationsDelegates: patraLocalizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: sliderThumb == null
@@ -1740,6 +1741,48 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(controller.offset, 0);
       expect(find.byType(PageRail), findsNothing);
+      await tester.pump(const Duration(seconds: 2));
+    });
+
+    testWidgets('on paper the chrome is two solid bars, ruled, with no '
+        'scrim fading into the page', (tester) async {
+      // #166: a gradient over a page is a share of the canvas laid through
+      // it, which a panel dithers. At night it is that scrim.
+      Iterable<BoxDecoration> chrome() => tester
+          .widgetList<DecoratedBox>(
+            find.descendant(
+              of: find.byType(ReaderScreen),
+              matching: find.byType(DecoratedBox),
+            ),
+          )
+          .map((box) => box.decoration)
+          .whereType<BoxDecoration>();
+
+      await _pumpReader(tester, initialPage: 0, eink: true);
+      if (find.byType(PageRail).evaluate().isEmpty) {
+        final screen = tester.getSize(find.byType(Scaffold));
+        await tester.tapAt(Offset(screen.width / 2, screen.height / 2));
+        await tester.pump();
+      }
+      expect(find.byType(PageRail), findsOneWidget, reason: 'chrome is up');
+      expect(chrome().where((d) => d.gradient != null), isEmpty);
+      const paper = PatraColors.paper;
+      final rule = BorderSide(color: paper.border);
+      final bars = chrome().where((d) => d.color == paper.readerCanvas);
+      expect(
+        bars.where((d) => d.border == Border(bottom: rule)),
+        hasLength(1),
+        reason: 'the top bar, ruled under',
+      );
+      expect(
+        bars.where((d) => d.border == Border(top: rule)),
+        hasLength(1),
+        reason: 'the bottom bar, ruled over',
+      );
+      await tester.pump(const Duration(seconds: 2));
+
+      await _pumpReader(tester, initialPage: 0);
+      expect(chrome().where((d) => d.gradient != null), hasLength(2));
       await tester.pump(const Duration(seconds: 2));
     });
 

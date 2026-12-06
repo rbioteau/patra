@@ -68,6 +68,13 @@ class PageBackdrop extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // On paper there is no page behind a hero (#166): what holds the words
+    // over it is a half-strength image under a scrim, layers an e-ink panel
+    // dithers and ghosts, and a picture's greys under ink are noise. Nothing
+    // is fetched either.
+    if (!context.colors.translucent) {
+      return ColoredBox(color: context.colors.bg);
+    }
     final client = ref.watch(kavitaClientProvider);
     // Resolved here rather than inside the LayoutBuilder below: an inherited
     // lookup made during layout enrols this widget as a dependent from inside

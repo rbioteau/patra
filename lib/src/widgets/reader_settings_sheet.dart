@@ -603,7 +603,7 @@ class SheetHandle extends StatelessWidget {
     width: 32,
     height: 4,
     decoration: BoxDecoration(
-      color: context.colors.outline.withValues(alpha: .6),
+      color: context.colors.wash(context.colors.outline, .6),
       borderRadius: BorderRadius.circular(radiusTrack),
     ),
   );
@@ -863,7 +863,7 @@ class _Segment extends StatelessWidget {
       selected: selected,
       child: Material(
         color: selected
-            ? context.colors.accent.withValues(alpha: selectedFill)
+            ? context.colors.wash(context.colors.accent, selectedFill)
             : Colors.transparent,
         shape: shape,
         child: InkWell(

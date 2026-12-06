@@ -752,6 +752,28 @@ void main() {
       );
     });
 
+    test('is the palette the page was handed: ink on paper on e-ink', () {
+      // The pass runs in an isolate and cannot read the theme, so the
+      // palette is data it is handed — and what it writes is that palette's
+      // ground and ink, never night's (#166).
+      final css = overrides(
+        rewriteBookPage(
+          '<p>a</p>',
+          language: 'fr',
+          setting: _setting,
+          colors: PatraColors.paper,
+          localFile: (src) => _onDevice[src],
+        ),
+      );
+      expect(css, contains('html { background-color: #ffffff !important; }'));
+      expect(
+        css,
+        contains('*, *::before, *::after { color: #000000 !important; }'),
+      );
+      expect(css, isNot(contains('#111722')));
+      expect(css, isNot(contains('#f3eee3')));
+    });
+
     test('keeps the sides of the page narrow', () {
       // A book's own margins are set for a printed page, and stacked on the
       // reader's they took a quarter of a phone's width.

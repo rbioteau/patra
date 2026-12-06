@@ -389,7 +389,7 @@ class _AddFace extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final color = context.colors.text.withValues(alpha: .7);
+    final color = context.colors.wash(context.colors.text, .7);
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(radiusCard),
@@ -407,7 +407,7 @@ class _AddFace extends StatelessWidget {
                   // dashes as the "add a server" slot, in the shape of the
                   // faces it stands beside.
                   painter: DashedBorderPainter(
-                    color: context.colors.text.withValues(alpha: .25),
+                    color: context.colors.wash(context.colors.text, .25),
                     radius: radiusPill,
                   ),
                   child: Center(child: Icon(Icons.add, size: 26, color: color)),
