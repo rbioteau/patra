@@ -13,7 +13,7 @@ dependencies:
   cached_network_image: ^4.0.6
   connectivity_plus: ^7.3.2
   crypto: ^3.0.8
-  cupertino_ui: ^1.1.7
+  cupertino_ui: ^1.1.8
   device_info_plus: ^13.3.0
   dio: ^5.11.1
   flutter:
